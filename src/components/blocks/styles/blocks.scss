@@ -19,9 +19,9 @@
 		width: 100%;
 		&.block-columns {
 			@include mixins.flex-layout((display: inline-flex));
-			@include mixins.gap(theme.$spacing-x1 theme.$spacing-x2);
+			gap: theme.$spacing-x1 theme.$spacing-x2;
 			* {
-				@include mixins.flex;
+				flex: 1 1 0%;
 				min-width: 1px;
 			}
 			p {
@@ -55,7 +55,7 @@
 				margin-bottom: 0;
 			}
 			.column {
-				@include mixins.flex(1 1 100%);
+				flex: 1 1 100%;
 			}
 		}
 	}
@@ -64,7 +64,7 @@
 			text-align: left;
 			.row {
 				.column {
-					@include mixins.flex(0 1 auto);
+					flex: 0 1 auto;
 				}
 			}
 		}
