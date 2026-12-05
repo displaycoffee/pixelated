@@ -6,7 +6,7 @@ import { useRef } from 'react';
 import { Link } from '@tanstack/react-router';
 
 /* Scripts */
-import { useAvailableMinHeight, useBodyClass } from '@displaycoffee/scripts/hooks-tanstack';
+import { useAvailableMinHeight, useBodyClass } from '@displaycoffee/burmecia/hooks';
 import { navigationHeader } from '@/components/navigation/scripts/navigation';
 
 /* Components */

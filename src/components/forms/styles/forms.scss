@@ -1,6 +1,6 @@
 // Local Sass modules
-@use '@displaycoffee/styles/functions';
-@use '@displaycoffee/styles/mixins';
+@use 'pkg:@displaycoffee/burmecia/functions';
+@use 'pkg:@displaycoffee/burmecia/mixins';
 @use '_core/styles/_theme';
 
 //// FORMS
@@ -68,15 +68,13 @@
 
 	button, .button {
 		@include mixins.flex-layout((display: inline-flex, flex-flow: row nowrap, align-items: center, justify-content: center));
-		@include mixins.gap(theme.$spacing-x1);
+		gap: theme.$spacing-x1;
 		border: 0;
 	}
 	.button {
 		position: relative;
 		max-width: 100%;
-		@include mixins.if-exists((
-			padding: $forms-button-spacing,
-		));
+		padding: $forms-button-spacing;
 		border: $forms-button-pixel-size solid transparent;
 		border-top: 0;
 		border-bottom: 0;
@@ -86,7 +84,7 @@
 		&:before, &:after {
 			content: '';
 			display: block;
-			@include mixins.position($type: absolute, $left: 0, $right: 0);
+			@include mixins.position($left: 0, $right: 0);
 			margin: auto;
 			height: $forms-button-pixel-size;
 		}
@@ -105,16 +103,12 @@
 		}
 	}
 	.button-primary {
-		@include mixins.if-exists((
-			border-color: $forms-button-color-02,
-			color: $forms-button-color-03,
-		));
+		border-color: $forms-button-color-02;
+		color: $forms-button-color-03;
 		&, &:before, &:after {
-			@include mixins.if-exists((
-				background-color: $forms-button-color-01,
-			));
+			background-color: $forms-button-color-01;
 		}
-		@if $forms-button-color-02 != false {
+		@if $forms-button-color-02 {
 			&:focus, &:focus-visible {
 				border-left-color: color-mix(in srgb, #{$forms-button-color-02} 80%, black);
 				border-right-color: color-mix(in srgb, #{$forms-button-color-02} 80%, black);
@@ -124,28 +118,20 @@
 			}		
 		}
 		&:hover {
-			@include mixins.if-exists((
-				border-color: $forms-button-color-05,
-				color: $forms-button-color-06,
-			));
+			border-color: $forms-button-color-05;
+			color: $forms-button-color-06;
 			&, &:before, &:after {
-				@include mixins.if-exists((
-					background-color: $forms-button-color-04,
-				));
+				background-color: $forms-button-color-04;
 			}
 		}
 	}
 	.button-secondary {
-		@include mixins.if-exists((
-			border-color: $forms-button-color-08,
-			color: $forms-button-color-09,
-		));
+		border-color: $forms-button-color-08;
+		color: $forms-button-color-09;
 		&, &:before, &:after {
-			@include mixins.if-exists((
-				background-color: $forms-button-color-07,
-			));
+			background-color: $forms-button-color-07;
 		}
-		@if $forms-button-color-08 != false {
+		@if $forms-button-color-08 {
 			&:focus, &:focus-visible {
 				border-left-color: color-mix(in srgb, #{$forms-button-color-08} 80%, black);
 				border-right-color: color-mix(in srgb, #{$forms-button-color-08} 80%, black);
@@ -155,28 +141,20 @@
 			}		
 		}
 		&:hover {
-			@include mixins.if-exists((
-				border-color: $forms-button-color-11,
-				color: $forms-button-color-12,
-			));
+			border-color: $forms-button-color-11;
+			color: $forms-button-color-12;
 			&, &:before, &:after {
-				@include mixins.if-exists((
-					background-color: $forms-button-color-10,
-				));
+				background-color: $forms-button-color-10;
 			}
 		}
 	}
 	.button-tertiary {
-		@include mixins.if-exists((
-			border-color: $forms-button-color-14,
-			color: $forms-button-color-15,
-		));
+		border-color: $forms-button-color-14;
+		color: $forms-button-color-15;
 		&, &:before, &:after {
-			@include mixins.if-exists((
-				background-color: $forms-button-color-13,
-			));
+			background-color: $forms-button-color-13;
 		}
-		@if $forms-button-color-14 != false {
+		@if $forms-button-color-14 {
 			&:focus, &:focus-visible {
 				border-left-color: color-mix(in srgb, #{$forms-button-color-14} 80%, white);
 				border-right-color: color-mix(in srgb, #{$forms-button-color-14} 80%, white);
@@ -186,14 +164,10 @@
 			}		
 		}
 		&:hover {
-			@include mixins.if-exists((
-				border-color: $forms-button-color-17,
-				color: $forms-button-color-18,
-			));
+			border-color: $forms-button-color-17;
+			color: $forms-button-color-18;
 			&, &:before, &:after {
-				@include mixins.if-exists((
-					background-color: $forms-button-color-16,
-				));
+				background-color: $forms-button-color-16;
 			}
 		}
 	}
@@ -236,7 +210,7 @@
 
 	.form-actions {
 		@include mixins.flex-layout((flex-flow: row wrap));
-		@include mixins.gap($forms-form-actions-spacing);
+		gap: $forms-form-actions-spacing;
 	}
 
 //// FORMS - FORM FIELD
@@ -257,7 +231,7 @@
 
 	.form-field {
 		@include mixins.flex-layout((flex-flow: row wrap));
-		@include mixins.gap($forms-form-field-spacing-half);
+		gap: $forms-form-field-spacing-half;
 		text-align: left;
 		&:has(.choice-wrapper) {
 			.form-field-label {
@@ -265,7 +239,7 @@
 			}
 		}
 		.form-field-label, .form-field-control {
-			@include mixins.flex(1 1 100%);
+			flex: 1 1 100%;
 			min-width: 1px;
 		}
 		.form-field-label {
@@ -283,13 +257,11 @@
 	@include mixins.respond($forms-form-field-bp) {
 		.form-field {
 			.form-field-label {
-				@include mixins.flex(0 1 auto);
-				@include mixins.if-exists((
-					width: $forms-form-field-label-width,
-				));
+				flex: 0 1 auto;
+				width: $forms-form-field-label-width;
 			}
 			.form-field-control {
-				@include mixins.flex;
+				flex: 1 1 0%;
 			}
 		}
 	}
@@ -334,7 +306,7 @@
 			padding-right: calc(theme.$spacing-x4 + theme.$icon-sm);
 		}
 		.button-close {
-			@include mixins.position($type: absolute, $top: 0, $bottom: 0, $right: $forms-close-spacing);
+			@include mixins.position($top: 0, $bottom: 0, $right: $forms-close-spacing);
 			margin: auto 0;
 			visibility: hidden;
 			&.button-active {
@@ -370,15 +342,13 @@
 
 	.input-freeform {
 		@include mixins.sizing(100%, $forms-input-height);
-		@include mixins.if-exists((
-			padding: $forms-input-spacing,
-			background-color: $forms-input-color-01,
-			color: $forms-input-color-03,
-		));
-		@if $forms-input-border-width != false and $forms-input-color-02 != false {
+		padding: $forms-input-spacing;
+		background-color: $forms-input-color-01;
+		color: $forms-input-color-03;
+		@if $forms-input-border-width and $forms-input-color-02 {
 			border: $forms-input-border-width solid $forms-input-color-02;
 		}
-		@if $forms-input-color-03 != false {
+		@if $forms-input-color-03 {
 			@include mixins.placeholder {
 				color: color-mix(in srgb, #{$forms-input-color-03} 70%, transparent);
 			}
@@ -387,16 +357,12 @@
 		&:-webkit-autofill:hover,
 		&:-webkit-autofill:focus,
 		&:-webkit-autofill:active {
-			@include mixins.transition($forms-input-transition);
+			transition: $forms-input-transition;
 		}
 	}
 	.input-color {
-		@if $forms-input-color-type-size != false {
-			@include mixins.sizing($forms-input-color-type-size, $forms-input-color-type-size);
-		}
-		@include mixins.if-exists((
-			background-color: $forms-input-color-01,
-		));
+		@include mixins.sizing($forms-input-color-type-size, $forms-input-color-type-size);
+		background-color: $forms-input-color-01;
 		border: 0;
 		cursor: pointer;
 	}
@@ -415,10 +381,8 @@
 	// Style block
 
 	.form-required {
-		@include mixins.if-exists((
-			color: $forms-required-color-01,
-			padding: $forms-required-spacing,
-		));
+		color: $forms-required-color-01;
+		padding: $forms-required-spacing;
 	}
 
 //// FORMS - SELECT
@@ -439,18 +403,14 @@
 	// Style block
 
 	.select, .select-wrapper .select-arrow {
-		@include mixins.if-exists((
-			color: $forms-select-color-03,
-		));
+		color: $forms-select-color-03;
 	}
 	.select {
 		@include mixins.sizing(100%, $forms-select-height);
 		appearance: none;
-		@include mixins.if-exists((
-			padding: $forms-select-spacing,
-			background-color: $forms-select-color-01,
-		));
-		@if $forms-select-border-width != false and $forms-select-color-02 != false {
+		padding: $forms-select-spacing;
+		background-color: $forms-select-color-01;
+		@if $forms-select-border-width and $forms-select-color-02 {
 			border: $forms-select-border-width solid $forms-select-color-02;
 		}
 	}
@@ -458,8 +418,8 @@
 		position: relative;
 		.select-arrow {
 			display: block;
-			@include mixins.position($type: absolute, $top: 0, $bottom: 0, $right: theme.$spacing-x4);
-			@include mixins.transform(rotate(180deg));
+			@include mixins.position($top: 0, $bottom: 0, $right: theme.$spacing-x4);
+			transform: rotate(180deg);
 			font-size: functions.em(24px, rem);
 			line-height: 1;
 			height: 12px;

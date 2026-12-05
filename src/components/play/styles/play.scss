@@ -1,6 +1,6 @@
 // Local Sass modules
-@use '@displaycoffee/styles/functions';
-@use '@displaycoffee/styles/mixins';
+@use 'pkg:@displaycoffee/burmecia/functions';
+@use 'pkg:@displaycoffee/burmecia/mixins';
 @use '_core/styles/_theme';
 
 //// PLAY
@@ -30,7 +30,7 @@
 				}
 			}
 			.guess {
-				@include mixins.gap(theme.$spacing-x2);
+				gap: theme.$spacing-x2;
 				& > div {
 					margin: 0;
 				}
@@ -38,17 +38,17 @@
 					min-width: 1px;
 				}
 				.form-field {
-					@include mixins.flex;
+					flex: 1 1 0%;
 				}
 				.form-actions {
-					@include mixins.flex(0 1 auto);
+					flex: 0 1 auto;
 				}
 			}
 			.points {
 				.flawless-victory {
 					font-weight: theme.$font-weight-body;
 					text-transform: uppercase;
-					@include mixins.flex(1 1 100%);
+					flex: 1 1 100%;
 				}
 			}
 			.hints {
@@ -61,7 +61,7 @@
 				margin-bottom: theme.$spacing-x2;
 			}
 			.game-end {
-				@include mixins.gap(theme.$spacing-x2);
+				gap: theme.$spacing-x2;
 			}
 		}
 		.round .actions, .pagination {
@@ -104,7 +104,7 @@
 						.round-pixels {
 							@include mixins.flex-layout((flex-flow: column nowrap));
 							.pixels {
-								@include mixins.flex(0 1 auto);
+								flex: 0 1 auto;
 								min-height: 1px;
 								margin-top: auto;
 							}
@@ -118,7 +118,7 @@
 		.play {
 			.settings {
 				.form-actions {
-					@include mixins.flex-parent(justify-content, flex-end)
+					justify-content: flex-end;
 				}
 			}
 			.round .actions, .pagination {
