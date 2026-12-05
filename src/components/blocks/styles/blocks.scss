@@ -90,7 +90,7 @@
 			padding: 0 0 0 $blocks-list-spacing + 10;
 			&:before {
 				display: block;
-				@include mixins.position($type: absolute, $left: 0);
+				@include mixins.position($left: 0);
 			}
 			&:last-child, ul, ol {
 				margin-bottom: 0;
@@ -137,7 +137,7 @@
 		&:before, &:after {
 			content: '';
 			display: block;
-			@include mixins.position($type: absolute, $left: 0, $right: 0);
+			@include mixins.position($left: 0, $right: 0);
 			margin: auto;
 			height: $pixel-size;
 			background-color: theme.$color-border;
