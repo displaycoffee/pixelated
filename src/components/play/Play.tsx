@@ -8,8 +8,7 @@ import { useCookies } from 'react-cookie';
 
 /* Scripts */
 import { useAppContext } from '@/context/scripts/context-hooks';
-import { useRespond } from '@displaycoffee/scripts/hooks';
-import { useViewTransition } from '@displaycoffee/scripts/hooks-tanstack';
+import { useRespond, useViewTransition } from '@displaycoffee/burmecia/hooks';
 import { useReactQuery } from '@/_core/scripts/hooks';
 import { difficulty } from './scripts/difficulty';
 import { categories } from './scripts/categories';
