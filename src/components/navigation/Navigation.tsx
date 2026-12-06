@@ -45,6 +45,7 @@ export const NavigationListItem = (props: NavigationItemComponentProps) => {
 					onClick={disableTransition ? undefined : (e) => handleTransition(e, nav.url)}
 					className={navigationLinkClass}
 					activeProps={{ className: `${navigationLinkClass}-active` }}
+					inactiveProps={{ className: `no-decoration` }}
 				>
 					{nav.label}
 				</Link>
