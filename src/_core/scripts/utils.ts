@@ -1,7 +1,7 @@
 /* Packages */
-import { utils as utilsShared, utilsBrowser as utilsBrowserShared } from '@displaycoffee/burmecia/utils';
+import { utils as utilsShared, utilsBrowser as utilsBrowserShared } from '@displaycoffee/alexandria/utils';
 
-/* Utils from @displaycoffee/burmecia (common), plus any custom scripts for this project */
+/* Utils from @displaycoffee/alexandria (common), plus any custom scripts for this project */
 export const utils: UtilsType = {
 	...utilsShared,
 };

@@ -1,6 +1,9 @@
 /* Styles */
 import './styles/alert.scss';
 
+/* Packages */
+import { Icon as IconifyIcon } from '@iconify/react';
+
 /* Scripts */
 import type { AlertIconType, AlertProps } from './scripts/alert-types';
 import { icons } from '@/_core/data/icons';
@@ -18,12 +21,11 @@ export const Alert = (props: AlertProps) => {
 	const classes = `alert alert-${type} flex-nowrap`;
 	const className = propClassName ? `${propClassName} ${classes}` : classes;
 	const role = type == 'info' || type == 'success' ? 'status' : 'alert';
-	const AlertIcon = icons[alertIcons[type]];
 
 	return (
 		<div className={className} role={role} {...rest}>
 			<div className="alert-icon">
-				<AlertIcon />
+				<IconifyIcon icon={icons[alertIcons[type]]} ssr />
 			</div>
 			<div className="alert-message margin-trim">{children}</div>
 		</div>

@@ -1,0 +1,34 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/alexandria/functions';
+@use 'pkg:@displaycoffee/alexandria/mixins';
+@use '_core/styles/_theme';
+
+//// ICONS
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.icon-wrapper {
+		display: inline-block;
+		flex: 0 0 auto;
+		vertical-align: middle;
+		@include mixins.icon-sizing(theme.$icon-md);
+		.icon {
+			display: block;
+			margin: auto;
+			@include mixins.sizing(100%);
+			line-height: 1;
+		}
+	}
+	.icon-wrapper-sm {
+		@include mixins.icon-sizing(theme.$icon-sm);
+	}
+	.icon-wrapper-lg {
+		@include mixins.icon-sizing(theme.$icon-lg);
+	}
+	.icon-wrapper-xl {
+		@include mixins.icon-sizing(theme.$icon-xl);
+	}
+	.icon-wrapper-2xl {
+		@include mixins.icon-sizing(theme.$icon-2xl);
+	}

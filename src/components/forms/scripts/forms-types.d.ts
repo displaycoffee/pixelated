@@ -1,5 +1,15 @@
 /* Packages */
-import type { ButtonHTMLAttributes, FormHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react';
+import type {
+	AnchorHTMLAttributes,
+	ButtonHTMLAttributes,
+	FormHTMLAttributes,
+	InputHTMLAttributes,
+	ReactNode,
+	Ref,
+	SelectHTMLAttributes,
+	TextareaHTMLAttributes,
+} from 'react';
+import type { Route } from 'next';
 
 /* Shared field concerns for form controls with a label / error / required state */
 type Field = {
@@ -18,14 +28,34 @@ type Button = {
 	className?: string;
 	hideLabel?: boolean;
 	label: string;
+	ref?: Ref<HTMLButtonElement>;
 	type?: 'button' | 'reset' | 'submit';
 	variant?: 'link' | 'primary' | 'secondary' | 'tertiary' | 'unstyled';
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'className' | 'type' | 'variant'>;
+
+type ButtonLink = {
+	children?: ReactNode;
+	className?: string;
+	hideLabel?: boolean;
+	label: string;
+	ref?: Ref<HTMLAnchorElement>;
+	url: Route;
+	variant?: 'link' | 'primary' | 'secondary' | 'tertiary' | 'unstyled';
+} & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'children' | 'className' | 'href' | 'variant'>;
 
 type ButtonScroll = Omit<Button, 'onClick' | 'type' | 'variant'> & {
 	offset?: number;
 	target: string;
 };
+
+type Choice = {
+	active?: boolean;
+	className?: string;
+	hideLabel?: boolean;
+	id: string;
+	label: string;
+	type?: 'checkbox' | 'radio';
+} & Omit<InputHTMLAttributes<HTMLInputElement>, 'className' | 'required' | 'type'>;
 
 type Description = {
 	description?: string;
@@ -56,11 +86,6 @@ type FormField = {
 	isChoice?: boolean;
 	label: string;
 	required?: boolean;
-};
-
-type FormFieldWrapper = {
-	children: ReactNode;
-	className?: string;
 };
 
 type FormFieldDetails = {
@@ -103,13 +128,29 @@ type Required = {
 
 type Select = Field & {
 	children: ReactNode;
-	icon?: string;
+	icon?: IconNameType;
 } & Omit<SelectHTMLAttributes<HTMLSelectElement>, 'children' | 'className' | 'required'>;
+
+type Textarea = Field & {
+	hasClose?: boolean;
+} & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'children' | 'className' | 'required'>;
+
+type Toggle = {
+	active?: boolean;
+	className?: string;
+	hideLabel?: boolean;
+	id: string;
+	label: string;
+} & Omit<InputHTMLAttributes<HTMLInputElement>, 'className' | 'required' | 'type'>;
 
 /* Export prop types */
 export type ButtonProps = Button;
 
+export type ButtonLinkProps = ButtonLink;
+
 export type ButtonScrollProps = ButtonScroll;
+
+export type ChoiceProps = Choice;
 
 export type DescriptionProps = Description;
 
@@ -125,10 +166,12 @@ export type FieldCloseProps = FieldClose;
 
 export type FormFieldDetailsProps = FormFieldDetails;
 
-export type FormFieldWrapperProps = FormFieldWrapper;
-
 export type InputProps = Input;
 
 export type RequiredProps = Required;
 
 export type SelectProps = Select;
+
+export type TextareaProps = Textarea;
+
+export type ToggleProps = Toggle;

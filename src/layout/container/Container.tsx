@@ -2,54 +2,75 @@
 import './styles/container.scss';
 
 /* Packages */
-import { useRef } from 'react';
-import { Link } from '@tanstack/react-router';
+import type { ContainerProps, ContainerLayoutProps } from './scripts/container-types';
 
 /* Scripts */
-import { useAvailableMinHeight, useBodyClass } from '@displaycoffee/burmecia/hooks';
 import { navigationHeader } from '@/components/navigation/scripts/navigation';
 
 /* Components */
-import { ErrorBoundary } from '@/components/error-boundary/ErrorBoundary';
+import { ContainerBody, ContainerMain } from './ContainerClient';
 import { Navigation } from '@/components/navigation/Navigation';
+import { ButtonScroll } from '@/components/forms/FormsClient';
+import { Slideout } from '@/components/slideout/Slideout';
 import { Header } from '@/layout/header/Header';
 import { Content } from '@/layout/content/Content';
+import { Sidebar } from '@/layout/sidebar/Sidebar';
 import { Footer } from '@/layout/footer/Footer';
+import { ThemeToggle } from '@/components/theme-toggle/ThemeToggle';
 
-export const Container = () => {
-	const mainRef = useRef<HTMLElement>(null);
-	useAvailableMinHeight(mainRef);
+export const Container = (props: ContainerProps) => {
+	const { children } = props;
 
-	// Set body class using custom hook
-	useBodyClass('index');
+	// Slideout options
+	const slideoutOptions = {
+		hideDesktop: true,
+		id: 'menu',
+		label: 'Menu',
+	};
 
 	return (
-		<div className="container">
-			<ErrorBoundary message={<ContainerError />}>
+		<div id="index" tabIndex={-1}>
+			<div className="container">
+				<ContainerBody defaultPrefix={'index'} />
+
 				<a href="#main-content" className="skip-link sr-only no-decoration">
 					Skip to main content
 				</a>
 
 				<Header />
 
-				<Navigation data={navigationHeader} label={'Header Navigation'} />
+				<Navigation data={navigationHeader} hideMobile={true} label={'Header Navigation'} />
 
-				<main id="main-content" className="main" ref={mainRef}>
-					<div className="main-layout flex-wrap">
-						<Content />
-					</div>
-				</main>
+				<Slideout options={slideoutOptions}>
+					<Navigation data={navigationHeader} direction={'vertical'} disableTransition={true} label={'Mobile Navigation'} />
+				</Slideout>
+
+				<ContainerMain>{children}</ContainerMain>
 
 				<Footer />
-			</ErrorBoundary>
+
+				<ButtonScroll target={'#index'} label={'Scroll to top'} />
+			</div>
+
+			<ThemeToggle />
 		</div>
 	);
 };
 
-const ContainerError = () => {
+export const ContainerFull = (props: ContainerLayoutProps) => {
+	const { children } = props;
+
+	return <Content>{children}</Content>;
+};
+
+export const ContainerSidebar = (props: ContainerLayoutProps) => {
+	const { children } = props;
+
 	return (
-		<p>
-			Something went wrong. <Link to={'/'}>Go back</Link>.
-		</p>
+		<>
+			<Content>{children}</Content>
+
+			<Sidebar />
+		</>
 	);
 };

@@ -2,31 +2,33 @@
 import './styles/forms.scss';
 
 /* Packages */
-import { useRef, useState } from 'react';
-import type { InputEvent } from 'react';
+import type { Route } from 'next';
+import Link from 'next/link';
 
 /* Scripts */
 import type {
 	ButtonProps,
-	ButtonScrollProps,
+	ButtonLinkProps,
+	ChoiceProps,
 	DescriptionProps,
 	ErrorFieldProps,
-	FieldCloseProps,
 	FormProps,
 	FormActionsProps,
 	FormFieldProps,
 	FormFieldDetailsProps,
-	FormFieldWrapperProps,
 	InputProps,
 	RequiredProps,
 	SelectProps,
+	TextareaProps,
+	ToggleProps,
 } from './scripts/forms-types';
 import { forms } from './scripts/forms';
-import { useAppContext } from '@/context/scripts/context-hooks';
+import { context } from '@/context/scripts/context';
 
 /* Components */
 import { Alert } from '@/components/alert/Alert';
-import { Pixelated } from '@/components/blocks/Blocks';
+import { FieldClose } from './FormsClient';
+import { Icon } from '@/components/icons/Icons';
 
 export const Button = (props: ButtonProps) => {
 	const { children, className: propClassName, hideLabel = false, label, type = 'button', variant = 'primary', ...rest } = props;
@@ -42,11 +44,61 @@ export const Button = (props: ButtonProps) => {
 	);
 };
 
-export const ButtonScroll = (props: ButtonScrollProps) => {
-	const { offset = 0, target, ...rest } = props;
-	const { utilsBrowser } = useAppContext();
+export const ButtonLink = (props: ButtonLinkProps) => {
+	const { children, className: propClassName, hideLabel = false, label, url, variant = 'primary', ...rest } = props;
+	const buttonClass = variant != 'unstyled' && variant != 'link' ? 'button ' : '';
+	const variantClass = variant == 'link' ? `button-${variant} button-unstyled a` : `button-${variant}`;
+	const className = forms.build.className(`${buttonClass}${variantClass}`, propClassName, false, true);
+	const link = forms.get.link(url, context.variables.site.url);
+	const isExternal = link.type === 'external';
+	const newTabNote = ' (opens in a new tab)';
 
-	return <Button variant={'link'} onClick={(e) => utilsBrowser.scrollTo(e, target, offset)} {...rest} />;
+	// Button attributes
+	// Note: aria-label replaces the content, so it carries the new tab note when the label is hidden
+	const buttonAttributes = {
+		className: className,
+		'aria-label': hideLabel ? `${label}${isExternal ? newTabNote : ''}` : undefined,
+	};
+
+	// Button content
+	const buttonContent = (
+		<>
+			{children}
+			{hideLabel ? null : <span className="button-label">{label}</span>}
+			{isExternal && !hideLabel ? <span className="sr-only">{newTabNote}</span> : null}
+		</>
+	);
+
+	return link.type === 'internal' ? (
+		<Link {...buttonAttributes} href={link.url as Route} {...rest}>
+			{buttonContent}
+		</Link>
+	) : isExternal ? (
+		<a {...buttonAttributes} href={link.url} target="_blank" rel="noreferrer" {...rest}>
+			{buttonContent}
+		</a>
+	) : (
+		<a {...buttonAttributes} href={link.url} {...rest}>
+			{buttonContent}
+		</a>
+	);
+};
+
+export const Choice = (props: ChoiceProps) => {
+	const { active, className: propClassName, hideLabel = false, id, label, name, type = 'checkbox', ...rest } = props;
+	const className = forms.build.className(`choice choice-${type} pointer`, propClassName, rest?.disabled);
+
+	// Note: radios in the same group need to share a name, so pass it in (checkboxes fall back to their id)
+	// Note: the icon is always rendered and shown with :checked in CSS, so leave active out (and use defaultChecked) for static choices that need no React state
+	return (
+		<label className={className} htmlFor={id}>
+			<Icon name={type == 'radio' ? 'dot' : 'check'} />
+
+			<input id={id} className={`choice-input choice-input-${type} sr-only`} checked={active} name={name ?? id} type={type} {...rest} />
+
+			<span className={`choice-label${hideLabel ? ' sr-only' : ''}`}>{label}</span>
+		</label>
+	);
 };
 
 export const Form = (props: FormProps) => {
@@ -99,9 +151,7 @@ export const FormField = (props: FormFieldProps) => {
 				</div>
 			)}
 
-			<div className="form-field-control" data-group-id={isChoice ? id : null}>
-				{children}
-			</div>
+			<div className="form-field-control">{children}</div>
 		</Tag>
 	);
 };
@@ -132,18 +182,16 @@ export const Input = (props: InputProps) => {
 
 	return (
 		<FormField {...formFieldAttributes}>
-			<FormFieldWrapper className="input-wrapper">
-				<FieldClose defaultValue={rest.defaultValue} hasClose={hasClose} value={rest.value}>
-					<input {...inputAttributes} type={type} {...rest} />
-				</FieldClose>
-			</FormFieldWrapper>
+			<FieldClose defaultValue={rest.defaultValue} hasClose={hasClose} value={rest.value}>
+				<input {...inputAttributes} type={type} {...rest} />
+			</FieldClose>
 			<FormFieldDetails description={description} descriptionId={descriptionId} error={error} errorId={errorId} />
 		</FormField>
 	);
 };
 
 export const Select = (props: SelectProps) => {
-	const { children, className: propClassName, description = '', error = '', hideLabel = false, id, label, required = false, ...rest } = props;
+	const { children, className: propClassName, description = '', error = '', hideLabel = false, icon, id, label, required = false, ...rest } = props;
 	const className = forms.build.className(`select`, propClassName, rest?.disabled, true);
 	const { descriptionId, errorId } = forms.get.ids({ description, error, id });
 
@@ -155,16 +203,63 @@ export const Select = (props: SelectProps) => {
 
 	return (
 		<FormField {...formFieldAttributes}>
-			<FormFieldWrapper className="select-wrapper">
+			<div className="select-wrapper">
 				<select {...selectAttributes} {...rest}>
 					{children}
 				</select>
-				<span className="select-arrow" aria-hidden="true">
-					^
-				</span>
-			</FormFieldWrapper>
+				<Icon name={icon ?? 'chevron-down'} />
+			</div>
 			<FormFieldDetails description={description} descriptionId={descriptionId} error={error} errorId={errorId} />
 		</FormField>
+	);
+};
+
+export const Textarea = (props: TextareaProps) => {
+	const {
+		className: propClassName,
+		description = '',
+		error = '',
+		hasClose = false,
+		hideLabel = false,
+		id,
+		label,
+		required = false,
+		...rest
+	} = props;
+	const className = forms.build.className(`textarea`, propClassName, rest?.disabled);
+	const { descriptionId, errorId } = forms.get.ids({ description, error, id });
+
+	// Form field attributes
+	const formFieldAttributes = forms.build.formFieldAttributes({ hideLabel, id, label, required });
+
+	// Textarea attributes
+	const textareaAttributes = forms.build.fieldAttributes(id, className, descriptionId, error, errorId, required);
+
+	return (
+		<FormField {...formFieldAttributes}>
+			<FieldClose defaultValue={rest.defaultValue} hasClose={hasClose} value={rest.value}>
+				<textarea {...textareaAttributes} {...rest} />
+			</FieldClose>
+			<FormFieldDetails description={description} descriptionId={descriptionId} error={error} errorId={errorId} />
+		</FormField>
+	);
+};
+
+export const Toggle = (props: ToggleProps) => {
+	const { active = false, className: propClassName, hideLabel = false, id, label, ...rest } = props;
+	const toggleClass = `toggle${active ? ' toggle-active' : ''}`;
+	const className = forms.build.className(`${toggleClass} flex-nowrap flex-align-items-center pointer`, propClassName, rest?.disabled);
+
+	return (
+		<label className={className} htmlFor={id}>
+			<span className="toggle-slider" aria-hidden="true">
+				<span className="toggle-slider-circle"></span>
+			</span>
+
+			<span className={`toggle-label${hideLabel ? ' sr-only' : ''}`}>{label}</span>
+
+			<input id={id} className="sr-only" checked={active} name={id} role="switch" type="checkbox" {...rest} />
+		</label>
 	);
 };
 
@@ -189,51 +284,6 @@ const ErrorField = (props: ErrorFieldProps) => {
 	) : null;
 };
 
-const FieldClose = (props: FieldCloseProps) => {
-	const { children, defaultValue, hasClose, value } = props;
-	const fieldRef = useRef<HTMLDivElement>(null);
-	const [hasInput, setHasInput] = useState(forms.clearable.hasValue(defaultValue));
-
-	// Show the clear button while the field has a value
-	// Note: controlled fields follow their value prop, so changes made outside the field (e.g. a reset) update the button too
-	const isActive = value !== undefined ? forms.clearable.hasValue(value) : hasInput;
-
-	// Track the value of uncontrolled fields as the user types
-	const handleInput = (e: InputEvent<HTMLDivElement>) => {
-		const field = e.target as HTMLInputElement | HTMLTextAreaElement;
-		setHasInput(forms.clearable.hasValue(field.value));
-	};
-
-	// Clear the field and return focus to it
-	const clearField = () => {
-		const field = fieldRef.current?.querySelector<HTMLInputElement | HTMLTextAreaElement>('.input, .textarea');
-		if (!field) return;
-
-		forms.clearable.clear(field);
-		field.focus();
-	};
-
-	// Wrap the field with a clear button
-	// Note: only the field and button are wrapped, so a description or error below can't push the button out of place
-	return hasClose ? (
-		<div className="form-field-close" ref={fieldRef} onInput={handleInput}>
-			{children}
-			<Button
-				className={`button-close${isActive ? ' button-active' : ''}`}
-				hideLabel={true}
-				label={'Clear'}
-				onClick={clearField}
-				type={'button'}
-				variant={'unstyled'}
-			>
-				x
-			</Button>
-		</div>
-	) : (
-		children
-	);
-};
-
 const FormFieldDetails = (props: FormFieldDetailsProps) => {
 	const { description, descriptionId, error, errorId } = props;
 
@@ -242,17 +292,6 @@ const FormFieldDetails = (props: FormFieldDetailsProps) => {
 			<Description description={description} id={descriptionId} />
 			<ErrorField error={error} id={errorId} />
 		</>
-	);
-};
-
-const FormFieldWrapper = (props: FormFieldWrapperProps) => {
-	const { children } = props;
-	const className = forms.build.className(`form-field-wrapper`, props?.className);
-
-	return (
-		<div className={className}>
-			<Pixelated>{children}</Pixelated>
-		</div>
 	);
 };
 

@@ -1,0 +1,108 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/alexandria/functions';
+@use 'pkg:@displaycoffee/alexandria/mixins';
+@use '_core/styles/_theme';
+
+//// DROPDOWN
+//// --------------------------------------------------------------------------
+
+	// Colors
+
+	$dropdown-color-01: theme.$color-border; // dropdown button border
+	$dropdown-color-02: theme.$color-bg; // dropdown button background
+	$dropdown-color-03: theme.$color-body; // dropdown button label
+	$dropdown-color-04: null; // dropdown content border
+	$dropdown-color-05: null; // dropdown content background
+
+	// Configuration
+
+	$dropdown-height: 35px; // height of dropdown button
+	$dropdown-spacing: theme.$spacing-x2; // overall spacing of dropdown
+	$dropdown-content-gap: -1px; // spacing between dropdown button and content
+	$dropdown-duration: theme.$duration-base; // duration of open / close transitions
+	$dropdown-transform-closed: translateY(-4px) scale(0.98); // content position when closed - slides and grows slightly from the button
+	$dropdown-transition-closed: opacity $dropdown-duration ease, transform $dropdown-duration ease, visibility $dropdown-duration, z-index 0s $dropdown-duration; // transition properties for closing - z-index drop is delayed until the close finishes
+	$dropdown-transition-open: opacity $dropdown-duration ease, transform $dropdown-duration ease, visibility $dropdown-duration; // transition properties for opening
+
+	// Style block
+
+	.dropdown {
+		position: relative;
+		&.dropdown-expanded {
+			.dropdown-button {
+				.dropdown-button-toggle .icon-wrapper {
+					transform: rotate(180deg);
+				}
+			}
+			.dropdown-content {
+				transition: $dropdown-transition-open;
+				z-index: 1;
+				opacity: 1;
+				visibility: visible;
+				transform: none;
+			}
+		}
+		.dropdown-button, .dropdown-content {
+			border: 1px solid transparent;
+			@if not $dropdown-color-04 or $dropdown-color-01 == $dropdown-color-04 {
+				border-color: $dropdown-color-01;
+			}
+			@if not $dropdown-color-05 or $dropdown-color-02 == $dropdown-color-05 {
+				background-color: $dropdown-color-02;
+			}
+		}
+		.dropdown-button {
+			height: $dropdown-height;
+			line-height: $dropdown-height;
+			gap: $dropdown-spacing;
+			padding: 0 $dropdown-spacing;
+			@if $dropdown-color-01 != $dropdown-color-04 {
+				border-color: $dropdown-color-01;
+			}
+			@if $dropdown-color-02 != $dropdown-color-05 {
+				background-color: $dropdown-color-02;
+			}
+			&, .dropdown-button-toggle {
+				@include mixins.flex-layout((flex-flow: row nowrap, align-items: center));
+				cursor: pointer;
+			}
+			a, .dropdown-button-toggle {
+				min-width: 1px;
+			}
+			a {
+				flex: 0 1 auto;
+			}
+			.dropdown-button-toggle {
+				flex: 1 1 0%;
+				.icon-wrapper {
+					transition: transform ease $dropdown-duration;
+					margin-left: auto;
+					order: 9999;
+					.icon path {
+						stroke: $dropdown-color-03;
+					}
+				}
+				.button-label {
+					color: $dropdown-color-03;
+				}
+			}
+		}
+		.dropdown-content {
+			@include mixins.position($top: auto, $left: 0, $right: 0, $z: -1);
+			margin: $dropdown-content-gap 0 0 0;
+			opacity: 0;
+			visibility: hidden;
+			transition: $dropdown-transition-closed;
+			transform-origin: top;
+			@media (prefers-reduced-motion: no-preference) {
+				transform: $dropdown-transform-closed;
+			}
+			padding: $dropdown-spacing;
+			@if $dropdown-color-04 and $dropdown-color-01 != $dropdown-color-04 {
+				border-color: $dropdown-color-04;
+			}
+			@if $dropdown-color-05 and $dropdown-color-02 != $dropdown-color-05 {
+				background-color: $dropdown-color-05;
+			}
+		}
+	}

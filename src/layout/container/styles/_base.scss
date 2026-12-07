@@ -1,6 +1,6 @@
 // Local Sass modules
-@use 'pkg:@displaycoffee/burmecia/functions';
-@use 'pkg:@displaycoffee/burmecia/mixins';
+@use 'pkg:@displaycoffee/alexandria/functions';
+@use 'pkg:@displaycoffee/alexandria/mixins';
 @use '_core/styles/_theme';
 
 //// ELEMENTS
@@ -13,7 +13,7 @@
 	// Configuration
 
 	$base-elements-spacing: theme.$spacing-x4; // overall spacing of theme
-	$base-elements-body-spacing-vertical: theme.$spacing-x12; // top / bottom spacing for body
+	$base-elements-body-spacing-vertical: theme.$spacing-x8; // top / bottom spacing for body
 	$base-elements-body-spacing-horizontal: 0; // left / right spacing for body
 
 	// Style block
@@ -58,4 +58,14 @@
 	}
 	.scrollbar {
 		@include mixins.scrollbar('&', $base-helpers-scrollbar-width, $base-helpers-scrollbar-height, $base-helpers-color-01, $base-helpers-color-02);
+	}
+	@include mixins.respond(theme.$breakpoint-md - 1, max-width) {
+		html body .hide-mobile {
+			display: none;
+		}
+	}
+	@include mixins.respond(theme.$breakpoint-md) {
+		html body .hide-desktop {
+			display: none;
+		}
 	}

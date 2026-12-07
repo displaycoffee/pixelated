@@ -2,19 +2,19 @@
 import './styles/header.scss';
 
 /* Packages */
-import { Link } from '@tanstack/react-router';
+import Link from 'next/link';
 
 /* Scripts */
-import { useAppContext } from '@/context/scripts/context-hooks';
+import { context } from '@/context/scripts/context';
 
 export const Header = () => {
-	const { variables } = useAppContext();
+	const { variables } = context;
 
 	return (
 		<header className="header">
 			<h1 className="header-title">
-				<Link className={'no-decoration'} to={'/'}>
-					{variables.site.name}.
+				<Link className={'no-decoration'} href={'/'}>
+					{variables.site.name}
 				</Link>
 			</h1>
 		</header>

@@ -1,34 +1,7 @@
 /* Packages */
-import type { AnchorHTMLAttributes, HTMLAttributes, OlHTMLAttributes, ReactNode } from 'react';
+import type { AnchorHTMLAttributes, OlHTMLAttributes, ReactNode } from 'react';
 
 /* Type definitions */
-type BlockShared = {
-	children: ReactNode;
-	className?: string;
-};
-
-type Block = BlockShared & {
-	columns?: boolean;
-};
-
-type Data = {
-	children: ReactNode;
-	label: string;
-};
-
-type DataAttributes = HTMLAttributes<HTMLDivElement>;
-
-type DataColumn = {
-	label: string;
-	value?: string | number;
-};
-
-type DataRow = {
-	children: ReactNode;
-};
-
-type Pixelated = BlockShared;
-
 type LinkExternal = {
 	children: ReactNode;
 	className?: string;
@@ -41,20 +14,18 @@ type List = {
 	variant?: 'ol' | 'ol-unstyled' | 'ul' | 'ul-unstyled';
 } & Omit<OlHTMLAttributes<HTMLOListElement>, 'children' | 'className' | 'variant'>;
 
-/* Export types */
-export type DataAttributesType = DataAttributes;
+type Section = {
+	children: ReactNode;
+	className?: string;
+	hasScroll?: boolean;
+	id?: string;
+	target?: string;
+	title?: string;
+};
 
 /* Export prop types */
-export type BlockProps = Block;
-
-export type DataProps = Data;
-
-export type DataColumnProps = DataColumn;
-
-export type DataRowProps = DataRow;
-
 export type LinkExternalProps = LinkExternal;
 
 export type ListProps = List;
 
-export type PixelatedProps = Pixelated;
+export type SectionProps = Section;

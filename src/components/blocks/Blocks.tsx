@@ -2,95 +2,7 @@
 import './styles/blocks.scss';
 
 /* Scripts */
-import type {
-	BlockProps,
-	DataProps,
-	DataAttributesType,
-	DataColumnProps,
-	DataRowProps,
-	LinkExternalProps,
-	ListProps,
-	PixelatedProps,
-} from './scripts/blocks-types';
-import { useRespond } from '@displaycoffee/burmecia/hooks';
-import { useAppContext } from '@/context/scripts/context-hooks';
-
-export const Block = (props: BlockProps) => {
-	const { children, className, columns } = props;
-	const blockClass = className ? `${className} ` : '';
-
-	return <div className={`${blockClass}block${columns ? ' block-columns' : ''} pixelated`}>{children}</div>;
-};
-
-export const Data = (props: DataProps) => {
-	const { children, label } = props;
-	const { theme } = useAppContext();
-	const isDesktop = useRespond(theme.breakpoints.md);
-
-	// Set data attributes
-	let dataAttributes: DataAttributesType = {
-		className: `data block pixelated`,
-	};
-	if (isDesktop) {
-		dataAttributes = {
-			...dataAttributes,
-			'aria-label': label,
-			role: 'table',
-		};
-	}
-
-	return <div {...dataAttributes}>{children}</div>;
-};
-
-export const DataRow = (props: DataRowProps) => {
-	const { children } = props;
-	const { theme } = useAppContext();
-	const isDesktop = useRespond(theme.breakpoints.md);
-
-	// Set row attributes
-	let rowAttributes: DataAttributesType = {
-		className: `data-row row row-wrap row-spacing-${isDesktop ? 10 : 5}`,
-	};
-	if (isDesktop) {
-		rowAttributes = {
-			...rowAttributes,
-			role: 'row',
-		};
-	}
-
-	return <div {...rowAttributes}>{children}</div>;
-};
-
-export const DataColumn = (props: DataColumnProps) => {
-	const { label, value } = props;
-	const { theme, utils } = useAppContext();
-	const isDesktop = useRespond(theme.breakpoints.md);
-	const isHeader = value === undefined;
-
-	// Set column attributes
-	let columnAttributes: DataAttributesType = {
-		className: `data-column column ${utils.handleize(label)}`,
-	};
-	if (isDesktop) {
-		columnAttributes = {
-			...columnAttributes,
-			role: isHeader ? 'columnheader' : 'cell',
-		};
-	}
-
-	return (
-		<div {...columnAttributes}>
-			{isHeader ? (
-				<strong>{label}</strong>
-			) : isDesktop ? null : (
-				<>
-					<strong>{label}:</strong>{' '}
-				</>
-			)}
-			{value ? value : ''}
-		</div>
-	);
-};
+import type { LinkExternalProps, ListProps } from './scripts/blocks-types';
 
 export const LinkExternal = (props: LinkExternalProps) => {
 	const { children, className, href, ...rest } = props;
@@ -117,11 +29,4 @@ export const List = (props: ListProps) => {
 			{children}
 		</Tag>
 	);
-};
-
-export const Pixelated = (props: PixelatedProps) => {
-	const { children, className } = props;
-	const pixelatedClass = className ? `${className} ` : '';
-
-	return <div className={`${pixelatedClass}pixelated`}>{children}</div>;
 };

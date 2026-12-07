@@ -1,4 +1,5 @@
 /* Packages */
+import type { Route } from 'next';
 import type { ReactNode } from 'react';
 
 /* Type definitions */
@@ -6,6 +7,7 @@ type NavigationComponent = {
 	data: NavigationMap | NavigationItem[];
 	direction?: 'horizontal' | 'vertical';
 	disableTransition?: boolean;
+	hideMobile?: boolean;
 	label: string;
 };
 
@@ -16,13 +18,20 @@ type NavigationItemComponent = {
 	navigationLinkClass: string;
 };
 
+type NavigationLinkComponent = {
+	className: string;
+	disableTransition: boolean;
+	href: Route;
+	label: string;
+};
+
 /* What Navigation renders, whether the items come from a NavigationMap (navigation.ts) or a list from another source */
 type NavigationItem = {
 	children?: NavigationItem[];
 	id: string;
 	isRoute: boolean;
 	label: string;
-	url: string;
+	url: Route;
 };
 
 type NavigationFlatItem = NavigationItem & {
@@ -38,7 +47,7 @@ type NavigationMapItem = {
 	isRoute: boolean;
 	label: string;
 	showInNav: boolean;
-	url: string;
+	url: Route;
 };
 
 type NavigationMap = {
@@ -70,3 +79,5 @@ export type NavigationMapItemOptionsType = NavigationMapItemOptions;
 export type NavigationComponentProps = NavigationComponent;
 
 export type NavigationItemComponentProps = NavigationItemComponent;
+
+export type NavigationLinkComponentProps = NavigationLinkComponent;

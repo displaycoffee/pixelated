@@ -1,6 +1,6 @@
 // Local Sass modules
-@use 'pkg:@displaycoffee/burmecia/functions';
-@use 'pkg:@displaycoffee/burmecia/mixins';
+@use 'pkg:@displaycoffee/alexandria/functions';
+@use 'pkg:@displaycoffee/alexandria/mixins';
 @use '_core/styles/_theme';
 
 //// BASE STYLES
@@ -44,7 +44,6 @@
 		max-width: theme.$container-width;
 		margin: 0 auto;
 		padding: 0 theme.$spacing-x4;
-		text-align: center;
 		& > * {
 			margin: 0 0 theme.$spacing-x8 0;
 			&:last-child {
@@ -73,4 +72,4 @@
 				}
 			}
 		}
-	}	
+	}

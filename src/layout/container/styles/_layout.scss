@@ -1,6 +1,6 @@
 // Local Sass modules
-@use 'pkg:@displaycoffee/burmecia/functions';
-@use 'pkg:@displaycoffee/burmecia/mixins';
+@use 'pkg:@displaycoffee/alexandria/functions';
+@use 'pkg:@displaycoffee/alexandria/mixins';
 @use '_core/styles/_theme';
 @use '_extends';
 
@@ -8,7 +8,7 @@
 //// --------------------------------------------------------------------------
 
 	// Style block
-	
+
 	.flex-wrap {
 		@extend %flex-wrap;
 	}

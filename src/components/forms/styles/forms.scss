@@ -1,6 +1,6 @@
 // Local Sass modules
-@use 'pkg:@displaycoffee/burmecia/functions';
-@use 'pkg:@displaycoffee/burmecia/mixins';
+@use 'pkg:@displaycoffee/alexandria/functions';
+@use 'pkg:@displaycoffee/alexandria/mixins';
 @use '_core/styles/_theme';
 
 //// FORMS
@@ -60,9 +60,8 @@
 	// Configuration
 	
 	$forms-button-spacing: 0 theme.$spacing-x4; // button spacing
-	$forms-button-height: 34px; // button height
-	$forms-button-border-width: 4px; // button border width
-	$forms-button-pixel-size: 4px; // button pixel size
+	$forms-button-height: 35px; // button height
+	$forms-button-border-width: 1px; // button border width
 
 	// Style block
 
@@ -72,103 +71,46 @@
 		border: 0;
 	}
 	.button {
-		position: relative;
 		max-width: 100%;
 		padding: $forms-button-spacing;
-		border: $forms-button-pixel-size solid transparent;
-		border-top: 0;
-		border-bottom: 0;
-		margin: $forms-button-pixel-size 0;
+		@if $forms-button-border-width {
+			border: $forms-button-border-width solid transparent;
+		}
 		height: $forms-button-height;
 		line-height: $forms-button-height;
-		&:before, &:after {
-			content: '';
-			display: block;
-			@include mixins.position($left: 0, $right: 0);
-			margin: auto;
-			height: $forms-button-pixel-size;
-		}
-		&:before {
-			top: -#{$forms-button-pixel-size};
-		}
-		&:after {
-			bottom: -#{$forms-button-pixel-size};
-		}		
-		&:focus, &:focus-visible {
-			outline: 0;
-		}
 		.button-label {
 			line-height: 1.5;
 			@include mixins.ellipsis;
 		}
 	}
 	.button-primary {
+		background-color: $forms-button-color-01;
 		border-color: $forms-button-color-02;
 		color: $forms-button-color-03;
-		&, &:before, &:after {
-			background-color: $forms-button-color-01;
-		}
-		@if $forms-button-color-02 {
-			&:focus, &:focus-visible {
-				border-left-color: color-mix(in srgb, #{$forms-button-color-02} 80%, black);
-				border-right-color: color-mix(in srgb, #{$forms-button-color-02} 80%, black);
-				&:before, &:after {
-					background-color: color-mix(in srgb, #{$forms-button-color-02} 80%, black);
-				}
-			}		
-		}
 		&:hover {
+			background-color: $forms-button-color-04;
 			border-color: $forms-button-color-05;
 			color: $forms-button-color-06;
-			&, &:before, &:after {
-				background-color: $forms-button-color-04;
-			}
 		}
 	}
 	.button-secondary {
+		background-color: $forms-button-color-07;
 		border-color: $forms-button-color-08;
 		color: $forms-button-color-09;
-		&, &:before, &:after {
-			background-color: $forms-button-color-07;
-		}
-		@if $forms-button-color-08 {
-			&:focus, &:focus-visible {
-				border-left-color: color-mix(in srgb, #{$forms-button-color-08} 80%, black);
-				border-right-color: color-mix(in srgb, #{$forms-button-color-08} 80%, black);
-				&:before, &:after {
-					background-color: color-mix(in srgb, #{$forms-button-color-08} 80%, black);
-				}
-			}		
-		}
 		&:hover {
+			background-color: $forms-button-color-10;
 			border-color: $forms-button-color-11;
 			color: $forms-button-color-12;
-			&, &:before, &:after {
-				background-color: $forms-button-color-10;
-			}
 		}
 	}
 	.button-tertiary {
+		background-color: $forms-button-color-13;
 		border-color: $forms-button-color-14;
 		color: $forms-button-color-15;
-		&, &:before, &:after {
-			background-color: $forms-button-color-13;
-		}
-		@if $forms-button-color-14 {
-			&:focus, &:focus-visible {
-				border-left-color: color-mix(in srgb, #{$forms-button-color-14} 80%, white);
-				border-right-color: color-mix(in srgb, #{$forms-button-color-14} 80%, white);
-				&:before, &:after {
-					background-color: color-mix(in srgb, #{$forms-button-color-14} 80%, white);
-				}
-			}		
-		}
 		&:hover {
+			background-color: $forms-button-color-16;
 			border-color: $forms-button-color-17;
 			color: $forms-button-color-18;
-			&, &:before, &:after {
-				background-color: $forms-button-color-16;
-			}
 		}
 	}
 	.button-unstyled {
@@ -176,14 +118,82 @@
 		background-color: transparent;
 	}
 
+//// FORMS - CHOICE
+//// --------------------------------------------------------------------------
+
+	// Colors
+
+	$forms-choice-color-01: theme.$color-form-field-bg; // choice background
+	$forms-choice-color-02: theme.$color-form-field-border; // choice border
+	$forms-choice-color-03: null; // active choice background
+	$forms-choice-color-04: null; // active choice border
+	$forms-choice-color-05: null; // active choice color
+
+	// Configuration
+	
+	$forms-choice-size: 16px; // choice height
+	$forms-choice-vertical: 2.5px; // vertical position of choice
+	$forms-choice-horizontal: 0; // horizontal position of choice
+	$forms-choice-alignment: left; // choice aligned left or right
+	$forms-choice-spacing: theme.$spacing-x2; // spacing between checkbox and label
+	$forms-choice-border-width: 1px; // choice border width
+	$forms-choice-active-border-width: null; // active choice border width
+
+	// Variables
+
+	$forms-choice-align: if(sass($forms-choice-alignment == left or $forms-choice-alignment == right): $forms-choice-alignment; else: left);
+
+	// Style block
+
+	.choice {
+		position: relative;
+		padding: 0;
+		padding-#{$forms-choice-align}: $forms-choice-size + $forms-choice-horizontal + $forms-choice-spacing;
+		display: block;
+		.icon-wrapper {
+			@include mixins.sizing($forms-choice-size);
+			@include mixins.position($top: $forms-choice-vertical);
+			#{$forms-choice-align}: $forms-choice-horizontal;
+			padding: 2px;
+			background-color: $forms-choice-color-01;
+			@if $forms-choice-border-width and $forms-choice-color-02 {
+				border: $forms-choice-border-width solid $forms-choice-color-02;
+			}
+			.icon {
+				@include mixins.sizing(100%);
+				visibility: hidden;
+			}
+		}
+	}
+	.choice-checkbox {
+		.icon-wrapper {}
+	}
+	.choice-radio {
+		.icon-wrapper {
+			border-radius: 50%;
+			.icon circle {
+				stroke-width: 16;
+			}
+		}
+	}
+	.choice:has(.choice-input:checked) {
+		.icon-wrapper {
+			background-color: $forms-choice-color-03;
+			border-color: $forms-choice-color-04;
+			border-width: $forms-choice-active-border-width;
+			color: $forms-choice-color-05;
+			.icon {
+				visibility: visible;
+			}
+		}
+	}
+
 //// FORMS - DESCRIPTION
 //// --------------------------------------------------------------------------
 
 	// Style block
 
-	.form-description {
-		font-size: functions.em(12px, rem);
-	}
+	.form-description {}
 
 //// FORMS - FORM
 //// --------------------------------------------------------------------------
@@ -213,7 +223,7 @@
 	
 	$forms-form-field-bp: theme.$breakpoint-sm; // breakpoint
 	$forms-form-field-spacing: theme.$spacing-x4; // spacing for field wrapper
-	$forms-form-field-label-width: 130px; // width for field label
+	$forms-form-field-label-width: 100px; // width for field label
 	$forms-form-field-label-vertical: 5px; // position for label inside field wrapper
 
 	// Variables
@@ -224,9 +234,8 @@
 
 	.form-field {
 		@include mixins.flex-layout((flex-flow: row wrap));
-		gap: $forms-form-field-spacing-half;
-		text-align: left;
-		&:has(.choice-wrapper) {
+		gap: $forms-form-field-spacing-half $forms-form-field-spacing;
+		&:has(.choice) {
 			.form-field-label {
 				top: 0;
 			}
@@ -258,30 +267,6 @@
 			}
 		}
 	}
-
-//// FORMS - FORM FIELD WRAPPER
-//// --------------------------------------------------------------------------
-
-	// Configuration
-	
-	$forms-form-wrapper-pixel-size: 4px; // pixel size for form field wrapper wrapper
-	
-	// Style blocks
-				
-	.form-field-wrapper {
-		.pixelated {
-			width: 100%;
-			padding: 0;
-		}
-		.select, .input-freeform {
-			border: 0;
-			background-color: transparent;
-			&:focus-visible {
-				outline: 0;
-			}
-		}
-	}
-
 
 //// FORMS - FORM FIELD CLOSE
 //// --------------------------------------------------------------------------
@@ -325,11 +310,10 @@
 
 	// Configuration
 	
-	$forms-input-spacing: 0 theme.$spacing-x4; // input spacing
-	$forms-input-height: 34px; // input height
+	$forms-input-spacing: 0 theme.$spacing-x2; // input spacing
+	$forms-input-height: 35px; // input height
 	$forms-input-border-width: 1px; // input border width
 	$forms-input-color-type-size: 30px; // size of color input
-	$forms-input-transition: background-color 600000s 0s, color 600000s 0s; // transition for background color
 
 	// Style block
 
@@ -343,14 +327,8 @@
 		}
 		@if $forms-input-color-03 {
 			@include mixins.placeholder {
-				color: color-mix(in srgb, #{$forms-input-color-03} 70%, transparent);
+				color: color-mix(in srgb, #{$forms-input-color-03} 50%, transparent);
 			}
-		}
-		&:-webkit-autofill,
-		&:-webkit-autofill:hover,
-		&:-webkit-autofill:focus,
-		&:-webkit-autofill:active {
-			transition: $forms-input-transition;
 		}
 	}
 	.input-color {
@@ -389,13 +367,13 @@
 
 	// Configuration
 	
-	$forms-select-spacing: 0 theme.$spacing-x8 0 theme.$spacing-x4; // select spacing
-	$forms-select-height: 34px; // select height
+	$forms-select-spacing: 0 theme.$spacing-x8 0 theme.$spacing-x2; // select spacing
+	$forms-select-height: 35px; // select height
 	$forms-select-border-width: 1px; // select border width
 
 	// Style block
 
-	.select, .select-wrapper .select-arrow {
+	.select, .select-wrapper .icon-wrapper {
 		color: $forms-select-color-03;
 	}
 	.select {
@@ -409,13 +387,126 @@
 	}
 	.select-wrapper {
 		position: relative;
-		.select-arrow {
-			display: block;
-			@include mixins.position($top: 0, $bottom: 0, $right: theme.$spacing-x4);
-			transform: rotate(180deg);
-			font-size: functions.em(24px, rem);
-			line-height: 1;
-			height: 12px;
+		.icon-wrapper {
+			@include mixins.position($top: 0, $bottom: 0, $right: theme.$spacing-x2);
 			margin: auto 0;
+		}
+	}
+
+//// FORMS - TEXTAREA
+//// --------------------------------------------------------------------------
+
+	// Colors
+
+	$forms-textarea-color-01: theme.$color-form-field-bg; // textarea background
+	$forms-textarea-color-02: theme.$color-form-field-border; // textarea border
+	$forms-textarea-color-03: theme.$color-form-field-body; // textarea color
+
+	// Configuration
+	
+	$forms-textarea-spacing: theme.$spacing-x2; // textarea spacing
+	$forms-textarea-min-height: 150px; // textarea min-height
+	$forms-textarea-border-width: 1px; // textarea border width
+
+	// Style block
+
+	.textarea {
+		@include mixins.sizing(100%, auto);
+		min-height: $forms-textarea-min-height;
+		padding: $forms-textarea-spacing;
+		background-color: $forms-textarea-color-01;
+		color: $forms-textarea-color-03;
+		@if $forms-textarea-border-width and $forms-textarea-color-02 {
+			border: $forms-textarea-border-width solid $forms-textarea-color-02;
+		}
+		@if $forms-textarea-color-03 {
+			@include mixins.placeholder {
+				color: color-mix(in srgb, #{$forms-textarea-color-03} 50%, transparent);
+			}
+		}
+	}
+
+//// FORMS - TOGGLE
+//// --------------------------------------------------------------------------
+
+	// Colors
+
+	$forms-toggle-color-01: theme.$color-inactive; // toggle background
+	$forms-toggle-color-02: null; // toggle border
+	$forms-toggle-color-03: theme.$color-bg; // toggle circle
+	$forms-toggle-color-04: theme.$color-active; // active toggle background
+	$forms-toggle-color-05: null; // active toggle border
+	$forms-toggle-color-06: null; // active toggle circle
+
+	// Configuration
+	
+	$forms-toggle-spacing: theme.$spacing-x2; // spacing between toggle and label
+	$forms-toggle-width: 100px; // toggle width
+	$forms-toggle-height: 25px; // toggle height
+	$forms-toggle-border-radius: 25px; // toggle radius
+	$forms-toggle-border-width: null; // toggle border width
+	$forms-toggle-circle-offset: 4px; // position of toggle circle
+
+	// Variables
+
+	$forms-toggle-border-width-calc: if(sass($forms-toggle-border-width): calc($forms-toggle-border-width * 2); else: 0);
+	$forms-toggle-circle-size: $forms-toggle-height - $forms-toggle-border-width-calc;
+
+	// Style block
+
+	.toggle {
+		gap: $forms-toggle-spacing;
+		&, .toggle-slider {
+			position: relative;
+		}
+		.toggle-slider, .toggle-slider .toggle-slider-circle, .toggle-slider .toggle-slider-circle:after, .toggle-label {
+			display: block;
+		}
+		.toggle-label, .toggle-slider {
+			min-width: 1px;
+		}
+		.toggle-slider {
+			flex: 0 0 auto;
+			@include mixins.sizing($forms-toggle-width, $forms-toggle-height);
+			background-color: $forms-toggle-color-01;
+			@if $forms-toggle-border-width and $forms-toggle-color-02 {
+				border: $forms-toggle-border-width solid $forms-toggle-color-02;
+			}
+			border-radius: $forms-toggle-border-radius;
+			transition: background-color 0.35s ease;
+			.toggle-slider-circle {
+				@include mixins.sizing($forms-toggle-circle-size, auto);
+				@include mixins.position($left: 0, $top: 0, $bottom: 0);
+				padding: $forms-toggle-circle-offset;
+				transition: transform 0.35s ease;
+				&:after {
+					content: '';
+					@include mixins.sizing(100%);
+					background-color: $forms-toggle-color-03;
+					border-radius: 50%;
+				}
+			}
+		}
+		.toggle-label {
+			min-width: 1px;
+		}
+	}
+	.toggle-active {
+		.toggle-slider {
+			background-color: $forms-toggle-color-04;
+			@if $forms-toggle-border-width and $forms-toggle-color-05 {
+				border-color: $forms-toggle-color-05;
+			}
+			.toggle-slider-circle {
+				transform: translateX($forms-toggle-width - $forms-toggle-circle-size - $forms-toggle-border-width-calc);
+				&:after {
+					background-color: $forms-toggle-color-06;
+				}
+			}
+		}
+	}
+	.form-field:has(.toggle) {
+		.form-field-label {
+			margin: 0 0 theme.$spacing-x2 0;
 		}
 	}
