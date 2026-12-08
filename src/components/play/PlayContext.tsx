@@ -1,0 +1,22 @@
+/* Packages */
+import { createContext, useReducer } from 'react';
+
+/* Scripts */
+import type { PlayContextProps, PlayContextValuesType } from './scripts/play-types';
+import { game as gameUtils } from './scripts/play-game';
+
+/* Create context */
+export const PlayContext = createContext({} as PlayContextValuesType);
+
+/* Create Context wrapper */
+export const PlayContextProvider = ({ children }: PlayContextProps) => {
+	// Set game state
+	const [game, dispatch] = useReducer(gameUtils.reducer, gameUtils.initialState);
+
+	const values: PlayContextValuesType = {
+		game,
+		dispatch,
+	};
+
+	return <PlayContext value={values}>{children}</PlayContext>;
+};

@@ -3,13 +3,9 @@
 @use 'pkg:@displaycoffee/alexandria/mixins';
 @use '_core/styles/_theme';
 
-//// INDEX
+//// PLAY
 //// --------------------------------------------------------------------------
 
 	// Style block
 
-	.page-index {
-		.dropdown {
-			max-width: 400px;
-		}
-	}
+	.play {}

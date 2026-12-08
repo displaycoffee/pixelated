@@ -1,4 +1,5 @@
 /* Scripts */
+import type { SettingType, SettingRowType } from './play-types';
 import { sql } from '@/_core/scripts/db';
 
 export const queries = {
