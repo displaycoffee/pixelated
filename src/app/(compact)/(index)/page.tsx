@@ -2,57 +2,23 @@
 import './styles/index.scss';
 
 /* Scripts */
-import { sql } from '@/_core/scripts/db';
+import { queries } from '@/_core/scripts/queries';
 
 /* Components */
-import { List } from '@/components/blocks/Blocks';
-import { Dropdown } from '@/components/dropdown/Dropdown';
+import { PlayClient } from '@/components/play/PlayClient';
 
 /* Page title */
-const title = 'Home';
+const title = 'Play';
 
-async function DataTest() {
-	const answersCount = await sql`select count(*) as total from answers`;
-	const hintsCount = await sql`select count(*) as total from hints`;
+export default async function Index() {
+	// Get settings from the database (runs on the server, at build time since nothing here is per-request)
+	const settings = await queries.get.settings();
 
 	return (
-		<p>
-			Something: {answersCount[0].total} - {hintsCount[0].total}
-		</p>
-	);
-}
+		<div className="play margin-trim">
+			<h2>{title} - Choose settings</h2>
 
-export default function Index() {
-	return (
-		<div className="index margin-trim">
-			<h2>{title}</h2>
-
-			<DataTest />
-
-			<p>This is an index page.</p>
-
-			<Dropdown buttonLabel={'Label'}>
-				<List>
-					<li>Item 1</li>
-					<li>Item 2</li>
-					<li>Item 3</li>
-					<li>Item 4</li>
-				</List>
-			</Dropdown>
-
-			<List>
-				<li>Item 1</li>
-				<li>Item 2</li>
-				<li>Item 3</li>
-				<li>Item 4</li>
-			</List>
-
-			<List variant={'ol'}>
-				<li>Item 1</li>
-				<li>Item 2</li>
-				<li>Item 3</li>
-				<li>Item 4</li>
-			</List>
+			{settings.length !== 0 ? <PlayClient settings={settings} /> : <p>Ooops.</p>}
 		</div>
 	);
 }

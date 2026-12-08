@@ -53,6 +53,31 @@ type Variables = {
 	site: Site;
 };
 
+/* Content type definitions */
+type Setting = {
+	id: string;
+	name: string;
+	type: string;
+	values: SettingValue[];
+};
+
+type SettingRow = {
+	setting: string;
+	setting_id: string;
+	setting_name: string;
+	type: string;
+	name: string;
+	description: string;
+	is_default: boolean;
+};
+
+type SettingValue = {
+	id: string;
+	name: string;
+	description: string;
+	isDefault: boolean;
+};
+
 declare global {
 	// Declare global types
 	type EventsType = Events;
@@ -74,6 +99,13 @@ declare global {
 	type UtilsBrowserType = UtilsBrowser;
 
 	type VariablesType = Variables;
+
+	// Declare global content types
+	type SettingType = Setting;
+
+	type SettingRowType = SettingRow;
+
+	type SettingValueType = SettingValue;
 
 	// Declare global prop types
 	type AppErrorProps = AppError;
