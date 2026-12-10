@@ -1,10 +1,3 @@
-/* Packages */
-// import type { QueryFunctionContext } from '@tanstack/react-query';
-// import type { SyntheticEvent } from 'react';
-//import type { UtilsType as UtilsSharedType, UtilsBrowserType as UtilsSharedBrowserType } from '@displaycoffee/burmecia/utils-types';
-// import type themeJson from '@/_core/tokens/theme.json';
-// import type { icons } from '@/_core/data/icons';
-
 /* Type definitions */
 type Actions = {
 	hasActions: boolean;
@@ -42,7 +35,7 @@ type CategoryNumbersMap = {
 
 type CategoryQuestions = {
 	id: string;
-	values: string[][][];
+	values: string[][];
 }[];
 
 type CategoryValues = Category & {
@@ -107,6 +100,12 @@ type Pagination = {
 	resetGame: () => void;
 };
 
+type PixelRow = {
+	colors: string[][];
+	hex_map: CategoryNumbersMap | null;
+	question_id: string;
+};
+
 type PlayClient = {
 	settings: Setting[];
 };
@@ -126,7 +125,7 @@ type Round = {
 	guesses: number;
 	hints: string[];
 	points: number;
-	values: string[][][];
+	values: string[][];
 	title: string;
 	characters: string;
 };
@@ -147,13 +146,13 @@ type SettingMap = {
 };
 
 type SettingRow = {
+	description: string;
+	is_default: boolean;
+	name: string;
 	setting: string;
 	setting_id: string;
 	setting_name: string;
 	type: string;
-	name: string;
-	description: string;
-	is_default: boolean;
 };
 
 type SettingValue = {
@@ -195,6 +194,8 @@ export type GameActionType = GameAction;
 export type HintsType = Hints;
 
 export type HintsRequestType = HintsRequest;
+
+export type PixelRowType = PixelRow;
 
 export type PlayContextValuesType = PlayContextValues;
 

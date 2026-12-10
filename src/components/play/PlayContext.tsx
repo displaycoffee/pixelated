@@ -5,8 +5,8 @@ import { createContext, useReducer } from 'react';
 import type { PlayContextProps, PlayContextValuesType } from './scripts/play-types';
 import { game as gameUtils } from './scripts/play-game';
 
-/* Create context */
-export const PlayContext = createContext({} as PlayContextValuesType);
+/* Create context (null outside the provider, so usePlayContext can throw) */
+export const PlayContext = createContext<PlayContextValuesType | null>(null);
 
 /* Create Context wrapper */
 export const PlayContextProvider = ({ children }: PlayContextProps) => {

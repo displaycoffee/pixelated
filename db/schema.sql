@@ -1,4 +1,5 @@
 drop table if exists hints;
+drop table if exists pixels;
 drop table if exists answers;
 drop table if exists settings;
 
@@ -10,6 +11,16 @@ create table answers (
   title        text not null,
   characters   text not null,
   primary key (category, sub_category, question_id)
+);
+
+create table pixels (
+  category     text  not null,
+  sub_category text  not null,
+  question_id  text  not null,
+  colors       jsonb not null check (jsonb_typeof(colors) = 'array'),  -- [["#5a2019", "#ffc5a8", …], …] 5 rows of 5
+  hex_map      jsonb check (jsonb_typeof(hex_map) = 'object'),           -- {"4": {"1": [3]}, …}, null when a question has none
+  primary key (category, sub_category, question_id),
+  foreign key (category, sub_category, question_id) references answers on delete cascade
 );
 
 create table hints (

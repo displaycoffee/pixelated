@@ -50,9 +50,8 @@ export const game = {
 
 			switch (action.type) {
 				case 'settings_submitted': {
+					// Update settings
 					draft.settings = action.settings;
-					// draft.settings.category = action.category;
-					// draft.settings.difficulty = action.difficulty;
 
 					// Fill the first five rounds with the selected questions
 					for (let number = 1; number <= 5; number++) {
