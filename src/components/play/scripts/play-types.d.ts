@@ -66,7 +66,8 @@ type Game = {
 	current: {
 		guess: boolean | string;
 		points: number;
-		round: 'round1' | 'round2' | 'round3' | 'round4' | 'round5' | 'round6';
+		phase: 'settings' | 'playing' | 'game over';
+		round: 'round1' | 'round2' | 'round3' | 'round4' | 'round5';
 		status: 'pending' | 'correct' | 'incorrect' | 'close';
 		scoreLogged: boolean;
 	};
@@ -76,7 +77,6 @@ type Game = {
 		round3: Round;
 		round4: Round;
 		round5: Round;
-		round6: Round;
 	};
 	settings: SettingMap;
 };
@@ -121,7 +121,7 @@ type PlayContextValues = {
 
 type Round = {
 	id: boolean | string;
-	status: 'pending' | 'complete' | 'failed' | 'close' | 'game end';
+	status: 'pending' | 'complete' | 'failed';
 	guesses: number;
 	hints: string[];
 	points: number;

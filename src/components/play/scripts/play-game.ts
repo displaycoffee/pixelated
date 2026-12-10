@@ -20,6 +20,7 @@ const round: RoundType = {
 const initialState: GameType = {
 	current: {
 		guess: false,
+		phase: 'settings',
 		points: 0,
 		round: 'round1',
 		status: 'pending',
@@ -31,10 +32,6 @@ const initialState: GameType = {
 		round3: { ...round },
 		round4: { ...round },
 		round5: { ...round },
-		round6: {
-			...round,
-			status: 'game end',
-		},
 	},
 	settings: {},
 };
@@ -50,8 +47,10 @@ export const game = {
 
 			switch (action.type) {
 				case 'settings_submitted': {
-					// Update settings
+					// Update settings and start the game on round 1
 					draft.settings = action.settings;
+					draft.current.phase = 'playing';
+					draft.current.round = 'round1';
 
 					// Fill the first five rounds with the selected questions
 					for (let number = 1; number <= 5; number++) {
@@ -111,9 +110,13 @@ export const game = {
 				case 'round_changed': {
 					const roundNumber = parseInt(draft.current.round.replace('round', ''));
 					const hasPrevious = draft.current.round != 'round1';
-					const hasNext = draftRound.status != 'pending' && draft.current.round != 'round6';
+					const hasNext = draftRound.status != 'pending';
+					const isFinal = draft.current.round == 'round5';
 
-					if (action.direction == 'previous' && hasPrevious) {
+					if (action.direction == 'next' && hasNext && isFinal) {
+						// "Next" after the last round ends the game (the round stays on round 5)
+						draft.current.phase = 'game over';
+					} else if (action.direction == 'previous' && hasPrevious) {
 						const previousRound = `round${roundNumber - 1}` as keyof GameType['rounds'];
 						const status = draft.rounds[previousRound].status == 'complete' ? 'correct' : 'incorrect';
 
