@@ -2,16 +2,18 @@
 
 /* Packages */
 import type { ChangeEvent, SubmitEvent } from 'react';
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
 
 /* Scripts */
 import type { PlayClientProps, SettingType, SettingMapType, SettingsProps } from './scripts/play-types';
 import { getQuestions } from './scripts/play-actions';
 import { usePlayContext } from './scripts/play-hooks';
 import { playUtils } from './scripts/play-utils';
+import { context } from '@/context/scripts/context';
 
 /* Components */
 import { PlayContextProvider } from './PlayContext';
+import { Alert } from '@/components/alert/Alert';
 import { Button, Form, FormActions, Select } from '@/components/forms/Forms';
 
 export const PlayClient = (props: PlayClientProps) => {
@@ -27,7 +29,7 @@ export const PlayClient = (props: PlayClientProps) => {
 const PlayScreen = (props: PlayClientProps) => {
 	const { settings } = props;
 	const { game } = usePlayContext();
-	const hasSettings = Object.keys(game.settings).length !== 0;
+	const hasSettings = context.utils.checkObject(game.settings);
 
 	return hasSettings ? <Round /> : <Settings settings={settings} />;
 };
@@ -40,8 +42,10 @@ const Round = () => {
 };
 
 const Settings = (props: SettingsProps) => {
-	const { dispatch } = usePlayContext();
 	const { settings } = props;
+	const { dispatch } = usePlayContext();
+	const [error, setError] = useState('');
+	const [isPending, startTransition] = useTransition();
 
 	// Get default settings
 	const getDefaultValue = (setting: SettingType) => setting.values.find((value) => value.isDefault) ?? setting.values[0];
@@ -69,28 +73,41 @@ const Settings = (props: SettingsProps) => {
 	};
 
 	// Submit setting selections to start game
-	const submitSettings = async (e: SubmitEvent<HTMLFormElement>) => {
+	const submitSettings = (e: SubmitEvent<HTMLFormElement>) => {
 		e.preventDefault();
+		setError('');
 
-		// Set difficulty as a number
-		const difficulty = Number(selected.difficulty.id);
+		startTransition(async () => {
+			try {
+				// If there's no settings or an error with data, don't proceed
+				if (!context.utils.checkObject(selected)) throw new Error('No settings selected.');
 
-		// Get questions from the selected category id
-		const questionsData = await getQuestions(selected.category.id);
+				// Set difficulty as a number
+				const difficulty = Number(selected.difficulty.id);
 
-		// Loop through the questions data to create pixel map
-		const questions = questionsData.map((question) => {
-			const levels = question.hex_map ? playUtils.setPixels(question.colors, question.hex_map) : playUtils.setPixels(question.colors);
-			return { id: question.question_id, values: levels[levels.length - difficulty] };
+				// Get questions from the selected category id
+				const questionsData = await getQuestions(selected.category.id);
+
+				// Loop through the questions data to create pixel map
+				const questions = questionsData.map((question) => {
+					const levels = question.hex_map ? playUtils.setPixels(question.colors, question.hex_map) : playUtils.setPixels(question.colors);
+					return { id: question.question_id, values: levels[levels.length - difficulty] };
+				});
+
+				// Update game settings and questions
+				dispatch({ type: 'settings_submitted', settings: selected, questions: questions });
+			} catch (error) {
+				console.error('Error:', error);
+				setError('Could not set up the game. Please try again.');
+			}
 		});
-
-		// Update game settings and questions
-		dispatch({ type: 'settings_submitted', settings: selected, questions: questions });
 	};
 
 	return (
 		<>
 			<h2>Choose settings</h2>
+
+			{error ? <Alert>{error}</Alert> : null}
 
 			<Form className={'settings'} onSubmit={(e) => submitSettings(e)}>
 				{settings.map((setting) => {
@@ -117,7 +134,7 @@ const Settings = (props: SettingsProps) => {
 				})}
 
 				<FormActions>
-					<Button label={'Play'} type={'submit'} />
+					<Button label={isPending ? 'Loading...' : 'Play'} type={'submit'} disabled={isPending} />
 				</FormActions>
 			</Form>
 		</>

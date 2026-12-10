@@ -20,7 +20,7 @@ export const getQuestions = async (categoryId: string): Promise<PixelRowType[]> 
 
 	// No rows means the category doesn't exist
 	if (rows.length === 0) {
-		throw new Error('Unknown category');
+		throw new Error('Unknown category.');
 	}
 
 	return rows;

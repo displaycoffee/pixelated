@@ -42,7 +42,9 @@ type Theme = {
 	colors: (typeof themeJson)['color'];
 };
 
-type Utils = UtilsSharedType;
+type Utils = UtilsSharedType & {
+	checkObject: (value: ObjectPrimitive | { [key: string]: ObjectPrimitive }) => boolean;
+};
 
 type UtilsBrowser = UtilsSharedBrowserType;
 
