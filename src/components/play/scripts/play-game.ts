@@ -6,7 +6,7 @@ import type { GameType, GameActionType, RoundType } from './play-types';
 
 /* Create config for each round */
 const round: RoundType = {
-	id: false,
+	id: null,
 	status: 'pending',
 	guesses: 0,
 	hints: [],
@@ -19,7 +19,7 @@ const round: RoundType = {
 /* Create game config */
 const initialState: GameType = {
 	current: {
-		guess: false,
+		guess: null,
 		phase: 'settings',
 		points: 0,
 		round: 'round1',
@@ -126,7 +126,7 @@ export const game = {
 					} else if (action.direction == 'next' && hasNext) {
 						const nextRound = `round${roundNumber + 1}` as keyof GameType['rounds'];
 
-						draft.current.guess = false;
+						draft.current.guess = null;
 						draft.current.round = nextRound;
 						draft.current.status = 'pending';
 					}

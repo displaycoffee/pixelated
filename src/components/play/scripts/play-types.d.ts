@@ -1,26 +1,26 @@
 /* Type definitions */
 type Actions = {
-	hasActions: boolean;
 	getHint?: () => void;
+	hasActions: boolean;
 	hasHints: boolean;
 };
 
 type Answers = {
+	characters?: string;
 	close: string;
 	message: string;
 	success: string;
 	title?: string;
-	characters?: string;
 };
 
 type AnswersRequest = [Answers, () => void, Statuses];
 
 type Category = {
-	name: string;
-	id: string;
 	category: string;
-	subCategory: string;
 	description: string;
+	id: number;
+	name: string;
+	subCategory: string;
 };
 
 type CategoryHexMap = {
@@ -34,7 +34,7 @@ type CategoryNumbersMap = {
 };
 
 type CategoryQuestions = {
-	id: string;
+	id: number;
 	values: string[][];
 }[];
 
@@ -43,9 +43,9 @@ type CategoryValues = Category & {
 };
 
 type CategoryValuesRaw = {
+	hexMap: CategoryNumbersMap | null;
 	id: string;
 	values: string[][];
-	hexMap: CategoryNumbersMap | boolean;
 }[];
 
 type CategoriesList = CategoryValues[];
@@ -55,16 +55,16 @@ type CategoriesObject = {
 };
 
 type Difficulty = {
+	description: string;
 	id: number;
 	name: string;
-	description: string;
 };
 
 type DifficultyList = Difficulty[];
 
 type Game = {
 	current: {
-		guess: boolean | string;
+		guess: string | null;
 		points: number;
 		phase: 'settings' | 'playing' | 'game over';
 		round: 'round1' | 'round2' | 'round3' | 'round4' | 'round5';
@@ -82,13 +82,13 @@ type Game = {
 };
 
 type GameAction =
+	| { type: 'answer_received'; answer: Answers }
 	| { type: 'game_reset' }
-	| { type: 'settings_submitted'; settings: SettingMap; questions: CategoryQuestions }
 	| { type: 'guess_submitted'; guess: string }
 	| { type: 'hint_received'; message: string }
-	| { type: 'answer_received'; answer: Answers }
 	| { type: 'round_changed'; direction: 'previous' | 'next' }
-	| { type: 'score_logged' };
+	| { type: 'score_logged' }
+	| { type: 'settings_submitted'; settings: SettingMap; questions: CategoryQuestions };
 
 type Hints = {
 	message: string;
@@ -103,7 +103,7 @@ type Pagination = {
 type PixelRow = {
 	colors: string[][];
 	hex_map: CategoryNumbersMap | null;
-	question_id: string;
+	question_id: number;
 };
 
 type PlayClient = {
@@ -115,19 +115,19 @@ type PlayContext = {
 };
 
 type PlayContextValues = {
-	game: GameType;
 	dispatch: Dispatch<GameActionType>;
+	game: GameType;
 };
 
 type Round = {
-	id: boolean | string;
-	status: 'pending' | 'complete' | 'failed';
+	characters: string;
 	guesses: number;
 	hints: string[];
+	id: number | null;
 	points: number;
-	values: string[][];
+	status: 'pending' | 'complete' | 'failed';
 	title: string;
-	characters: string;
+	values: string[][];
 };
 
 type Setting = {
@@ -150,16 +150,18 @@ type SettingRow = {
 	is_default: boolean;
 	name: string;
 	setting: string;
-	setting_id: string;
+	setting_id: number;
+	setting_handle: string;
 	setting_name: string;
 	type: string;
 };
 
 type SettingValue = {
-	id: string;
-	name: string;
 	description: string;
+	handle: string;
+	id: number;
 	isDefault: boolean;
+	name: string;
 };
 
 /* Export types */

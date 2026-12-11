@@ -255,13 +255,12 @@ const RoundGuess = () => {
 	const { current, rounds } = game;
 	const currentRound = rounds[`${current.round}`];
 	//const settingsCategory = settings.category as CategoryType;
-	const questionId = currentRound.id as string;
 	const hintsLength = currentRound.hints.length;
-	//const hintId = `h${hintsLength + 1}`;
+	//const hintId = hintsLength + 1;
 	const hasHints = hintsLength < 3;
 
 	// // Use custom hook to get hints
-	// const [hintsData, hintsRefetch, hintsStatus] = useReactQuery('hints', settingsCategory, questionId, hintId) as HintsRequestType;
+	// const [hintsData, hintsRefetch, hintsStatus] = useReactQuery('hints', settingsCategory, currentRound.id, hintId) as HintsRequestType;
 	// useEffect(() => {
 	// 	if (hintsData) {
 	// 		// Update game when hints are fetched
@@ -282,7 +281,7 @@ const RoundGuess = () => {
 	// const [answersData, _answersRefetch, answersStatus] = useReactQuery(
 	// 	'answers',
 	// 	settingsCategory,
-	// 	questionId,
+	// 	currentRound.id,
 	// 	current.guess as string,
 	// 	currentRound.guesses,
 	// ) as AnswersRequestType;
@@ -323,7 +322,7 @@ const RoundGuess = () => {
 					className={'guess-field'}
 					hasClose={true}
 					hideLabel={true}
-					id={questionId}
+					id={`guess-${currentRound.id}`}
 					label={'Guess'}
 					name={'guess'}
 					placeholder={'Guess the pixels.'}
@@ -420,8 +419,8 @@ const Settings = (props: SettingsProps) => {
 	const [selected, setSelected] = useState(defaultSettings);
 
 	// Find selected value
-	const findSelected = (setting: SettingType, id: string) => {
-		return setting.values.find((value) => value.id === id);
+	const findSelected = (setting: SettingType, handle: string) => {
+		return setting.values.find((value) => value.handle === handle);
 	};
 
 	// Update the selected value when a select changes (the select's name is the setting id)
@@ -443,10 +442,10 @@ const Settings = (props: SettingsProps) => {
 				if (!context.utils.checkObject(selected)) throw new Error('No settings selected.');
 
 				// Set difficulty as a number
-				const difficulty = Number(selected.difficulty.id);
+				const difficulty = selected.difficulty.id;
 
-				// Get questions from the selected category id
-				const questionsData = await getQuestions(selected.category.id);
+				// Get questions from the selected category handle
+				const questionsData = await getQuestions(selected.category.handle);
 
 				// Loop through the questions data to create pixel map
 				const questions = questionsData.map((question) => {
@@ -479,13 +478,13 @@ const Settings = (props: SettingsProps) => {
 							id={`settings-${setting.id}`}
 							label={`${setting.name}:`}
 							name={setting.id}
-							value={selectedValue?.id}
+							value={selectedValue?.handle}
 							onChange={(e) => updateSelected(e, setting)}
 							description={selectedValue?.description}
 							key={setting.id}
 						>
 							{setting.values.map((value) => (
-								<option value={value.id} key={value.id}>
+								<option value={value.handle} key={value.handle}>
 									{value.name}
 								</option>
 							))}

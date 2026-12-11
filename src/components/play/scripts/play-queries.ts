@@ -5,7 +5,7 @@ import { sql } from '@/_core/scripts/db';
 export const getSettings = async (): Promise<SettingType[]> => {
 	// Get game settings (order by is needed, since Postgres doesn't promise any row order without it)
 	const rows = (await sql`
-		select setting, setting_id, setting_name, type, name, description, is_default
+		select setting, setting_id, setting_name, setting_handle, type, name, description, is_default
 		from settings
 		order by sort_order
 	`) as SettingRowType[];
@@ -29,6 +29,7 @@ export const getSettings = async (): Promise<SettingType[]> => {
 
 		// Then add values
 		setting.values.push({
+			handle: row.setting_handle,
 			id: row.setting_id,
 			name: row.name,
 			description: row.description,

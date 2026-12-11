@@ -4,9 +4,9 @@
 import type { PixelRowType } from './play-types';
 import { sql } from '@/_core/scripts/db';
 
-export const getQuestions = async (categoryId: string): Promise<PixelRowType[]> => {
+export const getQuestions = async (categoryHandle: string): Promise<PixelRowType[]> => {
 	// Server actions are public endpoints, so check the input at runtime (the type annotation doesn't exist there)
-	if (typeof categoryId !== 'string' || categoryId === '') {
+	if (typeof categoryHandle !== 'string' || categoryHandle === '') {
 		throw new Error('Invalid category');
 	}
 
@@ -14,7 +14,7 @@ export const getQuestions = async (categoryId: string): Promise<PixelRowType[]> 
 	const rows = (await sql`
 		select question_id, colors, hex_map
 		from pixels
-		where category || '-' || sub_category = ${categoryId}
+		where category || '-' || sub_category = ${categoryHandle}
 		order by random() limit 5
 	`) as PixelRowType[];
 
