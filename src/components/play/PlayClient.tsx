@@ -7,9 +7,8 @@ import { useState, useTransition } from 'react';
 /* Scripts */
 import type { ActionsProps, PaginationProps, PlayClientProps, SettingType, SettingMapType, SettingsProps } from './scripts/play-types';
 import { useViewTransition } from '@displaycoffee/alexandria/hooks';
-import { getQuestions } from './scripts/play-actions';
+import { startGame } from './scripts/play-actions';
 import { usePlayContext } from './scripts/play-hooks';
-import { playUtils } from './scripts/play-utils';
 import { context } from '@/context/scripts/context';
 
 /* Components */
@@ -151,7 +150,7 @@ const Round = () => {
 						<div className="row row-fit row-nowrap row-align-items-center row-justify-content-center row-spacing-10">
 							{pixels.map((pixel, index) => {
 								return (
-									<div className="column" key={`${currentRound.id}-${index}`}>
+									<div className="column" key={`${current.round}-${index}`}>
 										{pixel.map((color, colorIndex) => {
 											return (
 												<div className="pixel-block" style={{ backgroundColor: color }} key={`${color}-${colorIndex}`}></div>
@@ -322,7 +321,7 @@ const RoundGuess = () => {
 					className={'guess-field'}
 					hasClose={true}
 					hideLabel={true}
-					id={`guess-${currentRound.id}`}
+					id={`guess-${current.round}`}
 					label={'Guess'}
 					name={'guess'}
 					placeholder={'Guess the pixels.'}
@@ -441,20 +440,11 @@ const Settings = (props: SettingsProps) => {
 				// If there's no settings or an error with data, don't proceed
 				if (!context.utils.checkObject(selected)) throw new Error('No settings selected.');
 
-				// Set difficulty as a number
-				const difficulty = selected.difficulty.id;
-
-				// Get questions from the selected category handle
-				const questionsData = await getQuestions(selected.category.handle);
-
-				// Loop through the questions data to create pixel map
-				const questions = questionsData.map((question) => {
-					const levels = question.hex_map ? playUtils.setPixels(question.colors, question.hex_map) : playUtils.setPixels(question.colors);
-					return { id: question.question_id, values: levels[levels.length - difficulty] };
-				});
+				// Set game data from the selected category handle and difficulty level
+				const gameData = await startGame(selected.category.handle, selected.difficulty.id);
 
 				// Update game settings and questions (this also starts round 1)
-				dispatch({ type: 'settings_submitted', settings: selected, questions: questions });
+				dispatch({ type: 'settings_submitted', settings: selected, rounds: gameData });
 			} catch (error) {
 				console.error('Error:', error);
 				setError('Could not set up the game. Please try again.');

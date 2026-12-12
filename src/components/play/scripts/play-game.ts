@@ -6,7 +6,6 @@ import type { GameType, GameActionType, RoundType } from './play-types';
 
 /* Create config for each round */
 const round: RoundType = {
-	id: null,
 	status: 'pending',
 	guesses: 0,
 	hints: [],
@@ -57,7 +56,7 @@ export const game = {
 						const roundKey = `round${number}` as keyof GameType['rounds'];
 						draft.rounds[roundKey] = {
 							...draft.rounds[roundKey],
-							...action.questions[number - 1],
+							values: action.rounds[number - 1].values,
 						};
 					}
 					break;

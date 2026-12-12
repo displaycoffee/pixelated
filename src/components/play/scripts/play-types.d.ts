@@ -88,7 +88,7 @@ type GameAction =
 	| { type: 'hint_received'; message: string }
 	| { type: 'round_changed'; direction: 'previous' | 'next' }
 	| { type: 'score_logged' }
-	| { type: 'settings_submitted'; settings: SettingMap; questions: CategoryQuestions };
+	| { type: 'settings_submitted'; settings: SettingMap; rounds: StartGameRound[] };
 
 type Hints = {
 	message: string;
@@ -123,7 +123,6 @@ type Round = {
 	characters: string;
 	guesses: number;
 	hints: string[];
-	id: number | null;
 	points: number;
 	status: 'pending' | 'complete' | 'failed';
 	title: string;
@@ -162,6 +161,16 @@ type SettingValue = {
 	id: number;
 	isDefault: boolean;
 	name: string;
+};
+
+type StartGameRound = {
+	round: number;
+	values: string[][];
+};
+
+type StartGameRow = PixelRow & {
+	game_id: string;
+	round: number;
 };
 
 /* Export types */
@@ -210,6 +219,10 @@ export type SettingMapType = SettingMap;
 export type SettingRowType = SettingRow;
 
 export type SettingValueType = SettingValue;
+
+export type StartGameRoundType = StartGameRound;
+
+export type StartGameRowType = StartGameRow;
 
 /* Export prop types */
 export type ActionsProps = Actions;
