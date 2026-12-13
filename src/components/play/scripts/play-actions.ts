@@ -4,14 +4,118 @@
 import { cookies } from 'next/headers';
 
 /* Scripts */
-import type { StartGameRoundType, StartGameRowType } from './play-types';
+import type {
+	AnswersType,
+	CheckGuessType,
+	CheckGuessRowType,
+	CheckGuessUpdateRowType,
+	GameCookiesType,
+	StartGameRoundType,
+	StartGameRowType,
+} from './play-types';
 import { playUtils } from './play-utils';
 import { sql } from '@/_core/scripts/db';
 
+/* Shared variables */
+const gameCookies: GameCookiesType = {
+	id: 'game_id',
+	options: {
+		httpOnly: true,
+		sameSite: 'lax',
+		secure: process.env.NODE_ENV === 'production',
+		path: '/',
+		maxAge: 60 * 60 * 24,
+	},
+};
+
+export const checkGuess = async (guess: string, round: number): Promise<CheckGuessType> => {
+	// Server actions are public endpoints, so check the input and round number at runtime (the type annotation doesn't exist there)
+	// (these only fail when the action is called directly, so they throw instead of returning a message)
+	if (typeof guess !== 'string' || guess.length > 100) throw new Error('Invalid guess.');
+	if (!Number.isInteger(round) || round < 1 || round > 5) throw new Error('Invalid round.');
+
+	// A guess with nothing left after normalizing (blank, or only symbols) isn't checked, so it doesn't cost a guess
+	const normalizedGuess = playUtils.normalize(guess);
+	if (normalizedGuess === '') return { error: 'Enter a guess.' };
+
+	// Errors a player can run into are returned, not thrown (Next.js hides thrown error messages in production)
+	const expired = { error: 'This game has expired. Start a new game.' };
+
+	// Get the game id from the cookie (no cookie means the game expired or was never started)
+	const gameId = (await cookies()).get(gameCookies.id)?.value;
+	if (!gameId) return expired;
+
+	// Look up the round's answer: the round gives the game and question id, the game gives the category
+	const rows = (await sql`
+		select a.answer, a.title, a.characters
+		from game_rounds r
+		join games g on g.id = r.game_id
+		join answers a on a.category = g.category
+			and a.sub_category = g.sub_category
+			and a.question_id = r.question_id
+		where r.game_id = ${gameId} and r.round = ${round}
+	`) as CheckGuessRowType[];
+
+	// No rows means the game was cleaned up or the cookie doesn't match a game
+	if (rows.length === 0) return expired;
+
+	// Check for exact match or close match (guess found within answer or vice versa, minimum 4 characters)
+	const { answer, title, characters } = rows[0];
+	const normalizedAnswer = playUtils.normalize(answer);
+	const isMatch = normalizedGuess === normalizedAnswer;
+	const isClose =
+		!isMatch && normalizedGuess.length >= 4 && (normalizedAnswer.includes(normalizedGuess) || normalizedGuess.includes(normalizedAnswer));
+
+	// Save the guess and work out the round's status and points in one update
+	// Steps:
+	// 1. guesses: Add 1 for this guess (every guesses on the right side of set is the value from before this update,
+	//    so guesses + 1 means this guess in all three lines, whatever order they're in)
+	// 2. status: complete on a match, failed when this is the third guess and not a match, otherwise still pending
+	//    (case checks its whens in order, like if / else if / else)
+	// 3. points: unchanged on a match, 0 on a third miss, otherwise 10 off for a wrong or close guess
+	// 4. where: Only this game's round, and only while it's pending, so a finished round (or a double submit) updates nothing
+	// 5. returning: Send back the saved guesses, status, and points (0 rows means the round was already finished)
+	const updated = (await sql`
+		update game_rounds
+		set guesses = guesses + 1,
+			status = case
+				when ${isMatch} then 'complete'
+				when guesses + 1 >= 3 then 'failed'
+				else 'pending'
+			end,
+			points = case
+				when ${isMatch} then points
+				when guesses + 1 >= 3 then 0
+				else points - 10
+			end
+		where game_id = ${gameId} and round = ${round} and status = 'pending'
+		returning guesses, status, points
+	`) as CheckGuessUpdateRowType[];
+
+	// No rows means the round was already finished
+	if (updated.length === 0) return { error: 'This round is already finished.' };
+
+	// Set up result data
+	let result: AnswersType['result'] = 'incorrect';
+	if (isMatch) {
+		result = 'correct';
+	} else if (isClose) {
+		result = 'close';
+	}
+
+	// Send back the saved round, and reveal title and characters once it's finished (correct, or failed on the third miss)
+	const saved = updated[0];
+	return {
+		...saved,
+		result,
+		...(saved.status !== 'pending' && { title, characters }),
+	};
+};
+
 export const startGame = async (categoryHandle: string, difficultyId: number): Promise<StartGameRoundType[]> => {
 	// Server actions are public endpoints, so check the input at runtime (the type annotation doesn't exist there)
-	if (typeof categoryHandle !== 'string' || categoryHandle === '') throw new Error('Invalid category');
-	if (!Number.isInteger(difficultyId)) throw new Error('Invalid difficulty');
+	if (typeof categoryHandle !== 'string' || categoryHandle === '') throw new Error('Invalid category.');
+	if (!Number.isInteger(difficultyId)) throw new Error('Invalid difficulty.');
 
 	// Create the game and its 5 rounds in one statement (one statement is atomic, so either every row is saved or none are)
 	// Steps:
@@ -60,19 +164,12 @@ export const startGame = async (categoryHandle: string, difficultyId: number): P
 	`) as StartGameRowType[];
 
 	// No rows means the category or difficulty doesn't exist
-	if (rows.length === 0) {
-		throw new Error('Unknown category or difficulty.');
-	}
+	if (rows.length === 0) throw new Error('Unknown category or difficulty.');
 
 	// Save the game id in an httpOnly cookie, so checkGuess, getHint, and submitScore know which game this browser is playing
 	// without the browser sending an id it could change (page scripts can't read or set an httpOnly cookie)
-	(await cookies()).set('game_id', rows[0].game_id, {
-		httpOnly: true,
-		sameSite: 'lax',
-		secure: process.env.NODE_ENV === 'production',
-		path: '/',
-		maxAge: 60 * 60 * 24,
-	});
+	const { game_id } = rows[0];
+	(await cookies()).set(gameCookies.id, game_id, gameCookies.options);
 
 	// Loop through the questions data to create pixel map
 	const gameRows = rows.map((row) => {

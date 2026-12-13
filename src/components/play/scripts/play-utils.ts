@@ -1,7 +1,25 @@
 /* Scripts */
-import type { CategoryNumbersMapType } from './play-types';
+import type { CategoryNumbersMapType, GameType } from './play-types';
 
 export const playUtils = {
+	getRoundNumber: (value: string) => {
+		// Get number back from round text, i.e. "round1" returns 1
+		return Number(value.replace('round', ''));
+	},
+	getTotalPoints: (rounds: GameType['rounds']) => {
+		// Add up the points of finished rounds (the points come from the server, so this is the saved score)
+		return Object.values(rounds)
+			.filter((round) => round.status !== 'pending')
+			.reduce((total, round) => total + round.points, 0);
+	},
+	normalize: (value: string) => {
+		// Normalize strings for matching (replace & with 'and', strip special characters, trim, lowercase)
+		return value
+			.replace(/&/g, 'and')
+			.replace(/[^a-z0-9\s]/gi, '')
+			.toLowerCase()
+			.trim();
+	},
 	setPixels: (allColors: string[][], map?: CategoryNumbersMapType) => {
 		// Function to get an array of hex colors
 		let hexMap = [1, 2, 3, 4, 5];

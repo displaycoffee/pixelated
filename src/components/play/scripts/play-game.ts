@@ -3,6 +3,7 @@ import { produce } from 'immer';
 
 /* Scripts */
 import type { GameType, GameActionType, RoundType } from './play-types';
+import { playUtils } from './play-utils';
 
 /* Create config for each round */
 const round: RoundType = {
@@ -18,11 +19,8 @@ const round: RoundType = {
 /* Create game config */
 const initialState: GameType = {
 	current: {
-		guess: null,
 		phase: 'settings',
-		points: 0,
 		round: 'round1',
-		status: 'pending',
 		scoreLogged: false,
 	},
 	rounds: {
@@ -45,6 +43,43 @@ export const game = {
 			const draftRound = draft.rounds[draft.current.round];
 
 			switch (action.type) {
+				case 'answer_received': {
+					const { answer } = action;
+
+					// Update round data
+					draftRound.guesses = answer.guesses;
+					draftRound.points = answer.points;
+					draftRound.status = answer.status;
+					if (answer.title) draftRound.title = answer.title;
+					if (answer.characters) draftRound.characters = answer.characters;
+					break;
+				}
+				case 'hint_received': {
+					// Each hint costs 10 points
+					draftRound.hints = draftRound.hints.concat([action.message]);
+					draftRound.points -= 10;
+					break;
+				}
+				case 'round_changed': {
+					const roundNumber = playUtils.getRoundNumber(draft.current.round);
+					const hasPrevious = draft.current.round != 'round1';
+					const hasNext = draftRound.status != 'pending';
+					const isFinal = draft.current.round == 'round5';
+
+					if (action.direction == 'next' && hasNext && isFinal) {
+						// "Next" after the last round ends the game (the round stays on round 5)
+						draft.current.phase = 'game over';
+					} else if (action.direction == 'previous' && hasPrevious) {
+						draft.current.round = `round${roundNumber - 1}` as keyof GameType['rounds'];
+					} else if (action.direction == 'next' && hasNext) {
+						draft.current.round = `round${roundNumber + 1}` as keyof GameType['rounds'];
+					}
+					break;
+				}
+				case 'score_logged': {
+					draft.current.scoreLogged = true;
+					break;
+				}
 				case 'settings_submitted': {
 					// Update settings and start the game on round 1
 					draft.settings = action.settings;
@@ -59,80 +94,6 @@ export const game = {
 							values: action.rounds[number - 1].values,
 						};
 					}
-					break;
-				}
-				case 'guess_submitted': {
-					draft.current.guess = action.guess;
-					draftRound.guesses += 1;
-					break;
-				}
-				case 'hint_received': {
-					// Each hint costs 10 points
-					draftRound.hints = draftRound.hints.concat([action.message]);
-					draftRound.points -= 10;
-					break;
-				}
-				case 'answer_received': {
-					const { answer } = action;
-
-					// Set status
-					let status = answer.success ? 'correct' : 'incorrect';
-					if (answer.close) status = 'close';
-
-					// Update round status
-					let roundStatus: RoundType['status'] = 'pending';
-					if (status == 'incorrect' && draftRound.guesses > 2) {
-						roundStatus = 'failed';
-					} else if (status == 'correct') {
-						roundStatus = 'complete';
-					}
-
-					// Deduct 10 for each wrong guess; 0 if failed; no deduction for correct
-					let points = draftRound.points;
-					if (roundStatus == 'failed') {
-						points = 0;
-					} else if (status == 'incorrect' || status == 'close') {
-						points = draftRound.points - 10;
-					}
-
-					draft.current.status = status as GameType['current']['status'];
-					draft.current.points = roundStatus != 'pending' ? draft.current.points + points : draft.current.points;
-					draftRound.points = points;
-					draftRound.status = roundStatus;
-
-					if (answer.title) {
-						draftRound.title = answer.title;
-						draftRound.characters = answer.characters || '';
-					}
-					break;
-				}
-				case 'round_changed': {
-					const roundNumber = parseInt(draft.current.round.replace('round', ''));
-					const hasPrevious = draft.current.round != 'round1';
-					const hasNext = draftRound.status != 'pending';
-					const isFinal = draft.current.round == 'round5';
-
-					if (action.direction == 'next' && hasNext && isFinal) {
-						// "Next" after the last round ends the game (the round stays on round 5)
-						draft.current.phase = 'game over';
-					} else if (action.direction == 'previous' && hasPrevious) {
-						const previousRound = `round${roundNumber - 1}` as keyof GameType['rounds'];
-						const status = draft.rounds[previousRound].status == 'complete' ? 'correct' : 'incorrect';
-
-						draft.current.guess = status;
-						draft.current.round = previousRound;
-						draft.current.status = status;
-					} else if (action.direction == 'next' && hasNext) {
-						const nextRound = `round${roundNumber + 1}` as keyof GameType['rounds'];
-
-						draft.current.guess = null;
-						draft.current.round = nextRound;
-						draft.current.status = 'pending';
-					}
-					break;
-				}
-				case 'score_logged': {
-					draft.current.scoreLogged = true;
 					break;
 				}
 			}

@@ -7,8 +7,9 @@ import { useState, useTransition } from 'react';
 /* Scripts */
 import type { ActionsProps, PaginationProps, PlayClientProps, SettingType, SettingMapType, SettingsProps } from './scripts/play-types';
 import { useViewTransition } from '@displaycoffee/alexandria/hooks';
-import { startGame } from './scripts/play-actions';
+import { checkGuess, startGame } from './scripts/play-actions';
 import { usePlayContext } from './scripts/play-hooks';
+import { playUtils } from './scripts/play-utils';
 import { context } from '@/context/scripts/context';
 
 /* Components */
@@ -100,6 +101,7 @@ const Points = () => {
 	const { current, rounds } = game;
 	const currentRound = rounds[`${current.round}`];
 	const isFinal = current.round == 'round5';
+	const total = playUtils.getTotalPoints(rounds);
 
 	return (
 		<div className="points">
@@ -110,10 +112,10 @@ const Points = () => {
 			) : null}
 
 			<p>
-				<strong>Total:</strong> {current.points}
+				<strong>Total:</strong> {total}
 			</p>
 
-			{isFinal && current.points == 500 ? <p className="flawless-victory">Flawless Victory</p> : null}
+			{isFinal && total == 500 ? <p className="flawless-victory">Flawless Victory</p> : null}
 		</div>
 	);
 };
@@ -123,7 +125,7 @@ const Round = () => {
 	const { current, rounds } = game;
 	const currentRound = rounds[`${current.round}`];
 	const pixels = currentRound.values;
-	const title = `Round ${current.round.replace('round', '')}`;
+	const title = `Round ${playUtils.getRoundNumber(current.round)}`;
 	console.log(game);
 
 	// Reset game
@@ -135,7 +137,7 @@ const Round = () => {
 	const status = {
 		complete: <Status status={'complete'} />,
 		failed: <Status status={'failed'} />,
-		pending: <RoundGuess />,
+		pending: <RoundGuess key={current.round} />,
 	};
 
 	return (
@@ -250,22 +252,15 @@ const RoundActions = (props: ActionsProps) => {
 };
 
 const RoundGuess = () => {
-	const { game } = usePlayContext();
+	const { dispatch, game } = usePlayContext();
 	const { current, rounds } = game;
+	const [answerError, setAnswerError] = useState('');
+	const [answerResult, setAnswerResult] = useState<'' | 'incorrect' | 'close'>('');
+	const [lastGuess, setLastGuess] = useState('');
+	const [isPending, startTransition] = useTransition();
 	const currentRound = rounds[`${current.round}`];
-	//const settingsCategory = settings.category as CategoryType;
 	const hintsLength = currentRound.hints.length;
-	//const hintId = hintsLength + 1;
 	const hasHints = hintsLength < 3;
-
-	// // Use custom hook to get hints
-	// const [hintsData, hintsRefetch, hintsStatus] = useReactQuery('hints', settingsCategory, currentRound.id, hintId) as HintsRequestType;
-	// useEffect(() => {
-	// 	if (hintsData) {
-	// 		// Update game when hints are fetched
-	// 		dispatch({ type: 'hint_received', message: hintsData.message });
-	// 	}
-	// }, [hintsData, dispatch]);
 
 	// Get hint by using refetch
 	const getHint = () => {
@@ -276,45 +271,58 @@ const RoundGuess = () => {
 		// }
 	};
 
-	// Use custom hook to get answers
-	// const [answersData, _answersRefetch, answersStatus] = useReactQuery(
-	// 	'answers',
-	// 	settingsCategory,
-	// 	currentRound.id,
-	// 	current.guess as string,
-	// 	currentRound.guesses,
-	// ) as AnswersRequestType;
-
 	// Submit guess
 	const submitGuess = (e: SubmitEvent<HTMLFormElement>) => {
 		e.preventDefault();
+		setAnswerError('');
 
-		// // Get form data
-		// const formData = new FormData(e.currentTarget);
-		// const guessData = formData.get('guess') as string;
+		// Get form data
+		const formData = new FormData(e.currentTarget);
+		const guess = formData.get('guess') as string;
 
-		// // Update game (only if there is a guess and it's not the same as previous guess)
-		// if (guessData && guessData != current.guess) {
-		// 	dispatch({ type: 'guess_submitted', guess: guessData });
-		// }
+		// Skip a repeat of the last guess, since every checked guess costs points
+		const comparableGuess = guess.trim().toLowerCase();
+		if (comparableGuess === lastGuess) return;
+
+		startTransition(async () => {
+			try {
+				// Check guess from user input and current round
+				const answerData = await checkGuess(guess, playUtils.getRoundNumber(current.round));
+
+				// Show errors a player can run into (expired game, finished round, empty guess)
+				if ('error' in answerData) {
+					setAnswerError(answerData.error);
+					return;
+				}
+
+				// Update the round with the saved guesses, status, and points
+				setLastGuess(comparableGuess);
+				dispatch({ type: 'answer_received', answer: answerData });
+
+				// Show the result message for a miss (a correct guess finishes the round, which shows its own status)
+				setAnswerResult(answerData.result === 'correct' ? '' : answerData.result);
+			} catch (error) {
+				console.error('Error:', error);
+				setAnswerError('Could not check answer. Please try again.');
+			}
+		});
 	};
-
-	// useEffect(() => {
-	// 	if (answersData) {
-	// 		// Update game settings when guess is submitted
-	// 		dispatch({ type: 'answer_received', answer: answersData });
-	// 	}
-	// }, [answersData, dispatch]);
 
 	return (
 		<>
-			{current.status == 'incorrect' || current.status == 'close' ? <Status status={current.status} /> : null}
+			{answerResult == 'incorrect' || answerResult == 'close' ? <Status status={answerResult} /> : null}
 
 			{/* {hintsStatus.error || answersStatus.error ? (
 				<div className="status" role="alert">
 					<p>😵 Something went wrong. Please try again.</p>
 				</div>
 			) : null} */}
+
+			{answerError ? (
+				<div className="status" role="alert">
+					<p>😵 {answerError}</p>
+				</div>
+			) : null}
 
 			<Form className={'guess flex flex-nowrap flex-align-items-center'} onSubmit={(e) => submitGuess(e)}>
 				<Input
@@ -328,7 +336,7 @@ const RoundGuess = () => {
 				/>
 
 				<FormActions>
-					<Button label={'Submit'} className={'guess-submit'} type={'submit'} />
+					<Button label={isPending ? 'Loading...' : 'Guess'} className={'guess-submit'} type={'submit'} disabled={isPending} />
 				</FormActions>
 			</Form>
 

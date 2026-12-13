@@ -1,3 +1,6 @@
+/* Packages */
+import type { Dispatch, ReactNode } from 'react';
+
 /* Type definitions */
 type Actions = {
 	getHint?: () => void;
@@ -7,9 +10,10 @@ type Actions = {
 
 type Answers = {
 	characters?: string;
-	close: string;
-	message: string;
-	success: string;
+	guesses: number;
+	points: number;
+	result: 'correct' | 'close' | 'incorrect';
+	status: Round['status'];
 	title?: string;
 };
 
@@ -54,6 +58,16 @@ type CategoriesObject = {
 	[key: string]: CategoriesList;
 };
 
+type CheckGuess = Answers | { error: string };
+
+type CheckGuessRow = {
+	answer: string;
+	characters: string;
+	title: string;
+};
+
+type CheckGuessUpdateRow = Pick<Round, 'guesses' | 'points' | 'status'>;
+
 type Difficulty = {
 	description: string;
 	id: number;
@@ -64,11 +78,8 @@ type DifficultyList = Difficulty[];
 
 type Game = {
 	current: {
-		guess: string | null;
-		points: number;
 		phase: 'settings' | 'playing' | 'game over';
 		round: 'round1' | 'round2' | 'round3' | 'round4' | 'round5';
-		status: 'pending' | 'correct' | 'incorrect' | 'close';
 		scoreLogged: boolean;
 	};
 	rounds: {
@@ -84,11 +95,15 @@ type Game = {
 type GameAction =
 	| { type: 'answer_received'; answer: Answers }
 	| { type: 'game_reset' }
-	| { type: 'guess_submitted'; guess: string }
 	| { type: 'hint_received'; message: string }
 	| { type: 'round_changed'; direction: 'previous' | 'next' }
 	| { type: 'score_logged' }
 	| { type: 'settings_submitted'; settings: SettingMap; rounds: StartGameRound[] };
+
+type GameCookies = {
+	id: string;
+	options: ObjectPrimitiveType;
+};
 
 type Hints = {
 	message: string;
@@ -194,6 +209,12 @@ export type CategoriesListType = CategoriesList;
 
 export type CategoriesObjectType = CategoriesObject;
 
+export type CheckGuessType = CheckGuess;
+
+export type CheckGuessRowType = CheckGuessRow;
+
+export type CheckGuessUpdateRowType = CheckGuessUpdateRow;
+
 export type DifficultyType = Difficulty;
 
 export type DifficultyListType = DifficultyList;
@@ -201,6 +222,8 @@ export type DifficultyListType = DifficultyList;
 export type GameType = Game;
 
 export type GameActionType = GameAction;
+
+export type GameCookiesType = GameCookies;
 
 export type HintsType = Hints;
 
