@@ -1,13 +1,21 @@
 'use client';
 
 /* Packages */
-import type { ChangeEvent, SubmitEvent } from 'react';
-import { useState, useTransition } from 'react';
+import type { ChangeEvent } from 'react';
+import { useActionState, useState, useTransition } from 'react';
 
 /* Scripts */
-import type { ActionsProps, PaginationProps, PlayClientProps, SettingType, SettingMapType, SettingsProps } from './scripts/play-types';
+import type {
+	ActionsProps,
+	GuessFormStateType,
+	PlayClientProps,
+	SettingType,
+	SettingMapType,
+	SettingsProps,
+	StatusProps,
+} from './scripts/play-types';
 import { useViewTransition } from '@displaycoffee/alexandria/hooks';
-import { checkGuess, startGame } from './scripts/play-actions';
+import { checkGuess, getHint as getHintAction, startGame } from './scripts/play-actions';
 import { usePlayContext } from './scripts/play-hooks';
 import { playUtils } from './scripts/play-utils';
 import { context } from '@/context/scripts/context';
@@ -40,6 +48,84 @@ const PlaySwitch = (props: PlayClientProps) => {
 	};
 
 	return screens[game.current.phase];
+};
+
+const Actions = (props: ActionsProps) => {
+	const { getHint, hasHints, isHintPending, status } = props;
+	const { game } = usePlayContext();
+	const { current, rounds } = game;
+	const currentRound = rounds[`${current.round}`];
+	const [showAnswer, setShowAnswer] = useState(false);
+	const [showCharacters, setShowCharacters] = useState(false);
+
+	return (
+		<>
+			{showAnswer || showCharacters ? (
+				<div className="details">
+					{showAnswer && (
+						<p>
+							<strong>Title:</strong> {currentRound.title}
+						</p>
+					)}
+
+					{showCharacters && (
+						<p>
+							<strong>Characters:</strong> {currentRound.characters}
+						</p>
+					)}
+				</div>
+			) : null}
+
+			<div className="actions">
+				<div className="row row-auto row-nowrap row-align-items-center row-justify-content-center row-spacing-10">
+					<div className="column">
+						<Button
+							label={'Get Hint'}
+							className={'actions-get-hint'}
+							onClick={() => {
+								if (typeof getHint == 'function') {
+									getHint();
+								} else {
+									return false;
+								}
+							}}
+							disabled={!hasHints || isHintPending || status != 'pending'}
+						/>
+					</div>
+
+					<div className="column">
+						<Button
+							label={'Get Answer'}
+							className={'actions-get-answer'}
+							onClick={() => {
+								if (!showAnswer) {
+									setShowAnswer(true);
+								} else {
+									return false;
+								}
+							}}
+							disabled={status == 'pending'}
+						/>
+					</div>
+
+					<div className="column">
+						<Button
+							label={'Get Character'}
+							className={'actions-get-characters'}
+							onClick={() => {
+								if (!showCharacters) {
+									setShowCharacters(true);
+								} else {
+									return false;
+								}
+							}}
+							disabled={status == 'pending'}
+						/>
+					</div>
+				</div>
+			</div>
+		</>
+	);
 };
 
 const GameOver = () => {
@@ -96,267 +182,7 @@ const GameOver = () => {
 	);
 };
 
-const Points = () => {
-	const { game } = usePlayContext();
-	const { current, rounds } = game;
-	const currentRound = rounds[`${current.round}`];
-	const isFinal = current.round == 'round5';
-	const total = playUtils.getTotalPoints(rounds);
-
-	return (
-		<div className="points">
-			{current.phase != 'game over' ? (
-				<p>
-					<strong>Current:</strong> {currentRound.points}
-				</p>
-			) : null}
-
-			<p>
-				<strong>Total:</strong> {total}
-			</p>
-
-			{isFinal && total == 500 ? <p className="flawless-victory">Flawless Victory</p> : null}
-		</div>
-	);
-};
-
-const Round = () => {
-	const { dispatch, game } = usePlayContext();
-	const { current, rounds } = game;
-	const currentRound = rounds[`${current.round}`];
-	const pixels = currentRound.values;
-	const title = `Round ${playUtils.getRoundNumber(current.round)}`;
-	console.log(game);
-
-	// Reset game
-	const resetGame = () => {
-		dispatch({ type: 'game_reset' });
-	};
-
-	// Component display for round
-	const status = {
-		complete: <Status status={'complete'} />,
-		failed: <Status status={'failed'} />,
-		pending: <RoundGuess key={current.round} />,
-	};
-
-	return (
-		<div className={`round ${current.round}`}>
-			<h2>{title}</h2>
-
-			<Points />
-
-			{currentRound && currentRound.values.length !== 0 ? (
-				<>
-					<div className="pixels">
-						<div className="row row-fit row-nowrap row-align-items-center row-justify-content-center row-spacing-10">
-							{pixels.map((pixel, index) => {
-								return (
-									<div className="column" key={`${current.round}-${index}`}>
-										{pixel.map((color, colorIndex) => {
-											return (
-												<div className="pixel-block" style={{ backgroundColor: color }} key={`${color}-${colorIndex}`}></div>
-											);
-										})}
-									</div>
-								);
-							})}
-						</div>
-					</div>
-
-					{status[currentRound.status]}
-				</>
-			) : null}
-
-			<RoundPagination resetGame={resetGame} />
-		</div>
-	);
-};
-
-const RoundActions = (props: ActionsProps) => {
-	const { hasActions, getHint, hasHints } = props;
-	const { game } = usePlayContext();
-	const { current, rounds } = game;
-	const currentRound = rounds[`${current.round}`];
-	const [showAnswer, setShowAnswer] = useState(false);
-	const [showCharacters, setShowCharacters] = useState(false);
-
-	return (
-		<>
-			{showAnswer || showCharacters ? (
-				<div className="details">
-					{showAnswer && (
-						<p>
-							<strong>Title:</strong> {currentRound.title}
-						</p>
-					)}
-
-					{showCharacters && (
-						<p>
-							<strong>Characters:</strong> {currentRound.characters}
-						</p>
-					)}
-				</div>
-			) : null}
-
-			<div className="actions">
-				<div className="row row-auto row-nowrap row-align-items-center row-justify-content-center row-spacing-10">
-					<div className="column">
-						<Button
-							label={'Get Hint'}
-							className={'actions-get-hint'}
-							onClick={() => {
-								if (typeof getHint == 'function') {
-									getHint();
-								} else {
-									return false;
-								}
-							}}
-							disabled={!hasHints}
-						/>
-					</div>
-
-					<div className="column">
-						<Button
-							label={'Get Answer'}
-							className={'actions-get-answer'}
-							onClick={() => {
-								if (!showAnswer) {
-									setShowAnswer(true);
-								} else {
-									return false;
-								}
-							}}
-							disabled={!hasActions || showAnswer}
-						/>
-					</div>
-
-					<div className="column">
-						<Button
-							label={'Get Character'}
-							className={'actions-get-characters'}
-							onClick={() => {
-								if (!showCharacters) {
-									setShowCharacters(true);
-								} else {
-									return false;
-								}
-							}}
-							disabled={!hasActions || showCharacters}
-						/>
-					</div>
-				</div>
-			</div>
-		</>
-	);
-};
-
-const RoundGuess = () => {
-	const { dispatch, game } = usePlayContext();
-	const { current, rounds } = game;
-	const [answerError, setAnswerError] = useState('');
-	const [answerResult, setAnswerResult] = useState<'' | 'incorrect' | 'close'>('');
-	const [lastGuess, setLastGuess] = useState('');
-	const [isPending, startTransition] = useTransition();
-	const currentRound = rounds[`${current.round}`];
-	const hintsLength = currentRound.hints.length;
-	const hasHints = hintsLength < 3;
-
-	// Get hint by using refetch
-	const getHint = () => {
-		// if (hasHints) {
-		// 	hintsRefetch();
-		// } else {
-		// 	return null;
-		// }
-	};
-
-	// Submit guess
-	const submitGuess = (e: SubmitEvent<HTMLFormElement>) => {
-		e.preventDefault();
-		setAnswerError('');
-
-		// Get form data
-		const formData = new FormData(e.currentTarget);
-		const guess = formData.get('guess') as string;
-
-		// Skip a repeat of the last guess, since every checked guess costs points
-		const comparableGuess = guess.trim().toLowerCase();
-		if (comparableGuess === lastGuess) return;
-
-		startTransition(async () => {
-			try {
-				// Check guess from user input and current round
-				const answerData = await checkGuess(guess, playUtils.getRoundNumber(current.round));
-
-				// Show errors a player can run into (expired game, finished round, empty guess)
-				if ('error' in answerData) {
-					setAnswerError(answerData.error);
-					return;
-				}
-
-				// Update the round with the saved guesses, status, and points
-				setLastGuess(comparableGuess);
-				dispatch({ type: 'answer_received', answer: answerData });
-
-				// Show the result message for a miss (a correct guess finishes the round, which shows its own status)
-				setAnswerResult(answerData.result === 'correct' ? '' : answerData.result);
-			} catch (error) {
-				console.error('Error:', error);
-				setAnswerError('Could not check answer. Please try again.');
-			}
-		});
-	};
-
-	return (
-		<>
-			{answerResult == 'incorrect' || answerResult == 'close' ? <Status status={answerResult} /> : null}
-
-			{/* {hintsStatus.error || answersStatus.error ? (
-				<div className="status" role="alert">
-					<p>😵 Something went wrong. Please try again.</p>
-				</div>
-			) : null} */}
-
-			{answerError ? (
-				<div className="status" role="alert">
-					<p>😵 {answerError}</p>
-				</div>
-			) : null}
-
-			<Form className={'guess flex flex-nowrap flex-align-items-center'} onSubmit={(e) => submitGuess(e)}>
-				<Input
-					className={'guess-field'}
-					hasClose={true}
-					hideLabel={true}
-					id={`guess-${current.round}`}
-					label={'Guess'}
-					name={'guess'}
-					placeholder={'Guess the pixels.'}
-				/>
-
-				<FormActions>
-					<Button label={isPending ? 'Loading...' : 'Guess'} className={'guess-submit'} type={'submit'} disabled={isPending} />
-				</FormActions>
-			</Form>
-
-			{currentRound.hints.length !== 0 ? (
-				<div className="hints">
-					<List>
-						{currentRound.hints.map((hint) => (
-							<li key={hint}>{hint}</li>
-						))}
-					</List>
-				</div>
-			) : null}
-
-			<RoundActions key={current.round} hasActions={false} getHint={getHint} hasHints={hasHints} />
-		</>
-	);
-};
-
-const RoundPagination = (props: PaginationProps) => {
-	const resetGame = props.resetGame;
+const Pagination = () => {
 	const { game, dispatch } = usePlayContext();
 	const { current, rounds } = game;
 	const currentRound = rounds[`${current.round}`];
@@ -374,6 +200,11 @@ const RoundPagination = (props: PaginationProps) => {
 	// Navigation to round
 	const goToRound = (direction: 'previous' | 'next') => {
 		dispatch({ type: 'round_changed', direction });
+	};
+
+	// Reset game
+	const resetGame = () => {
+		dispatch({ type: 'game_reset' });
 	};
 
 	return (
@@ -407,11 +238,213 @@ const RoundPagination = (props: PaginationProps) => {
 	);
 };
 
+const Points = () => {
+	const { game } = usePlayContext();
+	const { current, rounds } = game;
+	const currentRound = rounds[`${current.round}`];
+	const isFinal = current.round == 'round5';
+	const total = playUtils.getTotalPoints(rounds);
+
+	return (
+		<div className="points">
+			{current.phase != 'game over' ? (
+				<p>
+					<strong>Current:</strong> {currentRound.points}
+				</p>
+			) : null}
+
+			<p>
+				<strong>Total:</strong> {total}
+			</p>
+
+			{isFinal && total == 500 ? <p className="flawless-victory">Flawless Victory</p> : null}
+		</div>
+	);
+};
+
+const Round = () => {
+	const { game } = usePlayContext();
+	const { current, rounds } = game;
+	const currentRound = rounds[`${current.round}`];
+	const pixels = currentRound.values;
+	const title = `Round ${playUtils.getRoundNumber(current.round)}`;
+
+	// Component display for round
+	const status = {
+		complete: <RoundComplete key={current.round} />,
+		failed: <RoundFailed key={current.round} />,
+		pending: <RoundGuess key={current.round} />,
+	};
+
+	return (
+		<div className={`round ${current.round}`}>
+			<h2>{title}</h2>
+
+			<Points />
+
+			{currentRound && currentRound.values.length !== 0 ? (
+				<>
+					<div className="pixels">
+						<div className="row row-fit row-nowrap row-align-items-center row-justify-content-center row-spacing-10">
+							{pixels.map((pixel, index) => {
+								return (
+									<div className="column" key={`${current.round}-${index}`}>
+										{pixel.map((color, colorIndex) => {
+											return (
+												<div className="pixel-block" style={{ backgroundColor: color }} key={`${color}-${colorIndex}`}></div>
+											);
+										})}
+									</div>
+								);
+							})}
+						</div>
+					</div>
+
+					{status[currentRound.status]}
+				</>
+			) : null}
+
+			<Pagination />
+		</div>
+	);
+};
+
+const RoundComplete = () => {
+	return (
+		<>
+			<Status status={'complete'} />
+
+			<Actions status={'complete'} />
+		</>
+	);
+};
+
+const RoundFailed = () => {
+	return (
+		<>
+			<Status status={'failed'} />
+
+			<Actions status={'failed'} />
+		</>
+	);
+};
+
+const RoundGuess = () => {
+	const { dispatch, game } = usePlayContext();
+	const { current, rounds } = game;
+	const currentRound = rounds[`${current.round}`];
+
+	// Configurations for guesses
+	const [lastGuess, setLastGuess] = useState('');
+
+	// Configurations for hints
+	const [hintError, setHintError] = useState('');
+	const [isHintPending, startHintTransition] = useTransition();
+	const hintsLength = currentRound.hints.length;
+	const hasHints = hintsLength < 3;
+
+	// Get hint
+	const getHint = () => {
+		// If max number of hints has been reached, don't proceed
+		if (!hasHints) return;
+
+		// Reset hint error
+		setHintError('');
+
+		startHintTransition(async () => {
+			try {
+				// Get hint from current round
+				const hintData = await getHintAction(playUtils.getRoundNumber(current.round));
+
+				// Show errors a player can run into (expired game or finished round)
+				if ('error' in hintData) {
+					setHintError(hintData.error);
+					return;
+				}
+
+				// Add returned hint to list of hints
+				dispatch({ type: 'hint_received', hint: hintData.hint, points: hintData.points });
+			} catch (error) {
+				console.error('Error:', error);
+				setHintError('Could not get a hint. Please try again.');
+			}
+		});
+	};
+
+	// Submit guess
+	const [state, formAction, isPending] = useActionState(
+		async (previousState: GuessFormStateType, formData: FormData): Promise<GuessFormStateType> => {
+			// Get form data
+			const guess = formData.get('guess') as string;
+
+			// Skip a repeat of the last guess, since every checked guess costs points
+			const comparableGuess = guess.trim().toLowerCase();
+			if (comparableGuess === lastGuess) return previousState;
+
+			try {
+				// Check guess from user input and current round
+				const answerData = await checkGuess(guess, playUtils.getRoundNumber(current.round));
+
+				// Show errors a player can run into (expired game, finished round, empty guess)
+				if ('error' in answerData) return { error: answerData.error, success: false };
+
+				// Update the round with the saved guesses, status, and points
+				setLastGuess(comparableGuess);
+				dispatch({ type: 'answer_received', answer: answerData });
+
+				// Return success state and show the result message for a miss (a correct guess finishes the round, which shows its own status)
+				return { error: null, success: true, ...(answerData.result !== 'correct' && { result: answerData.result }) };
+			} catch (error) {
+				// Return error state
+				console.error('Error:', error);
+				return { error: 'Could not check answer. Please try again.', success: false };
+			}
+		},
+		{ error: null, success: false },
+	);
+
+	return (
+		<>
+			{state.result == 'incorrect' || state.result == 'close' ? <Status status={state.result} /> : null}
+
+			{state.error ? <Status status={'error'} message={`😵 ${state.error}`} /> : null}
+
+			{hintError ? <Status status={'error'} message={`😵 ${hintError}`} /> : null}
+
+			<Form className={'guess flex flex-nowrap flex-align-items-center'} action={formAction}>
+				<Input
+					className={'guess-field'}
+					hasClose={true}
+					hideLabel={true}
+					id={`guess-${current.round}`}
+					label={'Guess'}
+					name={'guess'}
+					placeholder={'Guess the pixels.'}
+				/>
+
+				<FormActions>
+					<Button label={isPending ? 'Loading...' : 'Guess'} className={'guess-submit'} type={'submit'} disabled={isPending} />
+				</FormActions>
+			</Form>
+
+			{currentRound.hints.length !== 0 ? (
+				<div className="hints">
+					<List>
+						{currentRound.hints.map((hint) => (
+							<li key={hint}>{hint}</li>
+						))}
+					</List>
+				</div>
+			) : null}
+
+			<Actions getHint={getHint} hasHints={hasHints} isHintPending={isHintPending} status={'pending'} />
+		</>
+	);
+};
+
 const Settings = (props: SettingsProps) => {
 	const { settings } = props;
 	const { dispatch } = usePlayContext();
-	const [error, setError] = useState('');
-	const [isPending, startTransition] = useTransition();
 
 	// Get default settings
 	const getDefaultValue = (setting: SettingType) => setting.values.find((value) => value.isDefault) ?? setting.values[0];
@@ -439,11 +472,8 @@ const Settings = (props: SettingsProps) => {
 	};
 
 	// Submit setting selections to start game
-	const submitSettings = (e: SubmitEvent<HTMLFormElement>) => {
-		e.preventDefault();
-		setError('');
-
-		startTransition(async () => {
+	const [state, formAction, isPending] = useActionState(
+		async (_previousState: FormStateType, _formData: FormData): Promise<FormStateType> => {
 			try {
 				// If there's no settings or an error with data, don't proceed
 				if (!context.utils.checkObject(selected)) throw new Error('No settings selected.');
@@ -453,20 +483,25 @@ const Settings = (props: SettingsProps) => {
 
 				// Update game settings and questions (this also starts round 1)
 				dispatch({ type: 'settings_submitted', settings: selected, rounds: gameData });
+
+				// Return success state
+				return { error: null, success: true };
 			} catch (error) {
+				// Return error state
 				console.error('Error:', error);
-				setError('Could not set up the game. Please try again.');
+				return { error: 'Could not set up the game. Please try again.', success: false };
 			}
-		});
-	};
+		},
+		{ error: null, success: false },
+	);
 
 	return (
 		<>
 			<h2>Choose settings</h2>
 
-			{error ? <Alert>{error}</Alert> : null}
+			{state.error ? <Alert>{state.error}</Alert> : null}
 
-			<Form className={'settings'} onSubmit={(e) => submitSettings(e)}>
+			<Form className={'settings'} action={formAction}>
 				{settings.map((setting) => {
 					const selectedValue = selected[setting.id];
 
@@ -498,21 +533,25 @@ const Settings = (props: SettingsProps) => {
 	);
 };
 
-const Status = (props: ObjectPrimitiveProps) => {
-	const status = props.status;
+const Status = (props: StatusProps) => {
+	const { status } = props;
+	let { message } = props;
 
 	// Determine status message
-	let message = '😍 You got it!';
-	if (status == 'close') {
-		message = '🤔 Close! Try again!';
-	} else if (status == 'incorrect') {
-		message = '😠 Try again!';
-	} else if (status == 'failed') {
-		message = '😩 Out of guesses!';
+	if (!message) {
+		if (status == 'close') {
+			message = '🤔 Close! Try again!';
+		} else if (status == 'incorrect') {
+			message = '😠 Try again!';
+		} else if (status == 'failed') {
+			message = '😩 Out of guesses!';
+		} else {
+			message = '😍 You got it!';
+		}
 	}
 
 	return (
-		<div className="status" role="status">
+		<div className="status" role={status === 'error' ? 'alert' : 'status'}>
 			<p>{message}</p>
 		</div>
 	);

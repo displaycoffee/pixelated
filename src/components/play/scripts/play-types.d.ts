@@ -4,8 +4,9 @@ import type { Dispatch, ReactNode } from 'react';
 /* Type definitions */
 type Actions = {
 	getHint?: () => void;
-	hasActions: boolean;
-	hasHints: boolean;
+	hasHints?: boolean;
+	isHintPending?: boolean;
+	status: Round['status'];
 };
 
 type Answers = {
@@ -95,7 +96,7 @@ type Game = {
 type GameAction =
 	| { type: 'answer_received'; answer: Answers }
 	| { type: 'game_reset' }
-	| { type: 'hint_received'; message: string }
+	| { type: 'hint_received'; hint: string; points: number }
 	| { type: 'round_changed'; direction: 'previous' | 'next' }
 	| { type: 'score_logged' }
 	| { type: 'settings_submitted'; settings: SettingMap; rounds: StartGameRound[] };
@@ -105,14 +106,17 @@ type GameCookies = {
 	options: ObjectPrimitiveType;
 };
 
-type Hints = {
-	message: string;
+type GetHint = Hints | { error: string };
+
+type GetHintRow = Hints;
+
+type GuessFormState = FormStateType & {
+	result?: 'close' | 'incorrect';
 };
 
-type HintsRequest = [Hints, () => void, Statuses];
-
-type Pagination = {
-	resetGame: () => void;
+type Hints = {
+	hint: string;
+	points: number;
 };
 
 type PixelRow = {
@@ -188,6 +192,11 @@ type StartGameRow = PixelRow & {
 	round: number;
 };
 
+type Status = {
+	message?: string;
+	status: 'close' | 'complete' | 'error' | 'failed' | 'incorrect';
+};
+
 /* Export types */
 export type AnswersType = Answers;
 
@@ -225,9 +234,11 @@ export type GameActionType = GameAction;
 
 export type GameCookiesType = GameCookies;
 
-export type HintsType = Hints;
+export type GetHintType = GetHint;
 
-export type HintsRequestType = HintsRequest;
+export type GetHintRowType = GetHintRow;
+
+export type GuessFormStateType = GuessFormState;
 
 export type PixelRowType = PixelRow;
 
@@ -252,10 +263,10 @@ export type ActionsProps = Actions;
 
 export type CategoriesObjectProps = CategoriesObject;
 
-export type PaginationProps = Pagination;
-
 export type PlayClientProps = PlayClient;
 
 export type PlayContextProps = PlayContext;
 
 export type SettingsProps = SettingsComponent;
+
+export type StatusProps = Status;

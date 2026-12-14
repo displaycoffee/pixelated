@@ -55,9 +55,9 @@ export const game = {
 					break;
 				}
 				case 'hint_received': {
-					// Each hint costs 10 points
-					draftRound.hints = draftRound.hints.concat([action.message]);
-					draftRound.points -= 10;
+					// Update hints and round data
+					draftRound.hints = draftRound.hints.concat([action.hint]);
+					draftRound.points = action.points;
 					break;
 				}
 				case 'round_changed': {

@@ -12,6 +12,11 @@ type AppError = {
 
 type Events = SyntheticEvent | Event;
 
+type FormState = {
+	error: string | null;
+	success: boolean;
+};
+
 type IconName = keyof typeof icons;
 
 type ObjectString = {
@@ -58,6 +63,8 @@ type Variables = {
 declare global {
 	// Declare global types
 	type EventsType = Events;
+
+	type FormStateType = FormState;
 
 	type IconNameType = IconName;
 

@@ -10,6 +10,8 @@ import type {
 	CheckGuessRowType,
 	CheckGuessUpdateRowType,
 	GameCookiesType,
+	GetHintType,
+	GetHintRowType,
 	StartGameRoundType,
 	StartGameRowType,
 } from './play-types';
@@ -110,6 +112,49 @@ export const checkGuess = async (guess: string, round: number): Promise<CheckGue
 		result,
 		...(saved.status !== 'pending' && { title, characters }),
 	};
+};
+
+export const getHint = async (round: number): Promise<GetHintType> => {
+	// Server actions are public endpoints, so check round number at runtime (the type annotation doesn't exist there)
+	// (these only fail when the action is called directly, so they throw instead of returning a message)
+	if (!Number.isInteger(round) || round < 1 || round > 5) throw new Error('Invalid round.');
+
+	// Errors a player can run into are returned, not thrown (Next.js hides thrown error messages in production)
+	const expired = { error: 'This game has expired. Start a new game.' };
+
+	// Get the game id from the cookie (no cookie means the game expired or was never started)
+	const gameId = (await cookies()).get(gameCookies.id)?.value;
+	if (!gameId) return expired;
+
+	// Save the hint and get its text in one statement
+	// Steps:
+	// 1. updated: Add 1 to hints and take 10 off points (hints + 1 on the right side of set uses the value from before the update)
+	//    where: Only this game's round, only while it's pending, and only with hints left (hints < 3),
+	//    so a finished round or a fourth hint updates nothing
+	//    returning: The saved row, which the select below can read in the same statement
+	// 2. select: The hint whose hint_id matches the new count (the round gives the game and question id, the game gives the category),
+	//    plus the saved points
+	const rows = (await sql`
+		with updated as (
+			update game_rounds
+			set hints = hints + 1, points = points - 10
+			where game_id = ${gameId} and round = ${round} and status = 'pending' and hints < 3
+			returning game_id, question_id, hints, points
+		)
+		select h.hint, u.points
+		from updated u
+		join games g on g.id = u.game_id
+		join hints h on h.category = g.category
+			and h.sub_category = g.sub_category
+			and h.question_id = u.question_id
+			and h.hint_id = u.hints
+	`) as GetHintRowType[];
+
+	// No rows means the round is finished, has no hints left, or doesn't match a game
+	if (rows.length === 0) return { error: 'No hint available for this round.' };
+
+	// Send back the hint and the round's saved points
+	return { hint: rows[0].hint, points: rows[0].points };
 };
 
 export const startGame = async (categoryHandle: string, difficultyId: number): Promise<StartGameRoundType[]> => {
