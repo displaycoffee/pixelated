@@ -2,6 +2,7 @@
 
 /* Packages */
 import { cookies } from 'next/headers';
+import { revalidatePath } from 'next/cache';
 
 /* Scripts */
 import type {
@@ -14,6 +15,8 @@ import type {
 	GetHintRowType,
 	StartGameRoundType,
 	StartGameRowType,
+	SubmitScoreType,
+	SubmitScoreRowType,
 } from './play-types';
 import { playUtils } from './play-utils';
 import { sql } from '@/_core/scripts/db';
@@ -30,6 +33,15 @@ const gameCookies: GameCookiesType = {
 	},
 };
 
+const expired = { error: 'This game has expired. Start a new game.' };
+
+/* Shared functions */
+// Get the game id from the cookie (undefined means the game expired or was never started)
+// (not exported: a 'use server' file can only export server actions)
+const getGameId = async () => {
+	return (await cookies()).get(gameCookies.id)?.value;
+};
+
 export const checkGuess = async (guess: string, round: number): Promise<CheckGuessType> => {
 	// Server actions are public endpoints, so check the input and round number at runtime (the type annotation doesn't exist there)
 	// (these only fail when the action is called directly, so they throw instead of returning a message)
@@ -40,11 +52,8 @@ export const checkGuess = async (guess: string, round: number): Promise<CheckGue
 	const normalizedGuess = playUtils.normalize(guess);
 	if (normalizedGuess === '') return { error: 'Enter a guess.' };
 
-	// Errors a player can run into are returned, not thrown (Next.js hides thrown error messages in production)
-	const expired = { error: 'This game has expired. Start a new game.' };
-
 	// Get the game id from the cookie (no cookie means the game expired or was never started)
-	const gameId = (await cookies()).get(gameCookies.id)?.value;
+	const gameId = await getGameId();
 	if (!gameId) return expired;
 
 	// Look up the round's answer: the round gives the game and question id, the game gives the category
@@ -119,11 +128,8 @@ export const getHint = async (round: number): Promise<GetHintType> => {
 	// (these only fail when the action is called directly, so they throw instead of returning a message)
 	if (!Number.isInteger(round) || round < 1 || round > 5) throw new Error('Invalid round.');
 
-	// Errors a player can run into are returned, not thrown (Next.js hides thrown error messages in production)
-	const expired = { error: 'This game has expired. Start a new game.' };
-
 	// Get the game id from the cookie (no cookie means the game expired or was never started)
-	const gameId = (await cookies()).get(gameCookies.id)?.value;
+	const gameId = await getGameId();
 	if (!gameId) return expired;
 
 	// Save the hint and get its text in one statement
@@ -223,4 +229,50 @@ export const startGame = async (categoryHandle: string, difficultyId: number): P
 	});
 
 	return gameRows;
+};
+
+export const submitScore = async (initials: string): Promise<SubmitScoreType> => {
+	// Server actions are public endpoints, so check initials at runtime (the type annotation doesn't exist there)
+	// (these only fail when the action is called directly, so they throw instead of returning a message)
+	if (typeof initials !== 'string' || initials.length > 100) throw new Error('Invalid initials.');
+
+	// Normalize and clean initials
+	const cleaned = initials.normalize('NFC').toUpperCase();
+
+	// Count user-perceived characters (graphemes)
+	const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+	const graphemes = [...segmenter.segment(cleaned)];
+
+	// If initial submission is invalid, return error stating so
+	if (/[\s\p{C}]/u.test(cleaned) || graphemes.length !== 3) return { error: 'Enter 3 characters (letters, symbols, or emoji) with no spaces.' };
+
+	// Get the game id from the cookie (no cookie means the game expired or was never started)
+	const gameId = await getGameId();
+	if (!gameId) return expired;
+
+	// Save the initials, total points, and submitted_at timestamp in one update
+	// Steps:
+	// 1. set: initials, the total of the game's round points, and the time it was submitted
+	// 2. where: Only this game, only if it hasn't been submitted (initials is null),
+	//    and only if no round is still pending (not exists is true when the subquery finds no rows)
+	// 3. returning: The saved total (0 rows means the game is missing, unfinished, or already submitted)
+	const rows = (await sql`
+		update games
+		set initials = ${cleaned},
+			points = (select sum(points) from game_rounds where game_id = ${gameId}),
+			submitted_at = now()
+		where id = ${gameId}
+			and initials is null
+			and not exists (select 1 from game_rounds where game_id = ${gameId} and status = 'pending')
+		returning points
+	`) as SubmitScoreRowType[];
+
+	// No row back means the game isn't finished or was already submitted
+	if (rows.length === 0) return { error: `This score can't be saved. It may already be on the leaderboard.` };
+
+	// Re-validate scoreboard path
+	revalidatePath('/scoreboard');
+
+	// Send back the game's total points
+	return { points: rows[0].points };
 };

@@ -15,7 +15,7 @@ import type {
 	StatusProps,
 } from './scripts/play-types';
 import { useViewTransition } from '@displaycoffee/alexandria/hooks';
-import { checkGuess, getHint as getHintAction, startGame } from './scripts/play-actions';
+import { checkGuess, getHint as getHintAction, startGame, submitScore as submitScoreAction } from './scripts/play-actions';
 import { usePlayContext } from './scripts/play-hooks';
 import { playUtils } from './scripts/play-utils';
 import { context } from '@/context/scripts/context';
@@ -129,34 +129,41 @@ const Actions = (props: ActionsProps) => {
 };
 
 const GameOver = () => {
-	const { dispatch, game } = usePlayContext();
-	const { current } = game;
+	const { dispatch } = usePlayContext();
+	const handleTransition = useViewTransition();
 
 	// Reset game
 	const resetGame = () => {
 		dispatch({ type: 'game_reset' });
 	};
 
-	// Set score
-	const setScore = () => {
-		//if (!current.scoreLogged) {
-		// // Get details for score
-		// const today = new Date().toISOString().split('T')[0];
-		// const settingsDifficulty = settings.difficulty as DifficultyType;
-		// const settingsCategory = settings.category as CategoryType;
-		// const difficultyDetails = difficulty.filter((diff) => diff.id === settingsDifficulty.id).pop();
-		// const categoryDetails = categories.filter((category) => category.id === settingsCategory.id).pop();
-		// // Check current and new score cookie
-		// const scoreLimit = 10;
-		// const currentScoreboard: string[] = cookies?.scoreboard ? cookies.scoreboard.split('|') : [];
-		// const newScore = `${current.points};${today};${difficultyDetails?.name};${categoryDetails?.name}`;
-		// // Prepend new score and trim to limit
-		// const updatedScoreboard = [newScore, ...currentScoreboard].slice(0, scoreLimit).join('|');
-		// setCookie('scoreboard', updatedScoreboard, { path: '/', maxAge: 60 * 60 * 24 * 365 });
-		// // Update score logged
-		// dispatch({ type: 'score_logged' });
-		//}
-	};
+	// Submit score
+	const [state, formAction, isPending] = useActionState(
+		async (_previousState: FormStateType, formData: FormData): Promise<FormStateType> => {
+			// Get form data
+			const initials = formData.get('initials') as string;
+			const action = formData.get('action') as string;
+
+			try {
+				// Get point data based on initials
+				const initialsData = await submitScoreAction(initials);
+
+				// Show errors a player can run into (expired game, invalid initials)
+				if ('error' in initialsData) return { error: initialsData.error, success: false };
+
+				// If action is both, reset game
+				if (action == 'both') dispatch({ type: 'game_reset' });
+
+				// Nothing needs to be dispatched, but return a success (disables score submit buttons)
+				return { error: null, success: true };
+			} catch (error) {
+				// Return error state
+				console.error('Error:', error);
+				return { error: 'Could not submit score. Please try again.', success: false };
+			}
+		},
+		{ error: null, success: false },
+	);
 
 	return (
 		<div className="game-over">
@@ -164,20 +171,41 @@ const GameOver = () => {
 
 			<Points />
 
-			<div className="game-end flex-wrap flex-align-items-center flex-justify-content-center">
-				<Button label={'New Game?'} onClick={() => resetGame()} />
+			{state.error ? <Status status={'error'} message={`😵 ${state.error}`} /> : null}
 
-				<Button label={'Log Score'} onClick={() => setScore()} disabled={current.scoreLogged} />
+			{state.success ? <Status status={'complete'} message={`😍 Score submitted!`} /> : null}
 
-				<Button
-					label={'Why Not Both?'}
-					onClick={() => {
-						setScore();
-						resetGame();
-					}}
-					disabled={current.scoreLogged}
+			<Form className={`game-end flex-wrap flex-align-items-center flex-justify-content-center`} action={formAction}>
+				<Input
+					className={'initials-field'}
+					hasClose={true}
+					hideLabel={true}
+					id={`initials`}
+					label={'Initials'}
+					name={'initials'}
+					placeholder={'Enter your initials.'}
 				/>
-			</div>
+
+				<FormActions>
+					<Button
+						label={isPending ? 'Loading...' : 'Log Score'}
+						name={'action'}
+						value={'log-score'}
+						type={'submit'}
+						disabled={isPending || state.success}
+					/>
+
+					<Button label={'New Game?'} onClick={(e) => handleTransition(e, () => resetGame())} />
+
+					<Button
+						label={isPending ? 'Loading...' : 'Why Not Both?'}
+						name={'action'}
+						value={'both'}
+						type={'submit'}
+						disabled={isPending || state.success}
+					/>
+				</FormActions>
+			</Form>
 		</div>
 	);
 };

@@ -76,10 +76,6 @@ export const game = {
 					}
 					break;
 				}
-				case 'score_logged': {
-					draft.current.scoreLogged = true;
-					break;
-				}
 				case 'settings_submitted': {
 					// Update settings and start the game on round 1
 					draft.settings = action.settings;

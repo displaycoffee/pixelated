@@ -98,7 +98,6 @@ type GameAction =
 	| { type: 'game_reset' }
 	| { type: 'hint_received'; hint: string; points: number }
 	| { type: 'round_changed'; direction: 'previous' | 'next' }
-	| { type: 'score_logged' }
 	| { type: 'settings_submitted'; settings: SettingMap; rounds: StartGameRound[] };
 
 type GameCookies = {
@@ -146,6 +145,10 @@ type Round = {
 	status: 'pending' | 'complete' | 'failed';
 	title: string;
 	values: string[][];
+};
+
+type Score = {
+	points: number;
 };
 
 type Setting = {
@@ -196,6 +199,10 @@ type Status = {
 	message?: string;
 	status: 'close' | 'complete' | 'error' | 'failed' | 'incorrect';
 };
+
+type SubmitScore = Score | { error: string };
+
+type SubmitScoreRow = Score;
 
 /* Export types */
 export type AnswersType = Answers;
@@ -257,6 +264,10 @@ export type SettingValueType = SettingValue;
 export type StartGameRoundType = StartGameRound;
 
 export type StartGameRowType = StartGameRow;
+
+export type SubmitScoreType = SubmitScore;
+
+export type SubmitScoreRowType = SubmitScoreRow;
 
 /* Export prop types */
 export type ActionsProps = Actions;
