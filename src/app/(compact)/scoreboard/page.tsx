@@ -1,56 +1,72 @@
 /* Packages */
 import type { Metadata } from 'next';
-import Link from 'next/link';
 
 /* Scripts */
-import { navigationHeader } from '@/components/navigation/scripts/navigation';
-import { navigationUtils } from '@/components/navigation/scripts/navigation-utils';
-
-/* Components */
-import { List } from '@/components/blocks/Blocks';
+import type { ScoreboardType } from './scripts/scoreboard-types';
+import { getScoreboard } from './scripts/scoreboard-queries';
 
 /* Page title */
 const title = 'Scoreboard';
-
-/* Get navigation menu */
-const navigationList = navigationUtils.get.listItem(navigationHeader, 'scoreboard');
 
 export const metadata: Metadata = {
 	title: title,
 };
 
-export default function Scoreboard() {
+export default async function Scoreboard() {
+	const scoreboard = await getScoreboard();
 	return (
 		<div className="scoreboard margin-trim">
 			<h2>{title}</h2>
 
-			{navigationList?.children && navigationList.children.length !== 0 ? (
+			{scoreboard.length !== 0 ? (
 				<>
-					<h3>Child Pages</h3>
+					<div className="scoreboard-data">
+						<div className="data block pixelated" aria-label="Scoreboard" role="table">
+							<div className="data-row row row-wrap row-spacing-10" role="row">
+								<div className="data-column column initials" role="columnheader">
+									<strong>Initials</strong>
+								</div>
 
-					<List>
-						{navigationList.children.map((nav) => {
-							return (
-								<li key={nav.url}>
-									<Link href={nav.url}>{nav.label}</Link>
-								</li>
-							);
-						})}
-					</List>
+								<div className="data-column column points" role="columnheader">
+									<strong>Points</strong>
+								</div>
+
+								<div className="data-column column date" role="columnheader">
+									<strong>Date</strong>
+								</div>
+
+								<div className="data-column column difficulty" role="columnheader">
+									<strong>Difficulty</strong>
+								</div>
+
+								<div className="data-column column category" role="columnheader">
+									<strong>Category</strong>
+								</div>
+							</div>
+
+							{scoreboard.map((score: ScoreboardType, index: number) => {
+								const key = `${score.initials}-${score.date}-${index}`;
+
+								return (
+									<div className="data-row row row-wrap row-spacing-10" role="row" key={key}>
+										<div className="data-column column initials">{score.initials}</div>
+
+										<div className="data-column column points">{score.points}</div>
+
+										<div className="data-column column date">{score.date}</div>
+
+										<div className="data-column column difficulty">{score.difficulty}</div>
+
+										<div className="data-column column category">{score.category}</div>
+									</div>
+								);
+							})}
+						</div>
+					</div>
 				</>
-			) : null}
-
-			<p>This is the second page.</p>
-
-			<div className="row row-auto row-spacing-20 row-wrap">
-				<div className="column column-width-33">Column 01</div>
-
-				<div className="column column-width-33">Column 02</div>
-
-				<div className="column column-width-33">Column 03</div>
-			</div>
-
-			<p>An element below the row example.</p>
+			) : (
+				<p>No scores have been logged yet.</p>
+			)}
 		</div>
 	);
 }
