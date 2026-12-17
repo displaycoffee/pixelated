@@ -14,7 +14,6 @@ import { ButtonScroll } from '@/components/forms/FormsClient';
 import { Slideout } from '@/components/slideout/Slideout';
 import { Header } from '@/layout/header/Header';
 import { Content } from '@/layout/content/Content';
-import { Sidebar } from '@/layout/sidebar/Sidebar';
 import { Footer } from '@/layout/footer/Footer';
 import { ThemeToggle } from '@/components/theme-toggle/ThemeToggle';
 
@@ -61,16 +60,4 @@ export const ContainerFull = (props: ContainerLayoutProps) => {
 	const { children } = props;
 
 	return <Content>{children}</Content>;
-};
-
-export const ContainerSidebar = (props: ContainerLayoutProps) => {
-	const { children } = props;
-
-	return (
-		<>
-			<Content>{children}</Content>
-
-			<Sidebar />
-		</>
-	);
 };

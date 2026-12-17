@@ -1,41 +1,39 @@
 /* Scripts */
-import type { SettingType, SettingRowType } from './play-types';
+import type { GalleryType, GalleryRowType } from './play-types';
+import { playUtils } from './play-utils';
 import { sql } from '@/_core/scripts/db';
 
-export const getSettings = async (): Promise<SettingType[]> => {
-	// Get game settings (order by is needed, since Postgres doesn't promise any row order without it)
+export const getGallery = async (): Promise<GalleryType[]> => {
+	// Get pixels data to form gallery
 	const rows = (await sql`
-		select setting, setting_id, setting_name, setting_handle, type, name, description, is_default
-		from settings
-		order by sort_order
-	`) as SettingRowType[];
+		select p.question_id, p.colors, p.hex_map, c.name as category, c.setting_handle as handle
+		from pixels p
+		join settings c on c.setting = 'category' and c.setting_handle = p.category || '-' || p.sub_category
+		order by p.category, p.sub_category, p.question_id
+	`) as GalleryRowType[];
 
-	// Settings array storage
-	const settings: SettingType[] = [];
+	// Pixels array storage
+	const pixels: GalleryType[] = [];
 
-	// Build settings data
+	// Build pixels data
 	rows.forEach((row) => {
-		// If setting does not exist, add it (settings keep the order of their first value)
-		let setting = settings.find((item) => item.id === row.setting);
-		if (!setting) {
-			setting = {
-				id: row.setting,
-				name: row.setting_name,
-				type: row.type,
-				values: [],
+		// If category does not exist, add it to gallery
+		let category = pixels.find((item) => item.handle === row.handle);
+		if (!category) {
+			category = {
+				handle: row.handle,
+				category: row.category,
+				questions: [],
 			};
-			settings.push(setting);
+			pixels.push(category);
 		}
 
-		// Then add values
-		setting.values.push({
-			handle: row.setting_handle,
-			id: row.setting_id,
-			name: row.name,
-			description: row.description,
-			isDefault: row.is_default,
+		// Then add each question (with its values) for that category
+		category.questions.push({
+			id: row.question_id,
+			values: row.hex_map ? playUtils.setPixels(row.colors, row.hex_map) : playUtils.setPixels(row.colors),
 		});
 	});
 
-	return settings;
+	return pixels;
 };

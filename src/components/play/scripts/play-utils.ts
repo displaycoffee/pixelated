@@ -1,5 +1,5 @@
 /* Scripts */
-import type { CategoryNumbersMapType, GameType } from './play-types';
+import type { GameType, HexMapType } from './play-types';
 
 export const playUtils = {
 	getRoundNumber: (value: string) => {
@@ -20,7 +20,7 @@ export const playUtils = {
 			.toLowerCase()
 			.trim();
 	},
-	setPixels: (allColors: string[][], map?: CategoryNumbersMapType) => {
+	setPixels: (allColors: string[][], map?: HexMapType) => {
 		// Function to get an array of hex colors
 		let hexMap = [1, 2, 3, 4, 5];
 		const hexColors = [];

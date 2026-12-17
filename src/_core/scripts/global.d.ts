@@ -29,6 +29,36 @@ type ObjectPrimitive = {
 
 type Primitive = string | number | boolean;
 
+type Setting = {
+	id: string;
+	name: string;
+	type: string;
+	values: SettingValue[];
+};
+
+type SettingMap = {
+	[key: string]: SettingValue;
+};
+
+type SettingRow = {
+	description: string;
+	is_default: boolean;
+	name: string;
+	setting: string;
+	setting_id: number;
+	setting_handle: string;
+	setting_name: string;
+	type: string;
+};
+
+type SettingValue = {
+	description: string;
+	handle: string;
+	id: number;
+	isDefault: boolean;
+	name: string;
+};
+
 type Site = {
 	name: string;
 	description: string;
@@ -71,6 +101,14 @@ declare global {
 	type ObjectStringType = ObjectString;
 
 	type ObjectPrimitiveType = ObjectPrimitive;
+
+	type SettingType = Setting;
+
+	type SettingMapType = SettingMap;
+
+	type SettingRowType = SettingRow;
+
+	type SettingValueType = SettingValue;
 
 	type SiteType = Site;
 

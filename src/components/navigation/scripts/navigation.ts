@@ -9,4 +9,5 @@ export const navigationHeader: NavigationMapType = {
 	...create({ key: 'about', label: 'About' }),
 	...create({ key: 'rules', label: 'Rules' }),
 	...create({ key: 'scoreboard', label: 'Scoreboard' }),
+	...(process.env.NODE_ENV === 'development' ? create({ key: 'pixels-gallery', label: 'Pixels Gallery' }) : {}),
 };

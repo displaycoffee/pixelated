@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 
 export default async function Scoreboard() {
 	const scoreboard = await getScoreboard();
+
 	return (
 		<div className="scoreboard margin-trim">
 			<h2>{title}</h2>

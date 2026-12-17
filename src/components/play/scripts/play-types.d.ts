@@ -18,47 +18,6 @@ type Answers = {
 	title?: string;
 };
 
-type AnswersRequest = [Answers, () => void, Statuses];
-
-type Category = {
-	category: string;
-	description: string;
-	id: number;
-	name: string;
-	subCategory: string;
-};
-
-type CategoryHexMap = {
-	[key: string]: string[][];
-};
-
-type CategoryNumbersMap = {
-	[key: string]: {
-		[key: string]: number[];
-	};
-};
-
-type CategoryQuestions = {
-	id: number;
-	values: string[][];
-}[];
-
-type CategoryValues = Category & {
-	values: CategoryQuestions;
-};
-
-type CategoryValuesRaw = {
-	hexMap: CategoryNumbersMap | null;
-	id: string;
-	values: string[][];
-}[];
-
-type CategoriesList = CategoryValues[];
-
-type CategoriesObject = {
-	[key: string]: CategoriesList;
-};
-
 type CheckGuess = Answers | { error: string };
 
 type CheckGuessRow = {
@@ -69,13 +28,21 @@ type CheckGuessRow = {
 
 type CheckGuessUpdateRow = Pick<Round, 'guesses' | 'points' | 'status'>;
 
-type Difficulty = {
-	description: string;
-	id: number;
-	name: string;
+type Gallery = {
+	category?: string;
+	handle: string;
+	questions: GalleryQuestions[];
 };
 
-type DifficultyList = Difficulty[];
+type GalleryRow = PixelRow & {
+	category: string;
+	handle: string;
+};
+
+type GalleryQuestions = {
+	id: number;
+	values: string[][][];
+};
 
 type Game = {
 	current: {
@@ -89,7 +56,7 @@ type Game = {
 		round4: Round;
 		round5: Round;
 	};
-	settings: SettingMap;
+	settings: SettingMapType;
 };
 
 type GameAction =
@@ -97,7 +64,7 @@ type GameAction =
 	| { type: 'game_reset' }
 	| { type: 'hint_received'; hint: string; points: number }
 	| { type: 'round_changed'; direction: 'previous' | 'next' }
-	| { type: 'settings_submitted'; settings: SettingMap; rounds: StartGameRound[] };
+	| { type: 'settings_submitted'; settings: SettingMapType; rounds: StartGameRound[] };
 
 type GameCookies = {
 	id: string;
@@ -112,6 +79,12 @@ type GuessFormState = FormStateType & {
 	result?: 'close' | 'incorrect';
 };
 
+type HexMap = {
+	[key: string]: {
+		[key: string]: number[];
+	};
+};
+
 type Hints = {
 	hint: string;
 	points: number;
@@ -119,12 +92,12 @@ type Hints = {
 
 type PixelRow = {
 	colors: string[][];
-	hex_map: CategoryNumbersMap | null;
+	hex_map: HexMap | null;
 	question_id: number;
 };
 
 type PlayClient = {
-	settings: Setting[];
+	settings: SettingType[];
 };
 
 type PlayContext = {
@@ -150,38 +123,8 @@ type Score = {
 	points: number;
 };
 
-type Setting = {
-	id: string;
-	name: string;
-	type: string;
-	values: SettingValue[];
-};
-
-type SettingsComponent = {
-	settings: Setting[];
-};
-
-type SettingMap = {
-	[key: string]: SettingValue;
-};
-
-type SettingRow = {
-	description: string;
-	is_default: boolean;
-	name: string;
-	setting: string;
-	setting_id: number;
-	setting_handle: string;
-	setting_name: string;
-	type: string;
-};
-
-type SettingValue = {
-	description: string;
-	handle: string;
-	id: number;
-	isDefault: boolean;
-	name: string;
+type Settings = {
+	settings: SettingType[];
 };
 
 type StartGameRound = {
@@ -206,33 +149,15 @@ type SubmitScoreRow = Score;
 /* Export types */
 export type AnswersType = Answers;
 
-export type AnswersRequestType = AnswersRequest;
-
-export type CategoryType = Category;
-
-export type CategoryHexMapType = CategoryHexMap;
-
-export type CategoryNumbersMapType = CategoryNumbersMap;
-
-export type CategoryQuestionsType = CategoryQuestions;
-
-export type CategoryValuesType = CategoryValues;
-
-export type CategoryValuesRawType = CategoryValuesRaw;
-
-export type CategoriesListType = CategoriesList;
-
-export type CategoriesObjectType = CategoriesObject;
-
 export type CheckGuessType = CheckGuess;
 
 export type CheckGuessRowType = CheckGuessRow;
 
 export type CheckGuessUpdateRowType = CheckGuessUpdateRow;
 
-export type DifficultyType = Difficulty;
+export type GalleryType = Gallery;
 
-export type DifficultyListType = DifficultyList;
+export type GalleryRowType = GalleryRow;
 
 export type GameType = Game;
 
@@ -246,19 +171,11 @@ export type GetHintRowType = GetHintRow;
 
 export type GuessFormStateType = GuessFormState;
 
-export type PixelRowType = PixelRow;
+export type HexMapType = HexMap;
 
 export type PlayContextValuesType = PlayContextValues;
 
 export type RoundType = Round;
-
-export type SettingType = Setting;
-
-export type SettingMapType = SettingMap;
-
-export type SettingRowType = SettingRow;
-
-export type SettingValueType = SettingValue;
 
 export type StartGameRoundType = StartGameRound;
 
@@ -271,12 +188,10 @@ export type SubmitScoreRowType = SubmitScoreRow;
 /* Export prop types */
 export type ActionsProps = Actions;
 
-export type CategoriesObjectProps = CategoriesObject;
-
 export type PlayClientProps = PlayClient;
 
 export type PlayContextProps = PlayContext;
 
-export type SettingsProps = SettingsComponent;
+export type SettingsProps = Settings;
 
 export type StatusProps = Status;

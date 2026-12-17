@@ -6,15 +6,7 @@ import { useActionState, useEffect, useRef, useState, useTransition } from 'reac
 import Link from 'next/link';
 
 /* Scripts */
-import type {
-	ActionsProps,
-	GuessFormStateType,
-	PlayClientProps,
-	SettingType,
-	SettingMapType,
-	SettingsProps,
-	StatusProps,
-} from './scripts/play-types';
+import type { ActionsProps, GuessFormStateType, PlayClientProps, SettingsProps, StatusProps } from './scripts/play-types';
 import { useViewTransition } from '@displaycoffee/alexandria/hooks';
 import { checkGuess, getHint as getHintAction, startGame, submitScore as submitScoreAction } from './scripts/play-actions';
 import { usePlayContext } from './scripts/play-hooks';
