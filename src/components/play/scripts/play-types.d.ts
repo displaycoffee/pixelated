@@ -81,7 +81,6 @@ type Game = {
 	current: {
 		phase: 'settings' | 'playing' | 'game over';
 		round: 'round1' | 'round2' | 'round3' | 'round4' | 'round5';
-		scoreLogged: boolean;
 	};
 	rounds: {
 		round1: Round;
@@ -196,7 +195,7 @@ type StartGameRow = PixelRow & {
 };
 
 type Status = {
-	message?: string;
+	message?: string | ReactNode;
 	status: 'close' | 'complete' | 'error' | 'failed' | 'incorrect';
 };
 

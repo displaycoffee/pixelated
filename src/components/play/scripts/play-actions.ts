@@ -29,7 +29,7 @@ const gameCookies: GameCookiesType = {
 		sameSite: 'lax',
 		secure: process.env.NODE_ENV === 'production',
 		path: '/',
-		maxAge: 60 * 60 * 24,
+		maxAge: 60 * 60 * 24 * 2,
 	},
 };
 
@@ -250,21 +250,33 @@ export const submitScore = async (initials: string): Promise<SubmitScoreType> =>
 	const gameId = await getGameId();
 	if (!gameId) return expired;
 
-	// Save the initials, total points, and submitted_at timestamp in one update
+	// Save the score and delete the game's rounds in one statement (the leaderboard only reads games)
 	// Steps:
-	// 1. set: initials, the total of the game's round points, and the time it was submitted
-	// 2. where: Only this game, only if it hasn't been submitted (initials is null),
+	// 1. saved: Set initials, the total of the game's round points, and the time it was submitted
+	//    where: Only this game, only if it hasn't been submitted (initials is null),
 	//    and only if no round is still pending (not exists is true when the subquery finds no rows)
-	// 3. returning: The saved total (0 rows means the game is missing, unfinished, or already submitted)
+	//    returning: The game's id and saved total (no row means the game is missing, unfinished, or already submitted)
+	// 2. deleted: Delete the rounds of the game saved in step 1, so nothing is deleted when nothing was saved
+	//    (it runs even though nothing reads it, and sum / not exists still see the rounds,
+	//    since every step sees the data as it was before the statement started)
+	// 3. select: Return the saved total
 	const rows = (await sql`
-		update games
-		set initials = ${cleaned},
-			points = (select sum(points) from game_rounds where game_id = ${gameId}),
-			submitted_at = now()
-		where id = ${gameId}
-			and initials is null
-			and not exists (select 1 from game_rounds where game_id = ${gameId} and status = 'pending')
-		returning points
+		with 
+		saved as (
+			update games
+			set initials = ${cleaned},
+				points = (select sum(points) from game_rounds where game_id = ${gameId}),
+				submitted_at = now()
+			where id = ${gameId}
+				and initials is null
+				and not exists (select 1 from game_rounds where game_id = ${gameId} and status = 'pending')
+			returning id, points
+		),
+		deleted as (
+			delete from game_rounds
+			where game_id in (select id from saved)
+		)
+		select points from saved
 	`) as SubmitScoreRowType[];
 
 	// No row back means the game isn't finished or was already submitted

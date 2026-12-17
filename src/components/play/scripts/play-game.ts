@@ -21,7 +21,6 @@ const initialState: GameType = {
 	current: {
 		phase: 'settings',
 		round: 'round1',
-		scoreLogged: false,
 	},
 	rounds: {
 		round1: { ...round },

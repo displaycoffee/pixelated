@@ -104,6 +104,7 @@ type FieldClose = {
 
 type Input = Field & {
 	hasClose?: boolean;
+	ref?: Ref<HTMLInputElement>;
 	type?:
 		| 'color'
 		| 'date'

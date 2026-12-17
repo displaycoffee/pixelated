@@ -2,7 +2,8 @@
 
 /* Packages */
 import type { ChangeEvent } from 'react';
-import { useActionState, useState, useTransition } from 'react';
+import { useActionState, useEffect, useRef, useState, useTransition } from 'react';
+import Link from 'next/link';
 
 /* Scripts */
 import type {
@@ -165,15 +166,23 @@ const GameOver = () => {
 		{ error: null, success: false },
 	);
 
+	// Messages for scoreboard statuses
+	const error = <>😵 {state.error}</>;
+	const success = (
+		<>
+			😍 Score submitted! Go to <Link href={'/scoreboard'}>scoreboard</Link>.
+		</>
+	);
+
 	return (
 		<div className="game-over">
 			<h2>Game Over</h2>
 
 			<Points />
 
-			{state.error ? <Status status={'error'} message={`😵 ${state.error}`} /> : null}
+			{state.error ? <Status status={'error'} message={error} /> : null}
 
-			{state.success ? <Status status={'complete'} message={`😍 Score submitted!`} /> : null}
+			{state.success ? <Status status={'complete'} message={success} /> : null}
 
 			<Form className={`game-end flex-wrap flex-align-items-center flex-justify-content-center`} action={formAction}>
 				<Input
@@ -361,6 +370,7 @@ const RoundGuess = () => {
 	const { dispatch, game } = usePlayContext();
 	const { current, rounds } = game;
 	const currentRound = rounds[`${current.round}`];
+	const guessRef = useRef<HTMLInputElement>(null);
 
 	// Configurations for guesses
 	const [lastGuess, setLastGuess] = useState('');
@@ -431,6 +441,11 @@ const RoundGuess = () => {
 		{ error: null, success: false },
 	);
 
+	// Focus the guess field when a round starts (RoundGuess mounts fresh each round)
+	useEffect(() => {
+		guessRef.current?.focus();
+	}, []);
+
 	return (
 		<>
 			{state.result == 'incorrect' || state.result == 'close' ? <Status status={state.result} /> : null}
@@ -448,6 +463,7 @@ const RoundGuess = () => {
 					label={'Guess'}
 					name={'guess'}
 					placeholder={'Guess the pixels.'}
+					ref={guessRef}
 				/>
 
 				<FormActions>
