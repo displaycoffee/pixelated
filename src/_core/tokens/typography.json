@@ -39,7 +39,7 @@
 		},
 		"transform": {
 			"body": { "$value": false },
-			"header": { "$value": "uppercase" }
+			"header": { "$value": false }
 		},
 		"weight": {
 			"$type": "fontWeight",

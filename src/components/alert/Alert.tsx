@@ -10,10 +10,10 @@ import { icons } from '@/_core/data/icons';
 
 /* Icon name for each alert type */
 const alertIcons: AlertIconType = {
-	error: 'circle-x',
-	info: 'info',
-	success: 'circle-check',
-	warning: 'circle-alert',
+	error: 'cancel',
+	info: 'info-box',
+	success: 'checkbox-on',
+	warning: 'alert',
 };
 
 export const Alert = (props: AlertProps) => {

@@ -60,7 +60,7 @@ export const FieldClose = (props: FieldCloseProps) => {
 				type={'button'}
 				variant={'unstyled'}
 			>
-				<Icon name={'x'} />
+				<Icon name={'letter-x'} />
 			</Button>
 		</div>
 	) : (

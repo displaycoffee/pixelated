@@ -149,7 +149,7 @@
 		"style-body": "italic",
 		"style-header": false,
 		"transform-body": false,
-		"transform-header": "uppercase",
+		"transform-header": false,
 		"weight-body": 700,
 		"weight-header": 700
 	}
