@@ -32,7 +32,7 @@
 		"typescript-eslint": "^8.70.0"
 	},
 	"dependencies": {
-		"@displaycoffee/alexandria": "^2.0.0",
+		"@displaycoffee/alexandria": "^2.1.0",
 		"@iconify/react": "^6.0.2",
 		"@neondatabase/serverless": "^1.2.2",
 		"immer": "^11.1.18",
