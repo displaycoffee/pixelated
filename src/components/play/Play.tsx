@@ -6,7 +6,6 @@ import { getGallery } from './scripts/play-queries';
 import { getSettings } from '@/_core/scripts/queries';
 
 /* Components */
-import { PixelBlock } from '../pixels/Pixels';
 import { PlayClient } from './PlayClient';
 
 export const Play = async () => {
@@ -14,39 +13,7 @@ export const Play = async () => {
 	const settings = await getSettings();
 
 	return (
-		<div className="play margin-trim">
-			<PixelBlock>
-				<p>
-					Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus
-					mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum
-					egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad
-					litora torquent per conubia nostra inceptos himenaeos.
-				</p>
-				<p>
-					Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus
-					mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum
-					egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad
-					litora torquent per conubia nostra inceptos himenaeos.
-				</p>
-				<p>
-					Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus
-					mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum
-					egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad
-					litora torquent per conubia nostra inceptos himenaeos.
-				</p>
-				<p>
-					Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus
-					mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum
-					egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad
-					litora torquent per conubia nostra inceptos himenaeos.
-				</p>
-				<p>
-					Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus
-					mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum
-					egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad
-					litora torquent per conubia nostra inceptos himenaeos.
-				</p>
-			</PixelBlock>
+		<div className="play">
 			<PlayClient settings={settings} />
 		</div>
 	);

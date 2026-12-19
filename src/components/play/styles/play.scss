@@ -20,3 +20,15 @@
 			padding-bottom: 100%;
 		}
 	}
+
+//// PLAY - SETTINGS
+//// --------------------------------------------------------------------------	
+
+	// Style block
+
+	.settings {
+		#settings-category-description {
+			min-height: 38px;
+			@include mixins.line-clamp(2);
+		}
+	}

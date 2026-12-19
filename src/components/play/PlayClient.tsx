@@ -18,6 +18,7 @@ import { PlayContextProvider } from './PlayContext';
 import { Alert } from '@/components/alert/Alert';
 import { List } from '@/components/blocks/Blocks';
 import { Button, Form, FormActions, Input, Select } from '@/components/forms/Forms';
+import { PixelTV } from '@/components/pixels/Pixels';
 
 export const PlayClient = (props: PlayClientProps) => {
 	const { settings } = props;
@@ -481,6 +482,7 @@ const RoundGuess = () => {
 const Settings = (props: SettingsProps) => {
 	const { settings } = props;
 	const { dispatch } = usePlayContext();
+	const formId = 'settings';
 
 	// Get default settings
 	const getDefaultValue = (setting: SettingType) => setting.values.find((value) => value.isDefault) ?? setting.values[0];
@@ -531,13 +533,20 @@ const Settings = (props: SettingsProps) => {
 		{ error: null, success: false },
 	);
 
+	// Form actions connected by form id
+	const formActions = (
+		<FormActions>
+			<Button form={formId} label={isPending ? 'Loading...' : 'Play'} type={'submit'} disabled={isPending} />
+		</FormActions>
+	);
+
 	return (
-		<>
-			<h2>Choose settings</h2>
+		<PixelTV className={'tv-settings'} panel={formActions}>
+			<h2 className="h4">Choose settings</h2>
 
 			{state.error ? <Alert>{state.error}</Alert> : null}
 
-			<Form className={'settings'} action={formAction}>
+			<Form id={formId} className={'settings'} action={formAction}>
 				{settings.map((setting) => {
 					const selectedValue = selected[setting.id];
 
@@ -560,12 +569,8 @@ const Settings = (props: SettingsProps) => {
 						</Select>
 					) : null;
 				})}
-
-				<FormActions>
-					<Button label={isPending ? 'Loading...' : 'Play'} type={'submit'} disabled={isPending} />
-				</FormActions>
 			</Form>
-		</>
+		</PixelTV>
 	);
 };
 

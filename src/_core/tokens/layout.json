@@ -3,6 +3,10 @@
 		"$type": "dimension",
 		"width": { "$value": "1600px" }
 	},
+	"compact": {
+		"$type": "dimension",
+		"width": { "$value": "650px" }
+	},
 	"spacing": {
 		"$type": "dimension",
 		"x1": { "$value": "5px" },

@@ -1,37 +1,104 @@
-// Sass modules
-@use 'sass:list';
-
 // Local Sass modules
 @use 'pkg:@displaycoffee/alexandria/functions';
 @use 'pkg:@displaycoffee/alexandria/mixins';
 @use '_pixels-mixins';
 @use '_core/styles/_theme';
 
-//// PIXEL BLOCK
+// Fill color inside a frame, not inherited, so nested frames don't pick up a parent frame's fill
+@property --pixel-fill {
+	syntax: '<color>';
+	inherits: false;
+	initial-value: transparent;
+}
+
+//// PIXELS - FRAME
 //// --------------------------------------------------------------------------
 
 	// Configuration
 
-	$pixel-spacing: 5; // multiplier for spacing inside block
-	$pixel-size: 2px; // size of one pixel in the frame
+	$pixel-spacing: 5; // padding inside the frame, in pixels
+	$pixel-corners: (0, 1, 2); // corner styles: 0 is square, and each step rounds them by one pixel (keep in step with the corners prop in pixels-types.d.ts)
 
 	// Style block
 
-	.pixel-block {
+	.pixel-frame {
 		position: relative;
-		padding: calc($pixel-spacing * $pixel-size);
-		&:after {
+		isolation: isolate; // a stacking layer of its own, so the fill's z-index: -1 stays above the parent's background
+		padding: calc(var(--pixel-size) * #{$pixel-spacing});
+		&:before, &:after {
 			display: block;
 			content: '';
 			@include mixins.position-fill;
 			pointer-events: none;
+		}
+		&:before {
+			z-index: -1; // behind the content, but still inside the frame thanks to isolation
+			--pixel-fill: inherit; // take the frame's own fill (the variable isn't inherited on its own)
+			background-color: var(--pixel-fill);
+		}
+		&:after {
 			background-color: theme.$color-body;
-			@include pixels-mixins.pixel-frame(0, $pixel-size);
 		}
-		&:after {
-			@include pixels-mixins.pixel-frame(1, $pixel-size);
+		// One frame per corner style, which works for every size
+		@each $corners in $pixel-corners {
+			&.pixel-frame-corners-#{$corners} {
+				&:before {
+					@include pixels-mixins.pixel-frame($corners, $fill: true);
+				}
+				&:after {
+					@include pixels-mixins.pixel-frame($corners);
+				}
+			}
 		}
-		&:after {
-			@include pixels-mixins.pixel-frame(2, $pixel-size);
+	}
+
+//// PIXELS - TV
+//// --------------------------------------------------------------------------
+
+	// Style block
+	
+	.container-tv {
+		position: relative;
+		aspect-ratio: 1 / 0.65;
+		.tv {
+			height: 100%;
+			&:before {
+				--pixel-fill: #523526;
+			}
+			&:after {
+				background-color: #3b271d;
+			}
+			.tv-screen {
+				flex: 1 1 0%;
+				@include mixins.flex-layout((flex-flow: column nowrap, justify-content: center));
+				&:before {
+					--pixel-fill: #202020;
+				    background-image: linear-gradient(
+						#202020 5%, 
+						color-mix(in srgb, #202020 99%, white) 5%,
+						color-mix(in srgb, #202020 99%, white) 10%, 
+						color-mix(in srgb, #202020 98%, white) 10%, 
+						color-mix(in srgb, #202020 98%, white) 15%, 
+						color-mix(in srgb, #202020 97%, white) 15%, 
+						color-mix(in srgb, #202020 97%, white) 20%, 
+						color-mix(in srgb, #202020 96%, white) 20%,
+						color-mix(in srgb, #202020 96%, white) 25%,
+						color-mix(in srgb, #202020 95%, white) 25%,
+						color-mix(in srgb, #202020 95%, white) 100%
+					);
+				}
+				&:after {
+					background-color: #111111;
+				}
+			}
+			.tv-panel {
+				width: 30%;
+				&:before {
+					--pixel-fill: #5e81c1;
+				}
+				&:after {
+					background-color: #3c5f9f;
+				}
+			}
 		}
 	}

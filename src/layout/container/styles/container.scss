@@ -40,9 +40,11 @@
 			background-color: theme.$color-bg;
 		}
 	}
+	.container, .container-compact {
+		margin: 0 auto;
+	}
 	.container {
 		max-width: theme.$container-width;
-		margin: 0 auto;
 		padding: 0 theme.$spacing-x4;
 		& > * {
 			margin: 0 0 theme.$spacing-x8 0;
@@ -50,6 +52,9 @@
 				margin-bottom: 0;
 			}
 		}
+	}
+	.container-compact {
+		max-width: theme.$compact-width;
 	}
 	.main {
 		.main-layout {

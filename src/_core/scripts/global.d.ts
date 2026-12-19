@@ -130,3 +130,10 @@ declare global {
 
 /* Export global types */
 export {};
+
+/* Declare global module types */
+declare module 'react' {
+	interface CSSProperties {
+		[key: `--${string}`]: string | number; // CSS custom properties, e.g. style={{ '--pixel-size': '4px' }}
+	}
+}

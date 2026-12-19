@@ -1,83 +1,108 @@
 // Sass modules
 @use 'sass:list';
+@use 'sass:meta';
 
-// Point measured from the right or bottom edge (100% minus an offset, or just 100% at the edge)
-@function pixel-far($offset) {
-	@if $offset <= 0px {
+// Distance of $count pixels, for a pixel size that's either a length (4px) or a CSS variable (var(--pixel-size))
+@function pixel-length($count, $pixel) {
+	@if meta.type-of($pixel) == 'number' {
+		@return $count * $pixel;
+	}
+	@return calc(#{$pixel} * #{$count});
+}
+
+// Point measured from the left or top edge, $count pixels in
+@function pixel-near($count, $pixel) {
+	@if $count <= 0 {
+		@return 0;
+	}
+	@return pixel-length($count, $pixel);
+}
+
+// Point measured from the right or bottom edge, $count pixels in (100% minus the distance, or just 100% at the edge)
+@function pixel-far($count, $pixel) {
+	@if $count <= 0 {
 		@return 100%;
 	}
-	@return calc(100% - #{$offset});
+	@if meta.type-of($pixel) == 'number' {
+		@return calc(100% - #{$count * $pixel});
+	}
+	@return calc(100% - #{$pixel} * #{$count});
 }
 
 // Clip an element to a pixel frame: a line one pixel thick with stepped corners
 // $steps is how rounded the corners are: 0 leaves an empty square in each corner, and each step adds one joining pixel
-// Note: points are "x y" from the top-left, so the frame stretches to any size
-@mixin pixel-frame($steps: 0, $pixel: 4px) {
-	$corner: ($steps + 1) * $pixel; // how far each corner's staircase reaches along the edges
+// $pixel is the size of one pixel: a length, or a CSS variable so one polygon works for every size (the default, set --pixel-size on the element)
+// $fill keeps the whole shape instead of just the line, for a background inside the frame
+// Note: points are "x y" from the top-left, counted in pixels, so the frame stretches to any size
+@mixin pixel-frame($steps: 0, $pixel: var(--pixel-size), $fill: false) {
+	$corner: $steps + 1; // how many pixels each corner's staircase reaches along the edges
 	$points: ();
 
 	// Outer edge, clockwise, starting where the top line begins
-	$points: list.append($points, $corner 0, comma);
+	$points: list.append($points, pixel-near($corner, $pixel) 0, comma);
 
 	// Top-right corner: step down, then right, once per pixel of the staircase
-	$points: list.append($points, pixel-far($corner) 0, comma);
+	$points: list.append($points, pixel-far($corner, $pixel) 0, comma);
 	@for $step from 1 through $steps + 1 {
-		$points: list.append($points, pixel-far($corner - ($step - 1) * $pixel) ($step * $pixel), comma);
-		$points: list.append($points, pixel-far($corner - $step * $pixel) ($step * $pixel), comma);
+		$points: list.append($points, pixel-far($corner - $step + 1, $pixel) pixel-near($step, $pixel), comma);
+		$points: list.append($points, pixel-far($corner - $step, $pixel) pixel-near($step, $pixel), comma);
 	}
 
 	// Bottom-right corner: step left, then down
-	$points: list.append($points, 100% pixel-far($corner), comma);
+	$points: list.append($points, 100% pixel-far($corner, $pixel), comma);
 	@for $step from 1 through $steps + 1 {
-		$points: list.append($points, pixel-far($step * $pixel) pixel-far($corner - ($step - 1) * $pixel), comma);
-		$points: list.append($points, pixel-far($step * $pixel) pixel-far($corner - $step * $pixel), comma);
+		$points: list.append($points, pixel-far($step, $pixel) pixel-far($corner - $step + 1, $pixel), comma);
+		$points: list.append($points, pixel-far($step, $pixel) pixel-far($corner - $step, $pixel), comma);
 	}
 
 	// Bottom-left corner: step up, then left
-	$points: list.append($points, $corner 100%, comma);
+	$points: list.append($points, pixel-near($corner, $pixel) 100%, comma);
 	@for $step from 1 through $steps + 1 {
-		$points: list.append($points, ($corner - ($step - 1) * $pixel) pixel-far($step * $pixel), comma);
-		$points: list.append($points, ($corner - $step * $pixel) pixel-far($step * $pixel), comma);
+		$points: list.append($points, pixel-near($corner - $step + 1, $pixel) pixel-far($step, $pixel), comma);
+		$points: list.append($points, pixel-near($corner - $step, $pixel) pixel-far($step, $pixel), comma);
 	}
 
 	// Top-left corner: step right, then up, which ends back at the start
-	$points: list.append($points, 0 $corner, comma);
+	$points: list.append($points, 0 pixel-near($corner, $pixel), comma);
 	@for $step from 1 through $steps + 1 {
-		$points: list.append($points, ($step * $pixel) ($corner - ($step - 1) * $pixel), comma);
-		$points: list.append($points, ($step * $pixel) ($corner - $step * $pixel), comma);
+		$points: list.append($points, pixel-near($step, $pixel) pixel-near($corner - $step + 1, $pixel), comma);
+		$points: list.append($points, pixel-near($step, $pixel) pixel-near($corner - $step, $pixel), comma);
 	}
 
-	// Inner edge, counterclockwise and one pixel in, which cuts out the middle
-	// Note: it has one step fewer per corner than the outer edge (none for the basic frame), and Sass counts down in @for when the end is below the start, so the loops need @if
-	$points: list.append($points, $corner $pixel, comma);
-	@if $steps > 0 {
-		@for $step from 1 through $steps {
-			$points: list.append($points, ($corner - ($step - 1) * $pixel) (($step + 1) * $pixel), comma);
-			$points: list.append($points, ($corner - $step * $pixel) (($step + 1) * $pixel), comma);
+	// Inner edge, skipped for a fill, which keeps the whole shape
+	@if not $fill {
+		// Counterclockwise and one pixel in, which cuts out the middle
+		// Note: it has one step fewer per corner than the outer edge (none for the basic frame), and Sass counts down in @for when the end is below the start, so the loops need @if
+		$points: list.append($points, pixel-near($corner, $pixel) pixel-near(1, $pixel), comma);
+		@if $steps > 0 {
+			@for $step from 1 through $steps {
+				$points: list.append($points, pixel-near($corner - $step + 1, $pixel) pixel-near($step + 1, $pixel), comma);
+				$points: list.append($points, pixel-near($corner - $step, $pixel) pixel-near($step + 1, $pixel), comma);
+			}
 		}
-	}
-	$points: list.append($points, $pixel pixel-far($corner), comma);
-	@if $steps > 0 {
-		@for $step from 1 through $steps {
-			$points: list.append($points, (($step + 1) * $pixel) pixel-far($corner - ($step - 1) * $pixel), comma);
-			$points: list.append($points, (($step + 1) * $pixel) pixel-far($corner - $step * $pixel), comma);
+		$points: list.append($points, pixel-near(1, $pixel) pixel-far($corner, $pixel), comma);
+		@if $steps > 0 {
+			@for $step from 1 through $steps {
+				$points: list.append($points, pixel-near($step + 1, $pixel) pixel-far($corner - $step + 1, $pixel), comma);
+				$points: list.append($points, pixel-near($step + 1, $pixel) pixel-far($corner - $step, $pixel), comma);
+			}
 		}
-	}
-	$points: list.append($points, pixel-far($corner) pixel-far($pixel), comma);
-	@if $steps > 0 {
-		@for $step from 1 through $steps {
-			$points: list.append($points, pixel-far($corner - ($step - 1) * $pixel) pixel-far(($step + 1) * $pixel), comma);
-			$points: list.append($points, pixel-far($corner - $step * $pixel) pixel-far(($step + 1) * $pixel), comma);
+		$points: list.append($points, pixel-far($corner, $pixel) pixel-far(1, $pixel), comma);
+		@if $steps > 0 {
+			@for $step from 1 through $steps {
+				$points: list.append($points, pixel-far($corner - $step + 1, $pixel) pixel-far($step + 1, $pixel), comma);
+				$points: list.append($points, pixel-far($corner - $step, $pixel) pixel-far($step + 1, $pixel), comma);
+			}
 		}
-	}
-	$points: list.append($points, pixel-far($pixel) $corner, comma);
-	@if $steps > 0 {
-		@for $step from 1 through $steps {
-			$points: list.append($points, pixel-far(($step + 1) * $pixel) ($corner - ($step - 1) * $pixel), comma);
-			$points: list.append($points, pixel-far(($step + 1) * $pixel) ($corner - $step * $pixel), comma);
+		$points: list.append($points, pixel-far(1, $pixel) pixel-near($corner, $pixel), comma);
+		@if $steps > 0 {
+			@for $step from 1 through $steps {
+				$points: list.append($points, pixel-far($step + 1, $pixel) pixel-near($corner - $step + 1, $pixel), comma);
+				$points: list.append($points, pixel-far($step + 1, $pixel) pixel-near($corner - $step, $pixel), comma);
+			}
 		}
+		$points: list.append($points, pixel-near($corner, $pixel) pixel-near(1, $pixel), comma);
 	}
-	$points: list.append($points, $corner $pixel, comma);
 
 	clip-path: polygon($points);
 }
