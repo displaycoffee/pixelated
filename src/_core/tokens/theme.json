@@ -100,11 +100,11 @@
 		"src-favicon-512": "/favicon-512x512.png"
 	},
 	"icon": {
-		"sm": "14px",
+		"sm": "8px",
 		"md": "16px",
-		"lg": "18px",
-		"xl": "20px",
-		"2xl": "24px"
+		"lg": "24px",
+		"xl": "32px",
+		"2xl": "40px"
 	},
 	"container": {
 		"width": "1600px"
@@ -144,6 +144,8 @@
 		"size-global": "12px",
 		"src-body": "/assets/fonts/commit-mono-200.woff2",
 		"src-body-italic": "/assets/fonts/commit-mono-200-italic.woff2",
+		"src-body-regular": "/assets/fonts/commit-mono-400.woff2",
+		"src-body-regular-italic": "/assets/fonts/commit-mono-400-italic.woff2",
 		"src-body-bold": "/assets/fonts/commit-mono-bold.woff2",
 		"src-body-bold-italic": "/assets/fonts/commit-mono-bold-italic.woff2",
 		"style-body": "italic",

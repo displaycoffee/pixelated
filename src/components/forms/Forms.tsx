@@ -92,7 +92,7 @@ export const Choice = (props: ChoiceProps) => {
 	// Note: the icon is always rendered and shown with :checked in CSS, so leave active out (and use defaultChecked) for static choices that need no React state
 	return (
 		<label className={className} htmlFor={id}>
-			<Icon name={type == 'radio' ? 'circle' : 'check'} />
+			<Icon name={type == 'radio' ? 'pixelarticons:circle' : 'check'} />
 
 			<input id={id} className={`choice-input choice-input-${type} sr-only`} checked={active} name={name ?? id} type={type} {...rest} />
 

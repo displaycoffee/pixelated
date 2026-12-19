@@ -2,60 +2,71 @@
 /* Packages */
 import type { IconifyIcon } from '@iconify/react';
 
-/* Icons used in this project, keyed by name (pixelarticons) or 'prefix:name' (other sets) */
+/* Icons used in this project, keyed by name (pixel) or 'prefix:name' (other sets) */
 export const icons = {
-	alert: {
-		body: '<path fill="currentColor" d="M13 1h-2v2H9v2H7v2H5v2H3v2H1v2h2v2h2v2h2v2h2v2h2v2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h-2V9h-2V7h-2V5h-2V3h-2zm0 2v2h2v2h2v2h2v2h2v2h-2v2h-2v2h-2v2h-2v2h-2v-2H9v-2H7v-2H5v-2H3v-2h2V9h2V7h2V5h2V3zm0 4h-2v6h2zm0 8h-2v2h2z"/>',
+	bars: { body: '<path fill="currentColor" d="M1 11h22v2H1zm0 8h22v2H1zM1 3h22v2H1z"/>', width: 24, height: 24 },
+	'bracket-round': {
+		body: '<path fill="currentColor" d="M7 3v2H5v2H4v2H3v6h1v2h1v2h2v2H5v-1H4v-1H3v-2H2v-2H1V9h1V7h1V5h1V4h1V3zm16 6v6h-1v2h-1v2h-1v1h-1v1h-2v-2h2v-2h1v-2h1V9h-1V7h-1V5h-2V3h2v1h1v1h1v2h1v2z"/>',
 		width: 24,
 		height: 24,
 	},
-	cancel: {
-		body: '<path fill="currentColor" d="M6 2h12v2H6zm0 18h12v2H6zM2 6h2v12H2zm18 0h2v12h-2zm-2-2h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2H8zm-2 2h2v2H6zm12 2h2v2h-2zM4 4h2v2H4zm0 14h2v2H4z"/>',
+	'brightness-high': {
+		body: '<path fill="currentColor" d="M4 5H3V4h1V3h1v1h1v1h1v1h1v1H7v1H6V7H5V6H4zm-3 6h5v2H1zm6 6h1v1H7v1H6v1H5v1H4v-1H3v-1h1v-1h1v-1h1v-1h1zm4 1h2v5h-2zm0-17h2v5h-2zm7 10h5v2h-5zm-1-4h-1V6h1V5h1V4h1V3h1v1h1v1h-1v1h-1v1h-1v1h-1zm4 12v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h1v-1h1v1h1v1h1v1zm-5-5h1v-4h-1V8h-2V7h-4v1H8v2H7v4h1v2h2v1h4v-1h2zm-1 0h-1v1h-4v-1H9v-4h1V9h4v1h1z"/>',
 		width: 24,
 		height: 24,
 	},
 	check: {
-		body: '<path fill="currentColor" d="M10 18H8v-2h2zm-2-2H6v-2h2zm4-2v2h-2v-2zm-6 0H4v-2h2zm8 0h-2v-2h2zm2-2h-2v-2h2zm2-2h-2V8h2zm2-2h-2V6h2z"/>',
+		body: '<path fill="currentColor" d="M22 4v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H8v-1H7v-1H6v-1H5v-1H4v-1H3v-1H2v-2h2v1h1v1h1v1h1v1h1v1h2v-1h1v-1h1v-1h1v-1h1v-1h1V9h1V8h1V7h1V6h1V5h1V4z"/>',
 		width: 24,
 		height: 24,
 	},
-	'checkbox-on': {
-		body: '<path fill="currentColor" d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zM7 12h2v2H7zm2 2h2v2H9zm2-2h2v2h-2zm2-2h2v2h-2zm2-2h2v2h-2z"/>',
+	'check-circle': {
+		body: '<path fill="currentColor" d="M19 9v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1H9v-1H8v-1H7v-1H6v-1h1v-1h1v1h1v1h1v1h2v-1h1v-1h1v-1h1v-1h1V9h1V8h1v1z"/><path fill="currentColor" d="M22 9V7h-1V5h-1V4h-1V3h-2V2h-2V1H9v1H7v1H5v1H4v1H3v2H2v2H1v6h1v2h1v2h1v1h1v1h2v1h2v1h6v-1h2v-1h2v-1h1v-1h1v-2h1v-2h1V9zm-2 6v2h-1v2h-2v1h-2v1H9v-1H7v-1H5v-2H4v-2H3V9h1V7h1V5h2V4h2V3h6v1h2v1h2v2h1v2h1v6z"/>',
 		width: 24,
 		height: 24,
 	},
 	'chevron-down': {
-		body: '<path fill="currentColor" d="M13 16h-2v-2h2zm-2-2H9v-2h2zm4 0h-2v-2h2zm-6-2H7v-2h2zm8 0h-2v-2h2zM7 10H5V8h2zm12 0h-2V8h2z"/>',
+		body: '<path fill="currentColor" d="M22 6v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1h-1v-1H9v-1H8v-1H7v-1H6v-1H5v-1H4V9H3V8H2V6h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h2v-1h1v-1h1v-1h1v-1h1V9h1V8h1V7h1V6z"/>',
 		width: 24,
 		height: 24,
 	},
-	circle: {
-		body: '<path fill="currentColor" d="M6 2h12v2H6zm0 18h12v2H6zM2 6h2v12H2zm18 0h2v12h-2zm-2-2h2v2h-2zm0 14h2v2h-2zM4 4h2v2H4zm0 14h2v2H4z"/>',
+	'exclamation-triangle': {
+		body: '<path fill="currentColor" d="M14 11v3h-1v3h-2v-3h-1v-3zm-3 7h2v2h-2z"/><path fill="currentColor" d="M22 20v-2h-1v-2h-1v-2h-1v-2h-1v-2h-1V8h-1V6h-1V4h-1V2h-1V1h-2v1h-1v2H9v2H8v2H7v2H6v2H5v2H4v2H3v2H2v2H1v2h1v1h20v-1h1v-2zM3 21v-1h1v-2h1v-2h1v-2h1v-2h1v-2h1V8h1V6h1V4h2v2h1v2h1v2h1v2h1v2h1v2h1v2h1v2h1v1z"/>',
 		width: 24,
 		height: 24,
 	},
-	'info-box': {
-		body: '<path fill="currentColor" d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zm-9 5h2V7h-2zm0 8h2v-6h-2z"/>',
+	heart: {
+		body: '<path fill="currentColor" d="M22 6V5h-1V4h-1V3h-6v1h-1v1h-2V4h-1V3H4v1H3v1H2v1H1v5h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h2v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1V6zm-2 4v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1h-1v-1H9v-1H8v-1H7v-1H6v-1H5v-1H4v-1H3V7h1V6h1V5h4v1h1v1h1v1h2V7h1V6h1V5h4v1h1v1h1v3z"/>',
 		width: 24,
 		height: 24,
 	},
-	'letter-x': {
-		body: '<path fill="currentColor" d="M9 21H7v-4h2zm8 0h-2v-4h2zm-6-4H9v-4h2zm4 0h-2v-4h2zm-2-4h-2v-2h2zm-2-2H9V7h2zm4 0h-2V7h2zM9 7H7V3h2zm8 0h-2V3h2z"/>',
+	'info-circle': {
+		body: '<path fill="currentColor" d="M14 15v2h-4v-2h1v-5h-1V9h3v6zm-3-9h2v2h-2z"/><path fill="currentColor" d="M22 9V7h-1V5h-1V4h-1V3h-2V2h-2V1H9v1H7v1H5v1H4v1H3v2H2v2H1v6h1v2h1v2h1v1h1v1h2v1h2v1h6v-1h2v-1h2v-1h1v-1h1v-2h1v-2h1V9zm-1 6h-1v2h-1v1h-1v1h-1v1h-2v1H9v-1H7v-1H6v-1H5v-1H4v-2H3V9h1V7h1V6h1V5h1V4h2V3h6v1h2v1h1v1h1v1h1v2h1z"/><path fill="none" d="M0 0h24v24H0z"/>',
 		width: 24,
 		height: 24,
 	},
 	moon: {
-		body: '<path fill="currentColor" d="M18 22H8v-2h10zM8 20H6v-2h2zm12 0h-2v-2h2zM6 18H4v-2h2zm16 0h-2v-4h-2v-2h2v-2h2zM4 16H2V6h2zm14 0h-6v-2h6zm-6-2h-2v-2h2zm-2-2H8V6h2zM6 6H4V4h2zm8-2h-2v2h-2V4H6V2h8z"/>',
+		body: '<path fill="currentColor" d="M21 17v1h-2v1h-4v-1h-2v-1h-2v-1h-1v-2H9v-2H8V8h1V6h1V4h1V3h2V2h2V1h-5v1H8v1H6v1H5v1H4v2H3v2H2v6h1v2h1v2h1v1h1v1h2v1h2v1h6v-1h2v-1h2v-1h1v-1h1v-2zM8 20v-1H6v-2H5v-2H4V9h1V7h1V5h2v1H7v2H6v4h1v2h1v2h1v1h1v1h1v1h2v1h2v1h-5v-1z"/>',
 		width: 24,
 		height: 24,
 	},
-	'sliders-vertical': {
-		body: '<path fill="currentColor" d="M8 15H6v7H4v-7H2v-2h6zm5 7h-2V11h2zm9-5h-2v5h-2v-5h-2v-2h6zm-2-4h-2V2h2zM6 11H4V2h2zm9-2H9V7h2V2h2v5h2z"/>',
+	star: {
+		body: '<path fill="currentColor" d="M16 8V6h-1V4h-1V2h-1V1h-2v1h-1v2H9v2H8v2H1v2h1v1h1v1h1v1h1v1h1v5H5v4h2v-1h2v-1h2v-1h2v1h2v1h2v1h2v-4h-1v-5h1v-1h1v-1h1v-1h1v-1h1V8zm4 3h-1v1h-1v1h-1v1h-1v5h1v1h-2v-1h-2v-1h-2v1H9v1H7v-1h1v-5H7v-1H6v-1H5v-1H4v-1h4V9h1V8h1V6h1V4h2v2h1v2h1v1h1v1h4z"/>',
 		width: 24,
 		height: 24,
 	},
-	sun: {
-		body: '<path fill="currentColor" d="M13 22h-2v-3h2zm-6-3H5v-2h2zm12 0h-2v-2h2zm-4-2H9v-2h6zm-6-2H7V9h2zm8 0h-2V9h2zM5 13H2v-2h3zm17 0h-3v-2h3zm-7-4H9V7h6zM7 7H5V5h2zm12 0h-2V5h2zm-6-2h-2V2h2z"/>',
+	times: {
+		body: '<path fill="currentColor" d="M14 13h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-2v1h-1v1H9v1H8v1H7v1H6v1H5v1H4v1H3v-1H2v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-2H9v-1H8V9H7V8H6V7H5V6H4V5H3V4H2V3h1V2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h2V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1z"/>',
+		width: 24,
+		height: 24,
+	},
+	'times-circle': {
+		body: '<path fill="currentColor" d="M14 13h1v1h1v1h1v1h-1v1h-1v-1h-1v-1h-1v-1h-2v1h-1v1H9v1H8v-1H7v-1h1v-1h1v-1h1v-2H9v-1H8V9H7V8h1V7h1v1h1v1h1v1h2V9h1V8h1V7h1v1h1v1h-1v1h-1v1h-1z"/><path fill="currentColor" d="M22 9V7h-1V5h-1V4h-1V3h-2V2h-2V1H9v1H7v1H5v1H4v1H3v2H2v2H1v6h1v2h1v2h1v1h1v1h2v1h2v1h6v-1h2v-1h2v-1h1v-1h1v-2h1v-2h1V9zm-1 6h-1v2h-1v2h-2v1h-2v1H9v-1H7v-1H5v-2H4v-2H3V9h1V7h1V5h2V4h2V3h6v1h2v1h2v2h1v2h1z"/>',
+		width: 24,
+		height: 24,
+	},
+	'pixelarticons:circle': {
+		body: '<path fill="currentColor" d="M6 2h12v2H6zm0 18h12v2H6zM2 6h2v12H2zm18 0h2v12h-2zm-2-2h2v2h-2zm0 14h2v2h-2zM4 4h2v2H4zm0 14h2v2H4z"/>',
 		width: 24,
 		height: 24,
 	},

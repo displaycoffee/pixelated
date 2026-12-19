@@ -79,6 +79,7 @@
 		height: $forms-button-height;
 		line-height: $forms-button-height;
 		.button-label {
+			font-weight: 400;
 			line-height: 1.5;
 			@include mixins.ellipsis;
 		}

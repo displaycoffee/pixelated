@@ -30,6 +30,8 @@
 		"src": {
 			"body": { "$value": "{font.path.body}-200.woff2", "$extensions": { "sass": false } },
 			"body-italic": { "$value": "{font.path.body}-200-italic.woff2", "$extensions": { "sass": false } },
+			"body-regular": { "$value": "{font.path.body}-400.woff2", "$extensions": { "sass": false } },
+			"body-regular-italic": { "$value": "{font.path.body}-400-italic.woff2", "$extensions": { "sass": false } },
 			"body-bold": { "$value": "{font.path.body}-bold.woff2", "$extensions": { "sass": false } },
 			"body-bold-italic": { "$value": "{font.path.body}-bold-italic.woff2", "$extensions": { "sass": false } }
 		},
