@@ -17,7 +17,7 @@ export const PixelFrame = (props: PixelFrameProps) => {
 };
 
 export const PixelTV = (props: PixelTVProps) => {
-	const { children, className: propClassName, panel, ...rest } = props;
+	const { children, className: propClassName, controls, ...rest } = props;
 	const classes = `row row-auto row-spacing-20 row-wrap`;
 	const className = propClassName ? `tv ${propClassName} ${classes}` : `tv ${classes}`;
 
@@ -25,7 +25,7 @@ export const PixelTV = (props: PixelTVProps) => {
 		<div className="container-compact container-tv">
 			<PixelFrame className={className} {...rest}>
 				<PixelFrame className={'tv-screen column'}>{children}</PixelFrame>
-				<PixelFrame className={'tv-panel column'}>{panel}</PixelFrame>
+				<PixelFrame className={'tv-controls column'}>{controls}</PixelFrame>
 			</PixelFrame>
 		</div>
 	);

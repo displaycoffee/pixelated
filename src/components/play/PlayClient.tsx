@@ -541,7 +541,7 @@ const Settings = (props: SettingsProps) => {
 	);
 
 	return (
-		<PixelTV className={'tv-settings'} panel={formActions}>
+		<PixelTV className={'tv-settings'} controls={formActions}>
 			<h2 className="h4">Choose settings</h2>
 
 			{state.error ? <Alert>{state.error}</Alert> : null}

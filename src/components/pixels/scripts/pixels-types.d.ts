@@ -12,7 +12,7 @@ type PixelFrame = {
 type PixelTV = {
 	children: ReactNode;
 	className?: string;
-	panel: ReactNode;
+	controls: ReactNode;
 };
 
 /* Export prop types */
