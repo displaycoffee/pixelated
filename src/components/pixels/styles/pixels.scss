@@ -1,0 +1,37 @@
+// Sass modules
+@use 'sass:list';
+
+// Local Sass modules
+@use 'pkg:@displaycoffee/alexandria/functions';
+@use 'pkg:@displaycoffee/alexandria/mixins';
+@use '_pixels-mixins';
+@use '_core/styles/_theme';
+
+//// PIXEL BLOCK
+//// --------------------------------------------------------------------------
+
+	// Configuration
+
+	$pixel-spacing: 5; // multiplier for spacing inside block
+	$pixel-size: 2px; // size of one pixel in the frame
+
+	// Style block
+
+	.pixel-block {
+		position: relative;
+		padding: calc($pixel-spacing * $pixel-size);
+		&:after {
+			display: block;
+			content: '';
+			@include mixins.position-fill;
+			pointer-events: none;
+			background-color: theme.$color-body;
+			@include pixels-mixins.pixel-frame(0, $pixel-size);
+		}
+		&:after {
+			@include pixels-mixins.pixel-frame(1, $pixel-size);
+		}
+		&:after {
+			@include pixels-mixins.pixel-frame(2, $pixel-size);
+		}
+	}
