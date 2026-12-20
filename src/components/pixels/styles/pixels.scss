@@ -11,6 +11,39 @@
 	initial-value: transparent;
 }
 
+//// PIXELS - CIRCLE
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.pixel-circle {
+		position: relative;
+		isolation: isolate; // a stacking layer of its own, so the fill's z-index: -1 stays above the parent's background
+		width: calc(var(--pixel-size) * 16); // 16 pixels across, so each step of the circle is one whole pixel
+		aspect-ratio: 1 / 1;
+		&:before, &:after {
+			display: block;
+			content: '';
+			@include mixins.position-fill;
+			pointer-events: none;
+		}
+		&:before {
+			z-index: -1; // behind the content, but still inside the circle thanks to isolation
+			--pixel-fill: inherit; // take the circle's own fill (the variable isn't inherited on its own)
+			background-color: var(--pixel-fill);
+			@include pixels-mixins.pixel-circle($fill: true);
+		}
+		&:after {
+			background-color: theme.$color-body;
+		}
+		// One outline per line thickness (keep in step with the thickness prop in pixels-types.d.ts)
+		@each $thickness in (1, 2, 3) {
+			&.pixel-circle-thickness-#{$thickness}:after {
+				@include pixels-mixins.pixel-circle($thickness: $thickness);
+			}
+		}
+	}
+
 //// PIXELS - FRAME
 //// --------------------------------------------------------------------------
 
@@ -59,9 +92,7 @@
 	
 	.container-tv {
 		position: relative;
-		aspect-ratio: 1 / 0.65;
 		.tv {
-			height: 100%;
 			&, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
 				color: #fdfdfd;
 			}
@@ -71,9 +102,25 @@
 			&:after {
 				background-color: #3b271d;
 			}
-			.tv-screen {
-				flex: 1 1 0%;
+			.select-wrapper.pixel-frame {
+				.select, .icon-wrapper {
+					color: #fdfdfd;
+				}
+				&:before {
+					--pixel-fill: #202020;
+				}
+				&:after {
+					background-color: #1a1a1a;
+				}
+			}
+			.tv-screen, .tv-controls {
+				flex: 1 1 100%;
+			}
+			.tv-screen, .tv-controls.tv-controls-side {
 				@include mixins.flex-layout((flex-flow: column nowrap, justify-content: center));
+			}
+			.tv-screen {
+				min-height: 350px;
 				&:before {
 					--pixel-fill: #202020;
 					@include pixels-mixins.pixel-gradient-tv;
@@ -83,13 +130,97 @@
 				}
 			}
 			.tv-controls {
-				width: 30%;
 				&:before {
 					--pixel-fill: #5e81c1;
 					@include pixels-mixins.pixel-gradient-alternating;
 				}
 				&:after {
 					background-color: #3c5f9f;
+				}
+				&.tv-controls-bottom {
+					padding: theme.$spacing-x2 + 2 theme.$spacing-x4;
+				}
+				.pixel-circle-play {
+					@include mixins.flex-layout((flex-flow: column nowrap, justify-content: center));
+					margin-left: auto;
+					&:before {
+						--pixel-fill: #52a15d;
+					}
+					&:after {
+						background-color: #3e6d44;
+					}
+					&:hover {
+						&:after {
+							background-color: #2f4933;
+						}
+					}
+					.button {
+						@include mixins.sizing(100%, 100%);
+						line-height: 1;
+						padding: 0 calc(theme.$spacing-x1 / 2);
+						background-color: transparent;
+						border: 0;
+						color: #2f4933;
+						.button-label {
+							font-size: functions.em(14px, rem);
+						}
+					}
+				}
+			}
+		}
+		.tv-legs {
+			margin: 0 40px;
+			.tv-leg {
+				width: 24px;
+				&, .tv-leg-inner, .tv-leg-inner:before, .tv-leg-inner:after {
+					border-top: 4px solid #3b271d;
+				}
+				.tv-leg-inner {
+					width: 20px;
+					&:before, &:after {
+						display: block;
+						content: '';
+					}
+					&:before {
+						width: 16px;
+					}
+					&:after {
+						width: 12px;
+					}
+				}
+				&:last-child {
+					margin-left: auto;
+					transform: scaleX(-1);
+				}
+			}
+		}
+	}
+	@include mixins.respond(theme.$breakpoint-sm) {
+		.container-tv {
+			.tv {
+				.form-field .form-field-label {
+					width: 84px;
+				}
+			}
+		}
+	}
+	@include mixins.respond(theme.$breakpoint-md) {
+		.container-tv {
+			.tv {
+				.tv-screen {
+					flex: 1 1 0%;
+				}
+				.tv-controls {
+					&.tv-controls-bottom {
+						min-height: 50px;
+					}
+					&.tv-controls-side {
+						flex: 0 1 auto;
+						width: 30%;
+					}
+					.pixel-circle-play {
+						margin-right: auto;
+					}
 				}
 			}
 		}

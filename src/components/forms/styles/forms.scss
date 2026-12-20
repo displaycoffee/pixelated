@@ -12,9 +12,9 @@
 
 	// Style block
 	
-	:focus-visible, .choice:has(input:focus-visible), .toggle:has(input:focus-visible) .toggle-slider {
-		outline: 1px solid $forms-color-01;
-		outline-offset: 2px;
+	:focus-visible {
+		outline: 1px dashed $forms-color-01;
+		outline-offset: 4px;
 	}
 	fieldset, label, .label, legend {
 		margin: 0;
@@ -119,76 +119,6 @@
 		background-color: transparent;
 	}
 
-//// FORMS - CHOICE
-//// --------------------------------------------------------------------------
-
-	// Colors
-
-	$forms-choice-color-01: theme.$color-form-field-bg; // choice background
-	$forms-choice-color-02: theme.$color-form-field-border; // choice border
-	$forms-choice-color-03: null; // active choice background
-	$forms-choice-color-04: null; // active choice border
-	$forms-choice-color-05: null; // active choice color
-
-	// Configuration
-	
-	$forms-choice-size: 16px; // choice height
-	$forms-choice-vertical: 2.5px; // vertical position of choice
-	$forms-choice-horizontal: 0; // horizontal position of choice
-	$forms-choice-alignment: left; // choice aligned left or right
-	$forms-choice-spacing: theme.$spacing-x2; // spacing between checkbox and label
-	$forms-choice-border-width: 1px; // choice border width
-	$forms-choice-active-border-width: null; // active choice border width
-
-	// Variables
-
-	$forms-choice-align: if(sass($forms-choice-alignment == left or $forms-choice-alignment == right): $forms-choice-alignment; else: left);
-
-	// Style block
-
-	.choice {
-		position: relative;
-		padding: 0;
-		padding-#{$forms-choice-align}: $forms-choice-size + $forms-choice-horizontal + $forms-choice-spacing;
-		display: block;
-		.icon-wrapper {
-			@include mixins.sizing($forms-choice-size);
-			@include mixins.position($top: $forms-choice-vertical);
-			#{$forms-choice-align}: $forms-choice-horizontal;
-			padding: 2px;
-			background-color: $forms-choice-color-01;
-			@if $forms-choice-border-width and $forms-choice-color-02 {
-				border: $forms-choice-border-width solid $forms-choice-color-02;
-			}
-			.icon {
-				@include mixins.sizing(100%);
-				visibility: hidden;
-			}
-		}
-	}
-	.choice-checkbox {
-		.icon-wrapper {}
-	}
-	.choice-radio {
-		.icon-wrapper {
-			border-radius: 50%;
-			.icon circle {
-				stroke-width: 16;
-			}
-		}
-	}
-	.choice:has(.choice-input:checked) {
-		.icon-wrapper {
-			background-color: $forms-choice-color-03;
-			border-color: $forms-choice-color-04;
-			border-width: $forms-choice-active-border-width;
-			color: $forms-choice-color-05;
-			.icon {
-				visibility: visible;
-			}
-		}
-	}
-
 //// FORMS - DESCRIPTION
 //// --------------------------------------------------------------------------
 
@@ -236,11 +166,6 @@
 	.form-field {
 		@include mixins.flex-layout((flex-flow: row wrap));
 		gap: $forms-form-field-spacing-half $forms-form-field-spacing;
-		&:has(.choice) {
-			.form-field-label {
-				top: 0;
-			}
-		}
 		.form-field-label, .form-field-control {
 			flex: 1 1 100%;
 			min-width: 1px;
@@ -281,7 +206,7 @@
 
 	.form-field-close {
 		position: relative;
-		.input, .textarea {
+		.input {
 			padding-right: calc(theme.$spacing-x4 + theme.$icon-sm);
 		}
 		.button-close {
@@ -291,12 +216,6 @@
 			&.button-active {
 				visibility: visible;
 			}
-		}
-		.textarea ~ .button-close {
-			// Textareas can be several lines tall, so keep the button by the first line instead of centering it
-			bottom: auto;
-			margin: 0;
-			top: $forms-close-spacing;
 		}
 	}
 
@@ -381,133 +300,22 @@
 		@include mixins.sizing(100%, $forms-select-height);
 		appearance: none;
 		padding: $forms-select-spacing;
-		background-color: $forms-select-color-01;
-		@if $forms-select-border-width and $forms-select-color-02 {
-			border: $forms-select-border-width solid $forms-select-color-02;
-		}
+		background-color: transparent;
+		border: 0;
 	}
 	.select-wrapper {
 		position: relative;
+		&.pixel-frame {
+			padding: 0;
+			&:before {
+				--pixel-fill: #{$forms-select-color-01};
+			}
+			&:after {
+				background-color: theme.$color-form-field-border;
+			}
+		}
 		.icon-wrapper {
 			@include mixins.position($top: 0, $bottom: 0, $right: theme.$spacing-x2);
 			margin: auto 0;
-		}
-	}
-
-//// FORMS - TEXTAREA
-//// --------------------------------------------------------------------------
-
-	// Colors
-
-	$forms-textarea-color-01: theme.$color-form-field-bg; // textarea background
-	$forms-textarea-color-02: theme.$color-form-field-border; // textarea border
-	$forms-textarea-color-03: theme.$color-form-field-body; // textarea color
-
-	// Configuration
-	
-	$forms-textarea-spacing: theme.$spacing-x2; // textarea spacing
-	$forms-textarea-min-height: 150px; // textarea min-height
-	$forms-textarea-border-width: 1px; // textarea border width
-
-	// Style block
-
-	.textarea {
-		@include mixins.sizing(100%, auto);
-		min-height: $forms-textarea-min-height;
-		padding: $forms-textarea-spacing;
-		background-color: $forms-textarea-color-01;
-		color: $forms-textarea-color-03;
-		@if $forms-textarea-border-width and $forms-textarea-color-02 {
-			border: $forms-textarea-border-width solid $forms-textarea-color-02;
-		}
-		@if $forms-textarea-color-03 {
-			@include mixins.placeholder {
-				color: color-mix(in srgb, #{$forms-textarea-color-03} 50%, transparent);
-			}
-		}
-	}
-
-//// FORMS - TOGGLE
-//// --------------------------------------------------------------------------
-
-	// Colors
-
-	$forms-toggle-color-01: theme.$color-inactive; // toggle background
-	$forms-toggle-color-02: null; // toggle border
-	$forms-toggle-color-03: theme.$color-bg; // toggle circle
-	$forms-toggle-color-04: theme.$color-active; // active toggle background
-	$forms-toggle-color-05: null; // active toggle border
-	$forms-toggle-color-06: null; // active toggle circle
-
-	// Configuration
-	
-	$forms-toggle-spacing: theme.$spacing-x2; // spacing between toggle and label
-	$forms-toggle-width: 100px; // toggle width
-	$forms-toggle-height: 25px; // toggle height
-	$forms-toggle-border-radius: 25px; // toggle radius
-	$forms-toggle-border-width: null; // toggle border width
-	$forms-toggle-circle-offset: 4px; // position of toggle circle
-
-	// Variables
-
-	$forms-toggle-border-width-calc: if(sass($forms-toggle-border-width): calc($forms-toggle-border-width * 2); else: 0);
-	$forms-toggle-circle-size: $forms-toggle-height - $forms-toggle-border-width-calc;
-
-	// Style block
-
-	.toggle {
-		gap: $forms-toggle-spacing;
-		&, .toggle-slider {
-			position: relative;
-		}
-		.toggle-slider, .toggle-slider .toggle-slider-circle, .toggle-slider .toggle-slider-circle:after, .toggle-label {
-			display: block;
-		}
-		.toggle-label, .toggle-slider {
-			min-width: 1px;
-		}
-		.toggle-slider {
-			flex: 0 0 auto;
-			@include mixins.sizing($forms-toggle-width, $forms-toggle-height);
-			background-color: $forms-toggle-color-01;
-			@if $forms-toggle-border-width and $forms-toggle-color-02 {
-				border: $forms-toggle-border-width solid $forms-toggle-color-02;
-			}
-			border-radius: $forms-toggle-border-radius;
-			transition: background-color 0.35s ease;
-			.toggle-slider-circle {
-				@include mixins.sizing($forms-toggle-circle-size, auto);
-				@include mixins.position($left: 0, $top: 0, $bottom: 0);
-				padding: $forms-toggle-circle-offset;
-				transition: transform 0.35s ease;
-				&:after {
-					content: '';
-					@include mixins.sizing(100%);
-					background-color: $forms-toggle-color-03;
-					border-radius: 50%;
-				}
-			}
-		}
-		.toggle-label {
-			min-width: 1px;
-		}
-	}
-	.toggle-active {
-		.toggle-slider {
-			background-color: $forms-toggle-color-04;
-			@if $forms-toggle-border-width and $forms-toggle-color-05 {
-				border-color: $forms-toggle-color-05;
-			}
-			.toggle-slider-circle {
-				transform: translateX($forms-toggle-width - $forms-toggle-circle-size - $forms-toggle-border-width-calc);
-				&:after {
-					background-color: $forms-toggle-color-06;
-				}
-			}
-		}
-	}
-	.form-field:has(.toggle) {
-		.form-field-label {
-			margin: 0 0 theme.$spacing-x2 0;
 		}
 	}

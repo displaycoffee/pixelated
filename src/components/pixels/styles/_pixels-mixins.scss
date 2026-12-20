@@ -1,7 +1,22 @@
 // Sass modules
 @use 'sass:list';
+@use 'sass:math';
 @use 'sass:map';
 @use 'sass:meta';
+
+// Position of $count cells along a grid of $grid cells, as a percentage (e.g. 4 of 16 is 25%)
+@function pixel-percent($count, $grid) {
+	@return math.percentage(math.div($count, $grid));
+}
+
+// A list in reverse order
+@function pixel-reverse($list) {
+	$reversed: ();
+	@for $index from list.length($list) through 1 {
+		$reversed: list.append($reversed, list.nth($list, $index));
+	}
+	@return $reversed;
+}
 
 // Distance of $count pixels, for a pixel size that's either a length (4px) or a CSS variable (var(--pixel-size))
 @function pixel-length($count, $pixel) {
@@ -140,4 +155,61 @@
 
 	// Return background gradient
 	background-image: linear-gradient(#{list.join($gradients, (), $separator: comma)});
+}
+
+// Clip an element to a pixel circle on a 16 x 16 grid: a line $thickness pixels thick (1 to 3), or the whole circle with $fill
+// Each row is listed by how many pixels it reaches out from the center line (the top half; the bottom half mirrors it)
+// Note: points are percentages of the element, so a size of 16 pixels (e.g. width: calc(var(--pixel-size) * 16)) keeps every step on a whole pixel
+@mixin pixel-circle($fill: false, $thickness: 1) {
+	$grid: 16;
+	$center: $grid * 0.5;
+	$outer-rows: (2, 4, 6, 6, 7, 7, 8, 8); // the circle's edge
+	$inner-rows-by-thickness: (
+		1: (0, 2, 4, 5, 6, 6, 7, 7),
+		2: (0, 0, 2, 4, 5, 5, 6, 6),
+		3: (0, 0, 0, 2, 4, 4, 5, 5),
+	); // the inside for each line thickness, $thickness pixels in from the edge
+	$inner-rows: map.get($inner-rows-by-thickness, $thickness);
+	@if not $inner-rows {
+		@error 'pixel-circle $thickness must be 1, 2, or 3, not #{$thickness}.';
+	}
+	$points: ();
+
+	// Outer edge, clockwise: down the right side, then up the left side
+	$outer: list.join($outer-rows, pixel-reverse($outer-rows));
+	@for $row from 1 through $grid {
+		$reach: list.nth($outer, $row);
+		$points: list.append($points, pixel-percent($center + $reach, $grid) pixel-percent($row - 1, $grid), comma);
+		$points: list.append($points, pixel-percent($center + $reach, $grid) pixel-percent($row, $grid), comma);
+	}
+	@for $row from $grid through 1 {
+		$reach: list.nth($outer, $row);
+		$points: list.append($points, pixel-percent($center - $reach, $grid) pixel-percent($row, $grid), comma);
+		$points: list.append($points, pixel-percent($center - $reach, $grid) pixel-percent($row - 1, $grid), comma);
+	}
+	$points: list.append($points, list.nth($points, 1), comma); // back to the start, which closes the top edge
+
+	// Inner edge, counterclockwise (down the left side, then up the right side), which cuts out the middle
+	// Note: skipped for a fill, which keeps the whole circle, and rows that reach 0 (the top and bottom rows are all line)
+	@if not $fill {
+		$inner-start: list.length($points) + 1;
+		$inner: list.join($inner-rows, pixel-reverse($inner-rows));
+		@for $row from 1 through $grid {
+			$reach: list.nth($inner, $row);
+			@if $reach > 0 {
+				$points: list.append($points, pixel-percent($center - $reach, $grid) pixel-percent($row - 1, $grid), comma);
+				$points: list.append($points, pixel-percent($center - $reach, $grid) pixel-percent($row, $grid), comma);
+			}
+		}
+		@for $row from $grid through 1 {
+			$reach: list.nth($inner, $row);
+			@if $reach > 0 {
+				$points: list.append($points, pixel-percent($center + $reach, $grid) pixel-percent($row, $grid), comma);
+				$points: list.append($points, pixel-percent($center + $reach, $grid) pixel-percent($row - 1, $grid), comma);
+			}
+		}
+		$points: list.append($points, list.nth($points, $inner-start), comma); // back to the inner start
+	}
+
+	clip-path: polygon($points);
 }

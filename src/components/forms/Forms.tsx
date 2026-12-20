@@ -9,7 +9,6 @@ import Link from 'next/link';
 import type {
 	ButtonProps,
 	ButtonLinkProps,
-	ChoiceProps,
 	DescriptionProps,
 	ErrorFieldProps,
 	FormProps,
@@ -19,8 +18,6 @@ import type {
 	InputProps,
 	RequiredProps,
 	SelectProps,
-	TextareaProps,
-	ToggleProps,
 } from './scripts/forms-types';
 import { forms } from './scripts/forms';
 import { context } from '@/context/scripts/context';
@@ -29,6 +26,7 @@ import { context } from '@/context/scripts/context';
 import { Alert } from '@/components/alert/Alert';
 import { FieldClose } from './FormsClient';
 import { Icon } from '@/components/icons/Icons';
+import { PixelFrame } from '@/components/pixels/Pixels';
 
 export const Button = (props: ButtonProps) => {
 	const { children, className: propClassName, hideLabel = false, label, type = 'button', variant = 'primary', ...rest } = props;
@@ -81,23 +79,6 @@ export const ButtonLink = (props: ButtonLinkProps) => {
 		<a {...buttonAttributes} href={link.url} {...rest}>
 			{buttonContent}
 		</a>
-	);
-};
-
-export const Choice = (props: ChoiceProps) => {
-	const { active, className: propClassName, hideLabel = false, id, label, name, type = 'checkbox', ...rest } = props;
-	const className = forms.build.className(`choice choice-${type} pointer`, propClassName, rest?.disabled);
-
-	// Note: radios in the same group need to share a name, so pass it in (checkboxes fall back to their id)
-	// Note: the icon is always rendered and shown with :checked in CSS, so leave active out (and use defaultChecked) for static choices that need no React state
-	return (
-		<label className={className} htmlFor={id}>
-			<Icon name={type == 'radio' ? 'pixelarticons:circle' : 'check'} />
-
-			<input id={id} className={`choice-input choice-input-${type} sr-only`} checked={active} name={name ?? id} type={type} {...rest} />
-
-			<span className={`choice-label${hideLabel ? ' sr-only' : ''}`}>{label}</span>
-		</label>
 	);
 };
 
@@ -203,63 +184,14 @@ export const Select = (props: SelectProps) => {
 
 	return (
 		<FormField {...formFieldAttributes}>
-			<div className="select-wrapper">
+			<PixelFrame className={'select-wrapper'} size={2}>
 				<select {...selectAttributes} {...rest}>
 					{children}
 				</select>
-				<Icon name={icon ?? 'chevron-down'} />
-			</div>
+				<Icon name={icon ?? 'chevron-down-solid'} size={'sm'} />
+			</PixelFrame>
 			<FormFieldDetails description={description} descriptionId={descriptionId} error={error} errorId={errorId} />
 		</FormField>
-	);
-};
-
-export const Textarea = (props: TextareaProps) => {
-	const {
-		className: propClassName,
-		description = '',
-		error = '',
-		hasClose = false,
-		hideLabel = false,
-		id,
-		label,
-		required = false,
-		...rest
-	} = props;
-	const className = forms.build.className(`textarea`, propClassName, rest?.disabled);
-	const { descriptionId, errorId } = forms.get.ids({ description, error, id });
-
-	// Form field attributes
-	const formFieldAttributes = forms.build.formFieldAttributes({ hideLabel, id, label, required });
-
-	// Textarea attributes
-	const textareaAttributes = forms.build.fieldAttributes(id, className, descriptionId, error, errorId, required);
-
-	return (
-		<FormField {...formFieldAttributes}>
-			<FieldClose defaultValue={rest.defaultValue} hasClose={hasClose} value={rest.value}>
-				<textarea {...textareaAttributes} {...rest} />
-			</FieldClose>
-			<FormFieldDetails description={description} descriptionId={descriptionId} error={error} errorId={errorId} />
-		</FormField>
-	);
-};
-
-export const Toggle = (props: ToggleProps) => {
-	const { active = false, className: propClassName, hideLabel = false, id, label, ...rest } = props;
-	const toggleClass = `toggle${active ? ' toggle-active' : ''}`;
-	const className = forms.build.className(`${toggleClass} flex-nowrap flex-align-items-center pointer`, propClassName, rest?.disabled);
-
-	return (
-		<label className={className} htmlFor={id}>
-			<span className="toggle-slider" aria-hidden="true">
-				<span className="toggle-slider-circle"></span>
-			</span>
-
-			<span className={`toggle-label${hideLabel ? ' sr-only' : ''}`}>{label}</span>
-
-			<input id={id} className="sr-only" checked={active} name={id} role="switch" type="checkbox" {...rest} />
-		</label>
 	);
 };
 

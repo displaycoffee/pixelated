@@ -32,3 +32,22 @@
 			@include mixins.line-clamp(2);
 		}
 	}
+
+	// Both control panels are rendered, so hide the Play button that doesn't match the screen size (the same breakpoint as useRespond in the rounds)
+	// Note: display: none also takes the hidden Play button out of the tab order and away from screen readers
+	// Note: the selectors are long to outrank the TV's own display: flex on the side panel in pixels.scss
+	@include mixins.respond(theme.$breakpoint-md - 0.02px, 'max-width') {
+		.settings .container-tv .tv {
+			.tv-controls.tv-controls-side {
+				display: none;
+			}
+		}
+	}
+	@include mixins.respond(theme.$breakpoint-md) {
+		.settings .container-tv .tv {
+			// Keep the bottom panel itself, so the TV is the same size as in the rounds, but hide its Play button
+			.tv-controls.tv-controls-bottom > * {
+				display: none;
+			}
+		}
+	}

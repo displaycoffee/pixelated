@@ -42,8 +42,8 @@
 		"button-tertiary-body-hover": "#fdfdfd",
 		"error-bg": "#fee3e1",
 		"error-border": "#cf0902",
-		"focus": "#7f93e6",
-		"focus-dark": "#7f93e6",
+		"focus": "#666666",
+		"focus-dark": "#999999",
 		"form-field-bg": "#fdfdfd",
 		"form-field-bg-dark": "#1a1a1a",
 		"form-field-body": "#333333",
@@ -100,7 +100,7 @@
 		"src-favicon-512": "/favicon-512x512.png"
 	},
 	"icon": {
-		"sm": "8px",
+		"sm": "12px",
 		"md": "16px",
 		"lg": "24px",
 		"xl": "32px",

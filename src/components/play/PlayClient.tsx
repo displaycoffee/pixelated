@@ -6,8 +6,17 @@ import { useActionState, useEffect, useRef, useState, useTransition } from 'reac
 import Link from 'next/link';
 
 /* Scripts */
-import type { ActionsProps, GuessFormStateType, PlayClientProps, SettingsProps, StatusProps } from './scripts/play-types';
-import { useViewTransition } from '@displaycoffee/alexandria/hooks';
+import type {
+	ActionsProps,
+	GuessFormStateType,
+	PlayClientProps,
+	RoundFinishedProps,
+	RoundHUDProps,
+	RoundPixelsProps,
+	SettingsProps,
+	StatusProps,
+} from './scripts/play-types';
+import { useRespond, useViewTransition } from '@displaycoffee/alexandria/hooks';
 import { checkGuess, getHint as getHintAction, startGame, submitScore as submitScoreAction } from './scripts/play-actions';
 import { usePlayContext } from './scripts/play-hooks';
 import { playUtils } from './scripts/play-utils';
@@ -18,7 +27,7 @@ import { PlayContextProvider } from './PlayContext';
 import { Alert } from '@/components/alert/Alert';
 import { List } from '@/components/blocks/Blocks';
 import { Button, Form, FormActions, Input, Select } from '@/components/forms/Forms';
-import { PixelTV } from '@/components/pixels/Pixels';
+import { PixelCircle, PixelTV } from '@/components/pixels/Pixels';
 
 export const PlayClient = (props: PlayClientProps) => {
 	const { settings } = props;
@@ -28,20 +37,6 @@ export const PlayClient = (props: PlayClientProps) => {
 			<PlaySwitch settings={settings} />
 		</PlayContextProvider>
 	);
-};
-
-const PlaySwitch = (props: PlayClientProps) => {
-	const { settings } = props;
-	const { game } = usePlayContext();
-
-	// One screen per phase (typed by the keys, so a missing phase is a type error)
-	const screens = {
-		settings: <Settings settings={settings} />,
-		playing: <Round />,
-		'game over': <GameOver />,
-	};
-
-	return screens[game.current.phase];
 };
 
 const Actions = (props: ActionsProps) => {
@@ -268,6 +263,20 @@ const Pagination = () => {
 	);
 };
 
+const PlaySwitch = (props: PlayClientProps) => {
+	const { settings } = props;
+	const { game } = usePlayContext();
+
+	// One screen per phase (typed by the keys, so a missing phase is a type error)
+	const screens = {
+		settings: <Settings settings={settings} />,
+		playing: <Round />,
+		'game over': <GameOver />,
+	};
+
+	return screens[game.current.phase];
+};
+
 const Points = () => {
 	const { game } = usePlayContext();
 	const { current, rounds } = game;
@@ -295,73 +304,53 @@ const Points = () => {
 const Round = () => {
 	const { game } = usePlayContext();
 	const { current, rounds } = game;
-	const currentRound = rounds[`${current.round}`];
-	const pixels = currentRound.values;
 	const title = `Round ${playUtils.getRoundNumber(current.round)}`;
 
 	// Component display for round
 	const status = {
-		complete: <RoundComplete key={current.round} />,
-		failed: <RoundFailed key={current.round} />,
+		complete: <RoundFinished key={current.round} status={'complete'} />,
+		failed: <RoundFinished key={current.round} status={'failed'} />,
 		pending: <RoundGuess key={current.round} />,
 	};
 
 	return (
 		<div className={`round ${current.round}`}>
-			<h2>{title}</h2>
+			<RoundHUD showPoints={true} title={title} />
 
-			<Points />
-
-			{currentRound && currentRound.values.length !== 0 ? (
-				<>
-					<div className="pixels">
-						<div className="row row-fit row-nowrap row-align-items-center row-justify-content-center row-spacing-10">
-							{pixels.map((pixel, index) => {
-								return (
-									<div className="column" key={`${current.round}-${index}`}>
-										{pixel.map((color, colorIndex) => {
-											return (
-												<div className="pixel-block" style={{ backgroundColor: color }} key={`${color}-${colorIndex}`}></div>
-											);
-										})}
-									</div>
-								);
-							})}
-						</div>
-					</div>
-
-					{status[currentRound.status]}
-				</>
-			) : null}
-
-			<Pagination />
+			{status[rounds[`${current.round}`].status]}
 		</div>
 	);
 };
 
-const RoundComplete = () => {
-	return (
-		<>
-			<Status status={'complete'} />
+const RoundFinished = (props: RoundFinishedProps) => {
+	const { status } = props;
+	const isDesktop = useRespond(context.theme.breakpoints.md);
 
-			<Actions status={'complete'} />
+	// Control elements for pixel tv
+	const roundControls = (
+		<>
+			<Actions status={status} />
+			<Pagination />
 		</>
 	);
-};
 
-const RoundFailed = () => {
+	// Control panels
+	const controlsBottom = isDesktop ? null : roundControls;
+	const controlsSide = isDesktop ? roundControls : null;
+
 	return (
-		<>
-			<Status status={'failed'} />
-
-			<Actions status={'failed'} />
-		</>
+		<PixelTV controlsBottom={controlsBottom} controlsSide={controlsSide}>
+			<RoundPixels>
+				<Status status={status} />
+			</RoundPixels>
+		</PixelTV>
 	);
 };
 
 const RoundGuess = () => {
 	const { dispatch, game } = usePlayContext();
 	const { current, rounds } = game;
+	const isDesktop = useRespond(context.theme.breakpoints.md);
 	const currentRound = rounds[`${current.round}`];
 	const guessRef = useRef<HTMLInputElement>(null);
 
@@ -439,50 +428,109 @@ const RoundGuess = () => {
 		guessRef.current?.focus();
 	}, []);
 
-	return (
+	// Control elements for pixel tv
+	const formActions = (
+		<Form className={'flex flex-nowrap flex-align-items-center'} action={formAction}>
+			<Input
+				hasClose={true}
+				hideLabel={true}
+				id={`guess-${current.round}`}
+				label={'Guess'}
+				name={'guess'}
+				placeholder={'Guess the pixels.'}
+				ref={guessRef}
+			/>
+
+			<FormActions>
+				<Button label={isPending ? 'Loading...' : 'Guess'} className={'guess-submit'} type={'submit'} disabled={isPending} />
+			</FormActions>
+		</Form>
+	);
+	const roundControls = (
 		<>
-			{state.result == 'incorrect' || state.result == 'close' ? <Status status={state.result} /> : null}
-
-			{state.error ? <Status status={'error'} message={`😵 ${state.error}`} /> : null}
-
-			{hintError ? <Status status={'error'} message={`😵 ${hintError}`} /> : null}
-
-			<Form className={'guess flex flex-nowrap flex-align-items-center'} action={formAction}>
-				<Input
-					className={'guess-field'}
-					hasClose={true}
-					hideLabel={true}
-					id={`guess-${current.round}`}
-					label={'Guess'}
-					name={'guess'}
-					placeholder={'Guess the pixels.'}
-					ref={guessRef}
-				/>
-
-				<FormActions>
-					<Button label={isPending ? 'Loading...' : 'Guess'} className={'guess-submit'} type={'submit'} disabled={isPending} />
-				</FormActions>
-			</Form>
-
-			{currentRound.hints.length !== 0 ? (
-				<div className="hints">
-					<List>
-						{currentRound.hints.map((hint) => (
-							<li key={hint}>{hint}</li>
-						))}
-					</List>
-				</div>
-			) : null}
-
 			<Actions getHint={getHint} hasHints={hasHints} isHintPending={isHintPending} status={'pending'} />
+			<Pagination />
 		</>
 	);
+
+	// Control panels
+	const controlsBottom = (
+		<>
+			{formActions}
+			{isDesktop ? null : roundControls}
+		</>
+	);
+	const controlsSide = isDesktop ? roundControls : null;
+
+	return (
+		<PixelTV controlsBottom={controlsBottom} controlsSide={controlsSide}>
+			<RoundPixels>
+				{state.result == 'incorrect' || state.result == 'close' ? <Status status={state.result} /> : null}
+
+				{state.error ? <Status status={'error'} message={`😵 ${state.error}`} /> : null}
+
+				{hintError ? <Status status={'error'} message={`😵 ${hintError}`} /> : null}
+
+				{currentRound.hints.length !== 0 ? (
+					<div className="hints">
+						<List>
+							{currentRound.hints.map((hint) => (
+								<li key={hint}>{hint}</li>
+							))}
+						</List>
+					</div>
+				) : null}
+			</RoundPixels>
+		</PixelTV>
+	);
+};
+
+const RoundHUD = (props: RoundHUDProps) => {
+	const { showPoints = false, title } = props;
+
+	return (
+		<div className="container-compact">
+			<div className="round-hud">
+				<h2>{title}</h2>
+
+				{showPoints ? <Points /> : null}
+			</div>
+		</div>
+	);
+};
+
+const RoundPixels = (props: RoundPixelsProps) => {
+	const { children } = props;
+	const { game } = usePlayContext();
+	const { current, rounds } = game;
+	const currentRound = rounds[`${current.round}`];
+	const pixels = currentRound.values;
+
+	return pixels.length !== 0 ? (
+		<>
+			<div className="pixels">
+				<div className="row row-fit row-nowrap row-align-items-center row-justify-content-center row-spacing-10">
+					{pixels.map((pixel, index) => {
+						return (
+							<div className="column" key={`${current.round}-${index}`}>
+								{pixel.map((color, colorIndex) => {
+									return <div className="pixel-block" style={{ backgroundColor: color }} key={`${color}-${colorIndex}`}></div>;
+								})}
+							</div>
+						);
+					})}
+				</div>
+			</div>
+
+			{children}
+		</>
+	) : null;
 };
 
 const Settings = (props: SettingsProps) => {
 	const { settings } = props;
 	const { dispatch } = usePlayContext();
-	const formId = 'settings';
+	const formId = 'settings-form';
 
 	// Get default settings
 	const getDefaultValue = (setting: SettingType) => setting.values.find((value) => value.isDefault) ?? setting.values[0];
@@ -533,44 +581,57 @@ const Settings = (props: SettingsProps) => {
 		{ error: null, success: false },
 	);
 
-	// Form actions connected by form id
+	// Control elements for pixel tv
+	// Form actions are connected by form id
 	const formActions = (
 		<FormActions>
-			<Button form={formId} label={isPending ? 'Loading...' : 'Play'} type={'submit'} disabled={isPending} />
+			<PixelCircle className={'pixel-circle-play'}>
+				<Button
+					aria-label={isPending ? 'Loading...' : 'Play'}
+					form={formId}
+					label={isPending ? '...' : 'Play'}
+					type={'submit'}
+					disabled={isPending}
+				/>
+			</PixelCircle>
 		</FormActions>
 	);
 
+	// Control panels: both are rendered, and CSS shows the side panel on desktop and the bottom panel on mobile
+	// Note: Settings is in the server HTML, where the screen width isn't known, so CSS avoids the layout switching after load (the button has no state of its own, so rendering it twice is fine)
 	return (
-		<PixelTV className={'tv-settings'} controls={formActions}>
-			<h2 className="h4">Choose settings</h2>
+		<div className="settings">
+			<RoundHUD title={'Choose settings'} />
 
-			{state.error ? <Alert>{state.error}</Alert> : null}
+			<PixelTV controlsBottom={formActions} controlsSide={formActions}>
+				{state.error ? <Alert>{state.error}</Alert> : null}
 
-			<Form id={formId} className={'settings'} action={formAction}>
-				{settings.map((setting) => {
-					const selectedValue = selected[setting.id];
+				<Form id={formId} action={formAction}>
+					{settings.map((setting) => {
+						const selectedValue = selected[setting.id];
 
-					return setting.type === 'select' ? (
-						<Select
-							className={'settings-select'}
-							id={`settings-${setting.id}`}
-							label={`${setting.name}:`}
-							name={setting.id}
-							value={selectedValue?.handle}
-							onChange={(e) => updateSelected(e, setting)}
-							description={selectedValue?.description}
-							key={setting.id}
-						>
-							{setting.values.map((value) => (
-								<option value={value.handle} key={value.handle}>
-									{value.name}
-								</option>
-							))}
-						</Select>
-					) : null;
-				})}
-			</Form>
-		</PixelTV>
+						return setting.type === 'select' ? (
+							<Select
+								className={'settings-select'}
+								id={`settings-${setting.id}`}
+								label={`${setting.name}:`}
+								name={setting.id}
+								value={selectedValue?.handle}
+								onChange={(e) => updateSelected(e, setting)}
+								description={selectedValue?.description}
+								key={setting.id}
+							>
+								{setting.values.map((value) => (
+									<option value={value.handle} key={value.handle}>
+										{value.name}
+									</option>
+								))}
+							</Select>
+						) : null;
+					})}
+				</Form>
+			</PixelTV>
+		</div>
 	);
 };
 

@@ -7,7 +7,6 @@ import type {
 	ReactNode,
 	Ref,
 	SelectHTMLAttributes,
-	TextareaHTMLAttributes,
 } from 'react';
 import type { Route } from 'next';
 
@@ -47,15 +46,6 @@ type ButtonScroll = Omit<Button, 'onClick' | 'type' | 'variant'> & {
 	offset?: number;
 	target: string;
 };
-
-type Choice = {
-	active?: boolean;
-	className?: string;
-	hideLabel?: boolean;
-	id: string;
-	label: string;
-	type?: 'checkbox' | 'radio';
-} & Omit<InputHTMLAttributes<HTMLInputElement>, 'className' | 'required' | 'type'>;
 
 type Description = {
 	description?: string;
@@ -132,26 +122,12 @@ type Select = Field & {
 	icon?: IconNameType;
 } & Omit<SelectHTMLAttributes<HTMLSelectElement>, 'children' | 'className' | 'required'>;
 
-type Textarea = Field & {
-	hasClose?: boolean;
-} & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'children' | 'className' | 'required'>;
-
-type Toggle = {
-	active?: boolean;
-	className?: string;
-	hideLabel?: boolean;
-	id: string;
-	label: string;
-} & Omit<InputHTMLAttributes<HTMLInputElement>, 'className' | 'required' | 'type'>;
-
 /* Export prop types */
 export type ButtonProps = Button;
 
 export type ButtonLinkProps = ButtonLink;
 
 export type ButtonScrollProps = ButtonScroll;
-
-export type ChoiceProps = Choice;
 
 export type DescriptionProps = Description;
 
@@ -172,7 +148,3 @@ export type InputProps = Input;
 export type RequiredProps = Required;
 
 export type SelectProps = Select;
-
-export type TextareaProps = Textarea;
-
-export type ToggleProps = Toggle;

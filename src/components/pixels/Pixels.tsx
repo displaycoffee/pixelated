@@ -2,7 +2,19 @@
 import './styles/pixels.scss';
 
 /* Scripts */
-import type { PixelFrameProps, PixelTVProps } from './scripts/pixels-types';
+import type { PixelCircleProps, PixelFrameProps, PixelTVProps } from './scripts/pixels-types';
+
+export const PixelCircle = (props: PixelCircleProps) => {
+	const { children, className: propClassName, size = 4, thickness = 1, ...rest } = props;
+	const classes = `pixel-circle pixel-circle-thickness-${thickness}`;
+	const className = propClassName ? `${propClassName} ${classes}` : classes;
+
+	return (
+		<div className={className} style={{ '--pixel-size': `${size}px` }} {...rest}>
+			{children}
+		</div>
+	);
+};
 
 export const PixelFrame = (props: PixelFrameProps) => {
 	const { children, className: propClassName, corners = 1, size = 4, ...rest } = props;
@@ -17,16 +29,29 @@ export const PixelFrame = (props: PixelFrameProps) => {
 };
 
 export const PixelTV = (props: PixelTVProps) => {
-	const { children, className: propClassName, controls, ...rest } = props;
-	const classes = `row row-auto row-spacing-20 row-wrap`;
+	const { children, className: propClassName, controlsBottom, controlsSide, ...rest } = props;
+	const classes = `row row-spacing-20 row-wrap`;
 	const className = propClassName ? `tv ${propClassName} ${classes}` : `tv ${classes}`;
+
+	// TV leg element
+	const tvLeg = (
+		<div className="tv-leg">
+			<div className="tv-leg-inner"></div>
+		</div>
+	);
 
 	return (
 		<div className="container-compact container-tv">
 			<PixelFrame className={className} {...rest}>
 				<PixelFrame className={'tv-screen column'}>{children}</PixelFrame>
-				<PixelFrame className={'tv-controls column'}>{controls}</PixelFrame>
+				{controlsSide ? <PixelFrame className={'tv-controls tv-controls-side column'}>{controlsSide}</PixelFrame> : null}
+				{controlsBottom ? <PixelFrame className={'tv-controls tv-controls-bottom column'}>{controlsBottom}</PixelFrame> : null}
 			</PixelFrame>
+
+			<div className="tv-legs flex-nowrap">
+				{tvLeg}
+				{tvLeg}
+			</div>
 		</div>
 	);
 };

@@ -119,6 +119,19 @@ type Round = {
 	values: string[][];
 };
 
+type RoundFinished = {
+	status: 'complete' | 'failed';
+};
+
+type RoundHUD = {
+	showPoints?: boolean;
+	title: string;
+};
+
+type RoundPixels = {
+	children: ReactNode;
+};
+
 type Score = {
 	points: number;
 };
@@ -191,6 +204,12 @@ export type ActionsProps = Actions;
 export type PlayClientProps = PlayClient;
 
 export type PlayContextProps = PlayContext;
+
+export type RoundFinishedProps = RoundFinished;
+
+export type RoundHUDProps = RoundHUD;
+
+export type RoundPixelsProps = RoundPixels;
 
 export type SettingsProps = Settings;
 
