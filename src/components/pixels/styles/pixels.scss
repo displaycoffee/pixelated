@@ -62,6 +62,9 @@
 		aspect-ratio: 1 / 0.65;
 		.tv {
 			height: 100%;
+			&, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+				color: #fdfdfd;
+			}
 			&:before {
 				--pixel-fill: #523526;
 			}
@@ -73,28 +76,17 @@
 				@include mixins.flex-layout((flex-flow: column nowrap, justify-content: center));
 				&:before {
 					--pixel-fill: #202020;
-				    background-image: linear-gradient(
-						#202020 5%, 
-						color-mix(in srgb, #202020 99%, white) 5%,
-						color-mix(in srgb, #202020 99%, white) 10%, 
-						color-mix(in srgb, #202020 98%, white) 10%, 
-						color-mix(in srgb, #202020 98%, white) 15%, 
-						color-mix(in srgb, #202020 97%, white) 15%, 
-						color-mix(in srgb, #202020 97%, white) 20%, 
-						color-mix(in srgb, #202020 96%, white) 20%,
-						color-mix(in srgb, #202020 96%, white) 25%,
-						color-mix(in srgb, #202020 95%, white) 25%,
-						color-mix(in srgb, #202020 95%, white) 100%
-					);
+					@include pixels-mixins.pixel-gradient-tv;
 				}
 				&:after {
-					background-color: #111111;
+					background-color: #191919;
 				}
 			}
 			.tv-controls {
 				width: 30%;
 				&:before {
 					--pixel-fill: #5e81c1;
+					@include pixels-mixins.pixel-gradient-alternating;
 				}
 				&:after {
 					background-color: #3c5f9f;

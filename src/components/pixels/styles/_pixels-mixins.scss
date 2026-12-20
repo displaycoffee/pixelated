@@ -1,5 +1,6 @@
 // Sass modules
 @use 'sass:list';
+@use 'sass:map';
 @use 'sass:meta';
 
 // Distance of $count pixels, for a pixel size that's either a length (4px) or a CSS variable (var(--pixel-size))
@@ -105,4 +106,38 @@
 	}
 
 	clip-path: polygon($points);
+}
+
+// Alternating pixel gradient
+@mixin pixel-gradient-alternating($color: #5e81c1, $pixel-size: 4px, $step: 0.035) {
+	$stripe: oklch(from #{$color} calc(l + #{$step}) c h); // the same color, $step lighter
+
+	// Return background gradient
+	background-image: repeating-linear-gradient($color 0 $pixel-size, $stripe $pixel-size $pixel-size * 2);
+}
+
+// Create background gradient for tv screen: bands that get slightly lighter toward the bottom
+// $step is how much lighter each band is, in oklch lightness (0 to 1), where equal steps look equal on any color
+@mixin pixel-gradient-tv($color: #202020, $step: 0.010) {
+	$gradient-size: 20px;
+	$gradients: ();
+
+	// Loop through bands and process gradient rule
+	@each $n in (0, 1, 2, 3, 4, 5, 6) {
+		@if ($n == 0) {
+			$value: $color $gradient-size;
+			$gradients: list.append($gradients, $value);
+		} @else {
+			$lightness: $n * $step;
+			$band: oklch(from #{$color} calc(l + #{$lightness}) c h); // the same color, $lightness lighter
+			$value-stop: $gradient-size * $n;
+			$value-stop-2: if(sass($n == 6): (100%); else: ($value-stop + $gradient-size));
+			$value: $band $value-stop;
+			$value-2: $band $value-stop-2;
+			$gradients: list.append($gradients, ($value, $value-2));
+		}
+	}
+
+	// Return background gradient
+	background-image: linear-gradient(#{list.join($gradients, (), $separator: comma)});
 }
