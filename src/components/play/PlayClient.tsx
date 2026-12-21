@@ -41,11 +41,28 @@ export const PlayClient = (props: PlayClientProps) => {
 
 const Actions = (props: ActionsProps) => {
 	const { getHint, hasHints, isHintPending, status } = props;
-	const { game } = usePlayContext();
+	const { game, dispatch } = usePlayContext();
 	const { current, rounds } = game;
 	const currentRound = rounds[`${current.round}`];
+	const hasPrevious = current.round != 'round1';
+	const hasNext = currentRound.status != 'pending';
+	const handleTransition = useViewTransition();
+	const isFinal = current.round == 'round5';
+
+	// Determine when to show answers or characters
 	const [showAnswer, setShowAnswer] = useState(false);
 	const [showCharacters, setShowCharacters] = useState(false);
+
+	// Set button labels
+	const previousLabel = 'Previous';
+	const previousAriaLabel = 'Previous';
+	const nextLabel = isFinal ? 'Game End' : 'Next';
+	const nextAriaLabel = nextLabel;
+
+	// Navigation to round
+	const goToRound = (direction: 'previous' | 'next') => {
+		dispatch({ type: 'round_changed', direction });
+	};
 
 	return (
 		<>
@@ -65,7 +82,7 @@ const Actions = (props: ActionsProps) => {
 				</div>
 			) : null}
 
-			<div className="actions">
+			<div className="toolbar toolbar-actions">
 				<div className="row row-auto row-nowrap row-align-items-center row-justify-content-center row-spacing-10">
 					<div className="column">
 						<Button
@@ -109,6 +126,26 @@ const Actions = (props: ActionsProps) => {
 								}
 							}}
 							disabled={status == 'pending'}
+						/>
+					</div>
+
+					<div className="column">
+						<Button
+							label={previousLabel}
+							aria-label={previousAriaLabel}
+							className={'pagination-previous'}
+							onClick={(e) => handleTransition(e, () => goToRound('previous'))}
+							disabled={!hasPrevious}
+						/>
+					</div>
+
+					<div className="column">
+						<Button
+							label={nextLabel}
+							aria-label={nextAriaLabel}
+							className={'pagination-next'}
+							onClick={(e) => handleTransition(e, () => goToRound('next'))}
+							disabled={!hasNext}
 						/>
 					</div>
 				</div>
@@ -207,62 +244,6 @@ const GameOver = () => {
 	);
 };
 
-const Pagination = () => {
-	const { game, dispatch } = usePlayContext();
-	const { current, rounds } = game;
-	const currentRound = rounds[`${current.round}`];
-	const hasPrevious = current.round != 'round1';
-	const hasNext = currentRound.status != 'pending';
-	const handleTransition = useViewTransition();
-	const isFinal = current.round == 'round5';
-
-	// Set button labels
-	const previousLabel = 'Previous';
-	const previousAriaLabel = 'Previous';
-	const nextLabel = isFinal ? 'Game End' : 'Next';
-	const nextAriaLabel = nextLabel;
-
-	// Navigation to round
-	const goToRound = (direction: 'previous' | 'next') => {
-		dispatch({ type: 'round_changed', direction });
-	};
-
-	// Reset game
-	const resetGame = () => {
-		dispatch({ type: 'game_reset' });
-	};
-
-	return (
-		<div className="pagination">
-			<div className="row row-auto row-nowrap row-align-items-center row-justify-content-center row-spacing-10">
-				<div className="column">
-					<Button
-						label={previousLabel}
-						aria-label={previousAriaLabel}
-						className={'pagination-previous'}
-						onClick={(e) => handleTransition(e, () => goToRound('previous'))}
-						disabled={!hasPrevious}
-					/>
-				</div>
-
-				<div className="column">
-					<Button
-						label={nextLabel}
-						aria-label={nextAriaLabel}
-						className={'pagination-next'}
-						onClick={(e) => handleTransition(e, () => goToRound('next'))}
-						disabled={!hasNext}
-					/>
-				</div>
-
-				<div className="column">
-					<Button label={'New Game?'} className={'pagination-start-over'} onClick={(e) => handleTransition(e, () => resetGame())} />
-				</div>
-			</div>
-		</div>
-	);
-};
-
 const PlaySwitch = (props: PlayClientProps) => {
 	const { settings } = props;
 	const { game } = usePlayContext();
@@ -327,15 +308,17 @@ const RoundFinished = (props: RoundFinishedProps) => {
 	const isDesktop = useRespond(context.theme.breakpoints.md);
 
 	// Control elements for pixel tv
-	const roundControls = (
-		<>
-			<Actions status={status} />
-			<Pagination />
-		</>
-	);
+	const roundControls = <Actions status={status} />;
 
 	// Control panels
-	const controlsBottom = isDesktop ? null : roundControls;
+	const controlsBottom = (
+		<>
+			<div className="toolbar toolbar-form">
+				<RoundReset />
+			</div>
+			{isDesktop ? null : roundControls}
+		</>
+	);
 	const controlsSide = isDesktop ? roundControls : null;
 
 	return (
@@ -430,28 +413,28 @@ const RoundGuess = () => {
 
 	// Control elements for pixel tv
 	const formActions = (
-		<Form className={'flex flex-nowrap flex-align-items-center'} action={formAction}>
-			<Input
-				hasClose={true}
-				hideLabel={true}
-				id={`guess-${current.round}`}
-				label={'Guess'}
-				name={'guess'}
-				placeholder={'Guess the pixels.'}
-				ref={guessRef}
-			/>
+		<div className="toolbar toolbar-form">
+			<Form className={'flex flex-nowrap flex-align-items-center'} action={formAction}>
+				<Input
+					hasClose={true}
+					hideLabel={true}
+					id={`guess-${current.round}`}
+					label={'Guess'}
+					name={'guess'}
+					placeholder={'Guess the pixels.'}
+					ref={guessRef}
+				/>
 
-			<FormActions>
-				<Button label={isPending ? 'Loading...' : 'Guess'} className={'guess-submit'} type={'submit'} disabled={isPending} />
-			</FormActions>
-		</Form>
+				<FormActions>
+					<PixelCircle className={'pixel-circle-button pixel-circle-play'}>
+						<Button label={isPending ? 'Loading...' : 'Guess'} className={'guess-submit'} type={'submit'} disabled={isPending} />
+					</PixelCircle>
+					<RoundReset />
+				</FormActions>
+			</Form>
+		</div>
 	);
-	const roundControls = (
-		<>
-			<Actions getHint={getHint} hasHints={hasHints} isHintPending={isHintPending} status={'pending'} />
-			<Pagination />
-		</>
-	);
+	const roundControls = <Actions getHint={getHint} hasHints={hasHints} isHintPending={isHintPending} status={'pending'} />;
 
 	// Control panels
 	const controlsBottom = (
@@ -508,6 +491,8 @@ const RoundPixels = (props: RoundPixelsProps) => {
 
 	return pixels.length !== 0 ? (
 		<>
+			{children}
+
 			<div className="pixels">
 				<div className="row row-fit row-nowrap row-align-items-center row-justify-content-center row-spacing-10">
 					{pixels.map((pixel, index) => {
@@ -521,10 +506,24 @@ const RoundPixels = (props: RoundPixelsProps) => {
 					})}
 				</div>
 			</div>
-
-			{children}
 		</>
 	) : null;
+};
+
+const RoundReset = () => {
+	const { dispatch } = usePlayContext();
+	const handleTransition = useViewTransition();
+
+	// Reset game
+	const resetGame = () => {
+		dispatch({ type: 'game_reset' });
+	};
+
+	return (
+		<PixelCircle className={'pixel-circle-button pixel-circle-reset'}>
+			<Button label={'Reset'} onClick={(e) => handleTransition(e, () => resetGame())} />
+		</PixelCircle>
+	);
 };
 
 const Settings = (props: SettingsProps) => {
@@ -585,7 +584,7 @@ const Settings = (props: SettingsProps) => {
 	// Form actions are connected by form id
 	const formActions = (
 		<FormActions>
-			<PixelCircle className={'pixel-circle-play'}>
+			<PixelCircle className={'pixel-circle-button pixel-circle-play'}>
 				<Button
 					aria-label={isPending ? 'Loading...' : 'Play'}
 					form={formId}

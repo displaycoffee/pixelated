@@ -93,14 +93,21 @@
 	.container-tv {
 		position: relative;
 		.tv {
-			&, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
-				color: #fdfdfd;
-			}
 			&:before {
 				--pixel-fill: #523526;
 			}
 			&:after {
 				background-color: #3b271d;
+			}
+			.alert {
+				padding: theme.$spacing-x2;
+				margin: 0 0 theme.$spacing-x4 0;
+				.alert-icon {
+					@include mixins.sizing(theme.$icon-md, theme.$icon-md);
+				}
+			}
+			.form-field {
+				color: #fdfdfd;
 			}
 			.select-wrapper.pixel-frame {
 				.select, .icon-wrapper {
@@ -120,7 +127,7 @@
 				@include mixins.flex-layout((flex-flow: column nowrap, justify-content: center));
 			}
 			.tv-screen {
-				min-height: 350px;
+				//min-height: 350px;
 				&:before {
 					--pixel-fill: #202020;
 					@include pixels-mixins.pixel-gradient-tv;
@@ -140,7 +147,7 @@
 				&.tv-controls-bottom {
 					padding: theme.$spacing-x2 + 2 theme.$spacing-x4;
 				}
-				.pixel-circle-play {
+				.pixel-circle-button {
 					@include mixins.flex-layout((flex-flow: column nowrap, justify-content: center));
 					margin-left: auto;
 					&:before {
@@ -212,7 +219,7 @@
 				}
 				.tv-controls {
 					&.tv-controls-bottom {
-						min-height: 50px;
+						//min-height: 50px;
 					}
 					&.tv-controls-side {
 						flex: 0 1 auto;
