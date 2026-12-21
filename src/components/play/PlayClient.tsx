@@ -6,16 +6,7 @@ import { useActionState, useEffect, useRef, useState, useTransition } from 'reac
 import Link from 'next/link';
 
 /* Scripts */
-import type {
-	ActionsProps,
-	GuessFormStateType,
-	PlayClientProps,
-	RoundFinishedProps,
-	RoundHUDProps,
-	RoundPixelsProps,
-	SettingsProps,
-	StatusProps,
-} from './scripts/play-types';
+import type { GuessFormStateType, PlayClientProps, HUDProps, SettingsProps, StatusProps } from './scripts/play-types';
 import { useRespond, useViewTransition } from '@displaycoffee/alexandria/hooks';
 import { checkGuess, getHint as getHintAction, startGame, submitScore as submitScoreAction } from './scripts/play-actions';
 import { usePlayContext } from './scripts/play-hooks';
@@ -39,119 +30,18 @@ export const PlayClient = (props: PlayClientProps) => {
 	);
 };
 
-const Actions = (props: ActionsProps) => {
-	const { getHint, hasHints, isHintPending, status } = props;
-	const { game, dispatch } = usePlayContext();
-	const { current, rounds } = game;
-	const currentRound = rounds[`${current.round}`];
-	const hasPrevious = current.round != 'round1';
-	const hasNext = currentRound.status != 'pending';
-	const handleTransition = useViewTransition();
-	const isFinal = current.round == 'round5';
+const PlaySwitch = (props: PlayClientProps) => {
+	const { settings } = props;
+	const { game } = usePlayContext();
 
-	// Determine when to show answers or characters
-	const [showAnswer, setShowAnswer] = useState(false);
-	const [showCharacters, setShowCharacters] = useState(false);
-
-	// Set button labels
-	const previousLabel = 'Previous';
-	const previousAriaLabel = 'Previous';
-	const nextLabel = isFinal ? 'Game End' : 'Next';
-	const nextAriaLabel = nextLabel;
-
-	// Navigation to round
-	const goToRound = (direction: 'previous' | 'next') => {
-		dispatch({ type: 'round_changed', direction });
+	// One screen per phase (typed by the keys, so a missing phase is a type error)
+	const screens = {
+		settings: <Settings settings={settings} />,
+		playing: <Round key={game.current.round} />,
+		'game over': <GameOver />,
 	};
 
-	return (
-		<>
-			{showAnswer || showCharacters ? (
-				<div className="details">
-					{showAnswer && (
-						<p>
-							<strong>Title:</strong> {currentRound.title}
-						</p>
-					)}
-
-					{showCharacters && (
-						<p>
-							<strong>Characters:</strong> {currentRound.characters}
-						</p>
-					)}
-				</div>
-			) : null}
-
-			<div className="toolbar toolbar-actions">
-				<div className="row row-auto row-nowrap row-align-items-center row-justify-content-center row-spacing-10">
-					<div className="column">
-						<Button
-							label={'Get Hint'}
-							className={'actions-get-hint'}
-							onClick={() => {
-								if (typeof getHint == 'function') {
-									getHint();
-								} else {
-									return false;
-								}
-							}}
-							disabled={!hasHints || isHintPending || status != 'pending'}
-						/>
-					</div>
-
-					<div className="column">
-						<Button
-							label={'Get Answer'}
-							className={'actions-get-answer'}
-							onClick={() => {
-								if (!showAnswer) {
-									setShowAnswer(true);
-								} else {
-									return false;
-								}
-							}}
-							disabled={status == 'pending'}
-						/>
-					</div>
-
-					<div className="column">
-						<Button
-							label={'Get Character'}
-							className={'actions-get-characters'}
-							onClick={() => {
-								if (!showCharacters) {
-									setShowCharacters(true);
-								} else {
-									return false;
-								}
-							}}
-							disabled={status == 'pending'}
-						/>
-					</div>
-
-					<div className="column">
-						<Button
-							label={previousLabel}
-							aria-label={previousAriaLabel}
-							className={'pagination-previous'}
-							onClick={(e) => handleTransition(e, () => goToRound('previous'))}
-							disabled={!hasPrevious}
-						/>
-					</div>
-
-					<div className="column">
-						<Button
-							label={nextLabel}
-							aria-label={nextAriaLabel}
-							className={'pagination-next'}
-							onClick={(e) => handleTransition(e, () => goToRound('next'))}
-							disabled={!hasNext}
-						/>
-					</div>
-				</div>
-			</div>
-		</>
-	);
+	return screens[game.current.phase];
 };
 
 const GameOver = () => {
@@ -244,18 +134,18 @@ const GameOver = () => {
 	);
 };
 
-const PlaySwitch = (props: PlayClientProps) => {
-	const { settings } = props;
-	const { game } = usePlayContext();
+const HUD = (props: HUDProps) => {
+	const { showPoints = false, title } = props;
 
-	// One screen per phase (typed by the keys, so a missing phase is a type error)
-	const screens = {
-		settings: <Settings settings={settings} />,
-		playing: <Round />,
-		'game over': <GameOver />,
-	};
+	return (
+		<div className="container-compact">
+			<div className="round-hud">
+				<h2>{title}</h2>
 
-	return screens[game.current.phase];
+				{showPoints ? <Points /> : null}
+			</div>
+		</div>
+	);
 };
 
 const Points = () => {
@@ -283,68 +173,20 @@ const Points = () => {
 };
 
 const Round = () => {
-	const { game } = usePlayContext();
-	const { current, rounds } = game;
-	const title = `Round ${playUtils.getRoundNumber(current.round)}`;
-
-	// Component display for round
-	const status = {
-		complete: <RoundFinished key={current.round} status={'complete'} />,
-		failed: <RoundFinished key={current.round} status={'failed'} />,
-		pending: <RoundGuess key={current.round} />,
-	};
-
-	return (
-		<div className={`round ${current.round}`}>
-			<RoundHUD showPoints={true} title={title} />
-
-			{status[rounds[`${current.round}`].status]}
-		</div>
-	);
-};
-
-const RoundFinished = (props: RoundFinishedProps) => {
-	const { status } = props;
-	const isDesktop = useRespond(context.theme.breakpoints.md);
-
-	// Control elements for pixel tv
-	const roundControls = <Actions status={status} />;
-
-	// Control panels
-	const controlsBottom = (
-		<>
-			<div className="toolbar toolbar-form">
-				<RoundReset />
-			</div>
-			{isDesktop ? null : roundControls}
-		</>
-	);
-	const controlsSide = isDesktop ? roundControls : null;
-
-	return (
-		<PixelTV controlsBottom={controlsBottom} controlsSide={controlsSide}>
-			<RoundPixels>
-				<Status status={status} />
-			</RoundPixels>
-		</PixelTV>
-	);
-};
-
-const RoundGuess = () => {
 	const { dispatch, game } = usePlayContext();
 	const { current, rounds } = game;
+	const roundTitle = `Round ${playUtils.getRoundNumber(current.round)}`;
 	const isDesktop = useRespond(context.theme.breakpoints.md);
 	const currentRound = rounds[`${current.round}`];
-	const guessRef = useRef<HTMLInputElement>(null);
 
-	// Configurations for guesses
-	const [lastGuess, setLastGuess] = useState('');
+	// Variables for the current round
+	const { characters, hints, status, title } = currentRound;
+	const pixels = currentRound.values;
 
 	// Configurations for hints
 	const [hintError, setHintError] = useState('');
 	const [isHintPending, startHintTransition] = useTransition();
-	const hintsLength = currentRound.hints.length;
-	const hasHints = hintsLength < 3;
+	const hasHints = hints.length < 3;
 
 	// Get hint
 	const getHint = () => {
@@ -373,6 +215,10 @@ const RoundGuess = () => {
 			}
 		});
 	};
+
+	// Configurations for guesses
+	const guessRef = useRef<HTMLInputElement>(null);
+	const [lastGuess, setLastGuess] = useState('');
 
 	// Submit guess
 	const [state, formAction, isPending] = useActionState(
@@ -406,13 +252,44 @@ const RoundGuess = () => {
 		{ error: null, success: false },
 	);
 
-	// Focus the guess field when a round starts (RoundGuess mounts fresh each round)
+	// Focus the guess field when a round starts
+	// Round remounts each round (it's keyed by round in PlaySwitch)
 	useEffect(() => {
 		guessRef.current?.focus();
 	}, []);
 
-	// Control elements for pixel tv
-	const formActions = (
+	// Determine when to show answers or characters
+	const [showAnswer, setShowAnswer] = useState(false);
+	const [showCharacters, setShowCharacters] = useState(false);
+
+	// Configurations for pagination
+	const handleTransition = useViewTransition();
+	const isFinal = current.round == 'round5';
+	const hasPrevious = current.round != 'round1';
+	const hasNext = status != 'pending';
+	const previousLabel = 'Previous';
+	const previousAriaLabel = 'Previous';
+	const nextLabel = isFinal ? 'Game End' : 'Next';
+	const nextAriaLabel = nextLabel;
+
+	// Next reference and effect to handle focus when a guess is submitted
+	const nextRef = useRef<HTMLButtonElement>(null);
+	useEffect(() => {
+		if (status != 'pending') nextRef.current?.focus();
+	}, [status]);
+
+	// Navigation to round
+	const goToRound = (direction: 'previous' | 'next') => {
+		dispatch({ type: 'round_changed', direction });
+	};
+
+	// Reset game
+	const resetGame = () => {
+		dispatch({ type: 'game_reset' });
+	};
+
+	// toolbar-form component
+	const toolbarForm = (
 		<div className="toolbar toolbar-form">
 			<Form className={'flex flex-nowrap flex-align-items-center'} action={formAction}>
 				<Input
@@ -422,107 +299,146 @@ const RoundGuess = () => {
 					label={'Guess'}
 					name={'guess'}
 					placeholder={'Guess the pixels.'}
+					disabled={status != 'pending'}
 					ref={guessRef}
 				/>
-
 				<FormActions>
 					<PixelCircle className={'pixel-circle-button pixel-circle-play'}>
-						<Button label={isPending ? 'Loading...' : 'Guess'} className={'guess-submit'} type={'submit'} disabled={isPending} />
+						<Button
+							label={isPending ? 'Loading...' : 'Guess'}
+							className={'guess-submit'}
+							type={'submit'}
+							disabled={isPending || status != 'pending'}
+						/>
 					</PixelCircle>
-					<RoundReset />
+					<PixelCircle className={'pixel-circle-button pixel-circle-reset'}>
+						<Button label={'Reset'} onClick={(e) => handleTransition(e, () => resetGame())} />
+					</PixelCircle>
 				</FormActions>
 			</Form>
 		</div>
 	);
-	const roundControls = <Actions getHint={getHint} hasHints={hasHints} isHintPending={isHintPending} status={'pending'} />;
+
+	// toolbar-actions component
+	const toolbarActions = (
+		<div className="toolbar toolbar-actions">
+			<div className="row row-auto row-nowrap row-align-items-center row-justify-content-center row-spacing-10">
+				<div className="column">
+					<Button
+						label={'Get Hint'}
+						className={'actions-get-hint'}
+						onClick={() => getHint()}
+						disabled={!hasHints || isHintPending || status != 'pending'}
+					/>
+				</div>
+				<div className="column">
+					<Button
+						label={'Get Answer'}
+						className={'actions-get-answer'}
+						onClick={() => setShowAnswer(true)}
+						disabled={showAnswer || status == 'pending'}
+					/>
+				</div>
+				<div className="column">
+					<Button
+						label={'Get Character'}
+						className={'actions-get-characters'}
+						onClick={() => setShowCharacters(true)}
+						disabled={showCharacters || status == 'pending'}
+					/>
+				</div>
+				<div className="column">
+					<Button
+						label={previousLabel}
+						aria-label={previousAriaLabel}
+						className={'pagination-previous'}
+						onClick={(e) => handleTransition(e, () => goToRound('previous'))}
+						disabled={!hasPrevious}
+					/>
+				</div>
+				<div className="column">
+					<Button
+						label={nextLabel}
+						aria-label={nextAriaLabel}
+						className={'pagination-next'}
+						onClick={(e) => handleTransition(e, () => goToRound('next'))}
+						disabled={!hasNext}
+						ref={nextRef}
+					/>
+				</div>
+			</div>
+		</div>
+	);
 
 	// Control panels
 	const controlsBottom = (
 		<>
-			{formActions}
-			{isDesktop ? null : roundControls}
+			{toolbarForm}
+			{isDesktop ? null : toolbarActions}
 		</>
 	);
-	const controlsSide = isDesktop ? roundControls : null;
+	const controlsSide = isDesktop ? toolbarActions : null;
 
 	return (
-		<PixelTV controlsBottom={controlsBottom} controlsSide={controlsSide}>
-			<RoundPixels>
-				{state.result == 'incorrect' || state.result == 'close' ? <Status status={state.result} /> : null}
+		<div className={`round ${current.round}`}>
+			<HUD showPoints={true} title={roundTitle} />
 
-				{state.error ? <Status status={'error'} message={`😵 ${state.error}`} /> : null}
+			<PixelTV controlsBottom={controlsBottom} controlsSide={controlsSide}>
+				{status == 'pending' ? (
+					<>
+						{state.result == 'incorrect' || state.result == 'close' ? <Status status={state.result} /> : null}
+						{state.error ? <Status status={'error'} message={`😵 ${state.error}`} /> : null}
+						{hintError ? <Status status={'error'} message={`😵 ${hintError}`} /> : null}
+					</>
+				) : (
+					<Status status={status} />
+				)}
 
-				{hintError ? <Status status={'error'} message={`😵 ${hintError}`} /> : null}
+				{status != 'pending' && (showAnswer || showCharacters) ? (
+					<div className="details">
+						{showAnswer && (
+							<p>
+								<strong>Title:</strong> {title}
+							</p>
+						)}
 
-				{currentRound.hints.length !== 0 ? (
+						{showCharacters && (
+							<p>
+								<strong>Characters:</strong> {characters}
+							</p>
+						)}
+					</div>
+				) : null}
+
+				{hints.length !== 0 ? (
 					<div className="hints">
 						<List>
-							{currentRound.hints.map((hint) => (
+							{hints.map((hint) => (
 								<li key={hint}>{hint}</li>
 							))}
 						</List>
 					</div>
 				) : null}
-			</RoundPixels>
-		</PixelTV>
-	);
-};
 
-const RoundHUD = (props: RoundHUDProps) => {
-	const { showPoints = false, title } = props;
-
-	return (
-		<div className="container-compact">
-			<div className="round-hud">
-				<h2>{title}</h2>
-
-				{showPoints ? <Points /> : null}
-			</div>
+				{pixels.length !== 0 ? (
+					<div className="pixels">
+						<div className="row row-fit row-nowrap row-align-items-center row-justify-content-center row-spacing-10">
+							{pixels.map((pixel, index) => {
+								return (
+									<div className="column" key={`${current.round}-${index}`}>
+										{pixel.map((color, colorIndex) => {
+											return (
+												<div className="pixel-block" style={{ backgroundColor: color }} key={`${color}-${colorIndex}`}></div>
+											);
+										})}
+									</div>
+								);
+							})}
+						</div>
+					</div>
+				) : null}
+			</PixelTV>
 		</div>
-	);
-};
-
-const RoundPixels = (props: RoundPixelsProps) => {
-	const { children } = props;
-	const { game } = usePlayContext();
-	const { current, rounds } = game;
-	const currentRound = rounds[`${current.round}`];
-	const pixels = currentRound.values;
-
-	return pixels.length !== 0 ? (
-		<>
-			{children}
-
-			<div className="pixels">
-				<div className="row row-fit row-nowrap row-align-items-center row-justify-content-center row-spacing-10">
-					{pixels.map((pixel, index) => {
-						return (
-							<div className="column" key={`${current.round}-${index}`}>
-								{pixel.map((color, colorIndex) => {
-									return <div className="pixel-block" style={{ backgroundColor: color }} key={`${color}-${colorIndex}`}></div>;
-								})}
-							</div>
-						);
-					})}
-				</div>
-			</div>
-		</>
-	) : null;
-};
-
-const RoundReset = () => {
-	const { dispatch } = usePlayContext();
-	const handleTransition = useViewTransition();
-
-	// Reset game
-	const resetGame = () => {
-		dispatch({ type: 'game_reset' });
-	};
-
-	return (
-		<PixelCircle className={'pixel-circle-button pixel-circle-reset'}>
-			<Button label={'Reset'} onClick={(e) => handleTransition(e, () => resetGame())} />
-		</PixelCircle>
 	);
 };
 
@@ -580,9 +496,9 @@ const Settings = (props: SettingsProps) => {
 		{ error: null, success: false },
 	);
 
-	// Control elements for pixel tv
+	// toolbar-form component
 	// Form actions are connected by form id
-	const formActions = (
+	const toolbarForm = (
 		<FormActions>
 			<PixelCircle className={'pixel-circle-button pixel-circle-play'}>
 				<Button
@@ -600,9 +516,9 @@ const Settings = (props: SettingsProps) => {
 	// Note: Settings is in the server HTML, where the screen width isn't known, so CSS avoids the layout switching after load (the button has no state of its own, so rendering it twice is fine)
 	return (
 		<div className="settings">
-			<RoundHUD title={'Choose settings'} />
+			<HUD title={'Choose settings'} />
 
-			<PixelTV controlsBottom={formActions} controlsSide={formActions}>
+			<PixelTV controlsBottom={toolbarForm} controlsSide={toolbarForm}>
 				{state.error ? <Alert>{state.error}</Alert> : null}
 
 				<Form id={formId} action={formAction}>

@@ -2,13 +2,6 @@
 import type { Dispatch, ReactNode } from 'react';
 
 /* Type definitions */
-type Actions = {
-	getHint?: () => void;
-	hasHints?: boolean;
-	isHintPending?: boolean;
-	status: Round['status'];
-};
-
 type Answers = {
 	characters?: string;
 	guesses: number;
@@ -90,6 +83,11 @@ type Hints = {
 	points: number;
 };
 
+type HUD = {
+	showPoints?: boolean;
+	title: string;
+};
+
 type PixelRow = {
 	colors: string[][];
 	hex_map: HexMap | null;
@@ -117,19 +115,6 @@ type Round = {
 	status: 'pending' | 'complete' | 'failed';
 	title: string;
 	values: string[][];
-};
-
-type RoundFinished = {
-	status: 'complete' | 'failed';
-};
-
-type RoundHUD = {
-	showPoints?: boolean;
-	title: string;
-};
-
-type RoundPixels = {
-	children: ReactNode;
 };
 
 type Score = {
@@ -199,17 +184,11 @@ export type SubmitScoreType = SubmitScore;
 export type SubmitScoreRowType = SubmitScoreRow;
 
 /* Export prop types */
-export type ActionsProps = Actions;
+export type HUDProps = HUD;
 
 export type PlayClientProps = PlayClient;
 
 export type PlayContextProps = PlayContext;
-
-export type RoundFinishedProps = RoundFinished;
-
-export type RoundHUDProps = RoundHUD;
-
-export type RoundPixelsProps = RoundPixels;
 
 export type SettingsProps = Settings;
 
