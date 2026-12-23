@@ -82,7 +82,7 @@ export const DropdownButton = (props: DropdownButtonProps) => {
 	const { buttonLabel, buttonRef, contentId, hideLabel, isExpanded, toggleDropdown } = props;
 
 	// Create dropdown icon
-	const icon = <Icon name={'chevron-down'} />;
+	const icon = <Icon name={'angle-down'} />;
 
 	// Set button attributes
 	const buttonAttributes: DropdownButtonAttributesType = {

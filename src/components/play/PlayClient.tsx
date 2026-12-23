@@ -18,6 +18,7 @@ import { PlayContextProvider } from './PlayContext';
 import { Alert } from '@/components/alert/Alert';
 import { List } from '@/components/blocks/Blocks';
 import { Button, Form, FormActions, Input, Select } from '@/components/forms/Forms';
+import { Icon } from '@/components/icons/Icons';
 import { PixelTV } from '@/components/pixels/Pixels';
 
 export const PlayClient = (props: PlayClientProps) => {
@@ -307,9 +308,14 @@ const Round = () => {
 						label={isPending ? 'Loading...' : 'Guess'}
 						className={'guess-submit'}
 						type={'submit'}
+						variant={'secondary'}
 						disabled={isPending || status != 'pending'}
-					/>
-					<Button label={'Reset'} onClick={(e) => handleTransition(e, () => resetGame())} />
+					>
+						<Icon name={'lightbulb'} />
+					</Button>
+					<Button label={'Reset'} variant={'quaternary'} onClick={(e) => handleTransition(e, () => resetGame())}>
+						<Icon name={'refresh'} />
+					</Button>
 				</FormActions>
 			</Form>
 		</div>
@@ -325,7 +331,9 @@ const Round = () => {
 						className={'actions-get-hint'}
 						onClick={() => getHint()}
 						disabled={!hasHints || isHintPending || status != 'pending'}
-					/>
+					>
+						<Icon name={'search'} />
+					</Button>
 				</div>
 				<div className="column">
 					<Button
@@ -333,15 +341,19 @@ const Round = () => {
 						className={'actions-get-answer'}
 						onClick={() => setShowAnswer(true)}
 						disabled={showAnswer || status == 'pending'}
-					/>
+					>
+						<Icon name={'sparkles'} />
+					</Button>
 				</div>
 				<div className="column">
 					<Button
-						label={'Get Character'}
+						label={'Get Characters'}
 						className={'actions-get-characters'}
 						onClick={() => setShowCharacters(true)}
 						disabled={showCharacters || status == 'pending'}
-					/>
+					>
+						<Icon name={'users'} />
+					</Button>
 				</div>
 				<div className="column">
 					<Button
@@ -350,7 +362,9 @@ const Round = () => {
 						className={'pagination-previous'}
 						onClick={(e) => handleTransition(e, () => goToRound('previous'))}
 						disabled={!hasPrevious}
-					/>
+					>
+						<Icon name={'angle-left'} />
+					</Button>
 				</div>
 				<div className="column">
 					<Button
@@ -360,7 +374,9 @@ const Round = () => {
 						onClick={(e) => handleTransition(e, () => goToRound('next'))}
 						disabled={!hasNext}
 						ref={nextRef}
-					/>
+					>
+						<Icon name={'angle-right'} />
+					</Button>
 				</div>
 			</div>
 		</div>
@@ -502,6 +518,7 @@ const Settings = (props: SettingsProps) => {
 				isCircle={true}
 				label={isPending ? '...' : 'Play'}
 				type={'submit'}
+				variant={'secondary'}
 				disabled={isPending}
 			/>
 		</FormActions>

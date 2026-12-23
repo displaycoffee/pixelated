@@ -2,20 +2,33 @@
 	"$description": "Icon names used in this project, grouped by Iconify set prefix (each set needs its @iconify-json/<prefix> package as a devDependency). Names from the set in $default (lucide if left out) are used as-is, e.g. <Icon name={'check'} />, and other sets as prefix:name, e.g. <Icon name={'mdi:home'} />. alexandria icons (@displaycoffee/alexandria) builds icons.ts from this list on dev / build, so only these icons are bundled. npm run dev rebuilds it automatically when this file changes.",
 	"$default": "pixel",
 	"pixel": [
+		"angle-down",
+		"angle-left",
+		"angle-right",
+		"badge-check",
 		"bars",
 		"bracket-round",
 		"brightness-high",
+		"brightness-low",
 		"check",
 		"check-circle",
-		"chevron-down",
-		"chevron-down-solid",
+		"check-list",
+		"comment-dots",
 		"exclamation-triangle",
 		"heart",
 		"info-circle",
+		"lightbulb",
 		"moon",
+		"question",
+		"question-circle",
+		"refresh",
+		"search",
+		"sparkles",
 		"star",
+		"sun",
 		"times",
-		"times-circle"
+		"times-circle",
+		"users"
 	],
-	"pixelarticons": ["circle"]
+	"pixelarticons": ["circle", "moon", "sun"]
 }

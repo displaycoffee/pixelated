@@ -185,9 +185,11 @@ export const Input = (props: InputProps) => {
 
 	return (
 		<FormField {...formFieldAttributes}>
-			<FieldClose defaultValue={rest.defaultValue} hasClose={hasClose} value={rest.value}>
-				<input {...inputAttributes} type={type} {...rest} />
-			</FieldClose>
+			<PixelFrame className={'input-wrapper'} size={2}>
+				<FieldClose defaultValue={rest.defaultValue} hasClose={hasClose} value={rest.value}>
+					<input {...inputAttributes} type={type} {...rest} />
+				</FieldClose>
+			</PixelFrame>
 			<FormFieldDetails description={description} descriptionId={descriptionId} error={error} errorId={errorId} />
 		</FormField>
 	);
@@ -210,7 +212,7 @@ export const Select = (props: SelectProps) => {
 				<select {...selectAttributes} {...rest}>
 					{children}
 				</select>
-				<Icon name={icon ?? 'chevron-down-solid'} size={'sm'} />
+				<Icon name={icon ?? 'angle-down'} />
 			</PixelFrame>
 			<FormFieldDetails description={description} descriptionId={descriptionId} error={error} errorId={errorId} />
 		</FormField>

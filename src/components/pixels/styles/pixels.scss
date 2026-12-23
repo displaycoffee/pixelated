@@ -109,22 +109,29 @@
 			.form-field {
 				color: #fdfdfd;
 			}
-			.pixel-frame.select-wrapper {
-				.select, .icon-wrapper {
-					color: #fdfdfd;
+			.pixel-frame {
+				&.input-wrapper, &.select-wrapper {
+					.select, .icon-wrapper {
+						color: #fdfdfd;
+					}
+					&:before {
+						--pixel-fill: #202020;
+					}
+					&:after {
+						background-color: #1a1a1a;
+					}
 				}
-				&:before {
-					--pixel-fill: #202020;
-				}
-				&:after {
-					background-color: #1a1a1a;
+				&.input-wrapper .input-freeform {
+					@include mixins.placeholder {
+						color: color-mix(in srgb, #fdfdfd 50%, transparent);
+					}
 				}
 			}
 			.tv-screen, .tv-controls {
 				flex: 1 1 100%;
 			}
 			.tv-screen, .tv-controls.tv-controls-side {
-				@include mixins.flex-layout((flex-flow: column nowrap, justify-content: center));
+				@include mixins.flex-layout((flex-flow: column nowrap));
 			}
 			.tv-screen {
 				//min-height: 350px;
@@ -147,32 +154,6 @@
 				&.tv-controls-bottom {
 					padding: theme.$spacing-x2 + 2 theme.$spacing-x4;
 				}
-				// .pixel-circle-button {
-				// 	@include mixins.flex-layout((flex-flow: column nowrap, justify-content: center));
-				// 	margin-left: auto;
-				// 	&:before {
-				// 		--pixel-fill: #52a15d;
-				// 	}
-				// 	&:after {
-				// 		background-color: #3e6d44;
-				// 	}
-				// 	&:hover {
-				// 		&:after {
-				// 			background-color: #2f4933;
-				// 		}
-				// 	}
-				// 	.button {
-				// 		@include mixins.sizing(100%, 100%);
-				// 		line-height: 1;
-				// 		padding: 0 calc(theme.$spacing-x1 / 2);
-				// 		background-color: transparent;
-				// 		border: 0;
-				// 		color: #2f4933;
-				// 		.button-label {
-				// 			font-size: functions.em(14px, rem);
-				// 		}
-				// 	}
-				// }
 			}
 		}
 		.tv-legs {
@@ -225,9 +206,6 @@
 						flex: 0 1 auto;
 						width: 30%;
 					}
-					// .pixel-circle-play {
-					// 	margin-right: auto;
-					// }
 				}
 			}
 		}

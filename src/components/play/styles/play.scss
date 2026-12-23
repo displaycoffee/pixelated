@@ -27,9 +27,18 @@
 	// Style block
 
 	.settings {
-		#settings-category-description {
-			min-height: 38px;
-			@include mixins.line-clamp(2);
+		.container-tv .tv {
+			.tv-screen, .tv-controls.tv-controls-side {
+				justify-content: center;
+			}
+			.tv-controls {
+				&.tv-controls-bottom .form-actions .button {
+					margin-left: auto;
+				}
+				&.tv-controls-side {
+					align-items: center;
+				}
+			}
 		}
 	}
 
@@ -43,6 +52,14 @@
 			}
 		}
 	}
+	@include mixins.respond(theme.$breakpoint-sm) {
+		.settings .container-tv .tv {
+			#settings-category-description {
+				min-height: 38px;
+				@include mixins.line-clamp(2);
+			}
+		}
+	}	
 	@include mixins.respond(theme.$breakpoint-md) {
 		.settings .container-tv .tv {
 			// Keep the bottom panel itself, so the TV is the same size as in the rounds, but hide its Play button

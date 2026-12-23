@@ -15,7 +15,7 @@ import { themeToggle } from './scripts/theme-toggle';
 import { Icon } from '@/components/icons/Icons';
 
 /* Icon for each theme, so changing an icon never touches the styles */
-const themeIcons = { light: 'brightness-high', dark: 'moon' } satisfies Record<ThemeMode, IconNameType>;
+const themeIcons = { light: 'pixelarticons:sun', dark: 'pixelarticons:moon' } satisfies Record<ThemeMode, IconNameType>;
 
 /* Theme toggle
    Note: everything for the toggle lives in this folder, so it can be removed by deleting it, <ThemeToggle /> and <ThemeToggleScript />.
@@ -83,10 +83,10 @@ export const ThemeToggle = () => {
 				name="theme-toggle"
 			/>
 			<span className="theme-toggle-icon theme-toggle-icon-light">
-				<Icon name={themeIcons.light} size={'xl'} />
+				<Icon name={themeIcons.light} size={'lg'} />
 			</span>
 			<span className="theme-toggle-icon theme-toggle-icon-dark">
-				<Icon name={themeIcons.dark} size={'xl'} />
+				<Icon name={themeIcons.dark} size={'lg'} />
 			</span>
 		</label>
 	);

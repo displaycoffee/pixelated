@@ -56,6 +56,12 @@
 	$forms-button-color-16: theme.$color-button-tertiary-bg-hover; // tertiary hover button background
 	$forms-button-color-17: theme.$color-button-tertiary-border-hover; // tertiary hover button border
 	$forms-button-color-18: theme.$color-button-tertiary-body-hover; // tertiary hover button color
+	$forms-button-color-19: theme.$color-button-quaternary-bg; // quaternary button background
+	$forms-button-color-20: theme.$color-button-quaternary-border; // quaternary button border
+	$forms-button-color-21: theme.$color-button-quaternary-body; // quaternary button color
+	$forms-button-color-22: theme.$color-button-quaternary-bg-hover; // quaternary hover button background
+	$forms-button-color-23: theme.$color-button-quaternary-border-hover; // quaternary hover button border
+	$forms-button-color-24: theme.$color-button-quaternary-body-hover; // quaternary hover button color	
 
 	// Configuration
 	
@@ -84,12 +90,52 @@
 			@include mixins.ellipsis;
 		}
 	}
+	.button-primary {
+		background-color: $forms-button-color-01;
+		border-color: $forms-button-color-02;
+		color: $forms-button-color-03;
+		&:hover {
+			background-color: $forms-button-color-04;
+			border-color: $forms-button-color-05;
+			color: $forms-button-color-06;
+		}
+	}
+	.button-secondary {
+		background-color: $forms-button-color-07;
+		border-color: $forms-button-color-08;
+		color: $forms-button-color-09;
+		&:hover {
+			background-color: $forms-button-color-10;
+			border-color: $forms-button-color-11;
+			color: $forms-button-color-12;
+		}
+	}
+	.button-tertiary {
+		background-color: $forms-button-color-13;
+		border-color: $forms-button-color-14;
+		color: $forms-button-color-15;
+		&:hover {
+			background-color: $forms-button-color-16;
+			border-color: $forms-button-color-17;
+			color: $forms-button-color-18;
+		}
+	}
+	.button-quaternary {
+		background-color: $forms-button-color-19;
+		border-color: $forms-button-color-20;
+		color: $forms-button-color-21;
+		&:hover {
+			background-color: $forms-button-color-22;
+			border-color: $forms-button-color-23;
+			color: $forms-button-color-24;
+		}
+	}
 	.pixel-circle, .pixel-frame {
 		&.button {
+			border: 0;
 			background-color: transparent;
 		}
 		&.button-primary {
-			color: $forms-button-color-03;
 			&:before {
 				--pixel-fill: #{$forms-button-color-01};
 			}
@@ -97,7 +143,6 @@
 				background-color: $forms-button-color-02;
 			}
 			&:hover {
-				color: $forms-button-color-06;
 				&:before {
 					--pixel-fill: #{$forms-button-color-04};
 				}
@@ -107,7 +152,6 @@
 			}
 		}
 		&.button-secondary {
-			color: $forms-button-color-09;
 			&:before {
 				--pixel-fill: #{$forms-button-color-07};
 			}
@@ -115,7 +159,6 @@
 				background-color: $forms-button-color-08;
 			}
 			&:hover {
-				color: $forms-button-color-12;
 				&:before {
 					--pixel-fill: #{$forms-button-color-10};
 				}
@@ -125,7 +168,6 @@
 			}
 		}
 		&.button-tertiary {
-			color: $forms-button-color-15;
 			&:before {
 				--pixel-fill: #{$forms-button-color-13};
 			}
@@ -133,7 +175,6 @@
 				background-color: $forms-button-color-14;
 			}
 			&:hover {
-				color: $forms-button-color-18;
 				&:before {
 					--pixel-fill: #{$forms-button-color-16};
 				}
@@ -141,6 +182,22 @@
 					background-color: $forms-button-color-17;
 				}
 			}
+		}
+		&.button-quaternary {
+			&:before {
+				--pixel-fill: #{$forms-button-color-19};
+			}
+			&:after {
+				background-color: $forms-button-color-20;
+			}
+			&:hover {
+				&:before {
+					--pixel-fill: #{$forms-button-color-22};
+				}
+				&:after {
+					background-color: $forms-button-color-23;
+				}
+			}			
 		}
 	}
 	.pixel-circle {
@@ -293,6 +350,21 @@
 		border: 0;
 		cursor: pointer;
 	}
+	.pixel-frame {
+		&.input-wrapper {
+			padding: 0;
+			&:before {
+				--pixel-fill: #{$forms-input-color-01};
+			}
+			&:after {
+				background-color: $forms-input-color-02;
+			}
+			.input-freeform, .input-color {
+				border: 0;
+				background-color: transparent;
+			}
+		}
+	}
 
 //// FORMS - REQUIRED
 //// --------------------------------------------------------------------------
@@ -336,22 +408,30 @@
 		@include mixins.sizing(100%, $forms-select-height);
 		appearance: none;
 		padding: $forms-select-spacing;
-		background-color: transparent;
-		border: 0;
+		background-color: $forms-select-color-01;
+		@if $forms-select-border-width and $forms-select-color-02 {
+			border: $forms-select-border-width solid $forms-select-color-02;
+		}
+	}
+	.select-wrapper {
+		position: relative;
+		.icon-wrapper {
+			@include mixins.position($top: 0, $bottom: 0, $right: theme.$spacing-x2);
+			margin: auto 0;
+		}
 	}
 	.pixel-frame {
 		&.select-wrapper {
-			position: relative;
 			padding: 0;
 			&:before {
-				--pixel-fill: #{$forms-select-color-01};
+				--pixel-fill: #{$forms-input-color-01};
 			}
 			&:after {
-				background-color: theme.$color-form-field-border;
+				background-color: $forms-input-color-02;
 			}
-			.icon-wrapper {
-				@include mixins.position($top: 0, $bottom: 0, $right: theme.$spacing-x2);
-				margin: auto 0;
+			.select {
+				border: 0;
+				background-color: transparent;				
 			}
 		}
 	}
