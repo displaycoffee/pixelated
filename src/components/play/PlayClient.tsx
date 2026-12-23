@@ -18,7 +18,7 @@ import { PlayContextProvider } from './PlayContext';
 import { Alert } from '@/components/alert/Alert';
 import { List } from '@/components/blocks/Blocks';
 import { Button, Form, FormActions, Input, Select } from '@/components/forms/Forms';
-import { PixelCircle, PixelTV } from '@/components/pixels/Pixels';
+import { PixelTV } from '@/components/pixels/Pixels';
 
 export const PlayClient = (props: PlayClientProps) => {
 	const { settings } = props;
@@ -303,17 +303,13 @@ const Round = () => {
 					ref={guessRef}
 				/>
 				<FormActions>
-					<PixelCircle className={'pixel-circle-button pixel-circle-play'}>
-						<Button
-							label={isPending ? 'Loading...' : 'Guess'}
-							className={'guess-submit'}
-							type={'submit'}
-							disabled={isPending || status != 'pending'}
-						/>
-					</PixelCircle>
-					<PixelCircle className={'pixel-circle-button pixel-circle-reset'}>
-						<Button label={'Reset'} onClick={(e) => handleTransition(e, () => resetGame())} />
-					</PixelCircle>
+					<Button
+						label={isPending ? 'Loading...' : 'Guess'}
+						className={'guess-submit'}
+						type={'submit'}
+						disabled={isPending || status != 'pending'}
+					/>
+					<Button label={'Reset'} onClick={(e) => handleTransition(e, () => resetGame())} />
 				</FormActions>
 			</Form>
 		</div>
@@ -500,15 +496,14 @@ const Settings = (props: SettingsProps) => {
 	// Form actions are connected by form id
 	const toolbarForm = (
 		<FormActions>
-			<PixelCircle className={'pixel-circle-button pixel-circle-play'}>
-				<Button
-					aria-label={isPending ? 'Loading...' : 'Play'}
-					form={formId}
-					label={isPending ? '...' : 'Play'}
-					type={'submit'}
-					disabled={isPending}
-				/>
-			</PixelCircle>
+			<Button
+				aria-label={isPending ? 'Loading...' : 'Play'}
+				form={formId}
+				isCircle={true}
+				label={isPending ? '...' : 'Play'}
+				type={'submit'}
+				disabled={isPending}
+			/>
 		</FormActions>
 	);
 

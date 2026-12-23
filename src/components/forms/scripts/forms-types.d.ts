@@ -26,11 +26,12 @@ type Button = {
 	children?: ReactNode;
 	className?: string;
 	hideLabel?: boolean;
+	isCircle?: boolean;
 	label: string;
 	ref?: Ref<HTMLButtonElement>;
 	type?: 'button' | 'reset' | 'submit';
 	variant?: 'link' | 'primary' | 'secondary' | 'tertiary' | 'unstyled';
-} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'className' | 'type' | 'variant'>;
+} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'className' | 'style' | 'type' | 'variant'>;
 
 type ButtonLink = {
 	children?: ReactNode;

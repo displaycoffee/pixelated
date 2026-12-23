@@ -79,39 +79,75 @@
 		height: $forms-button-height;
 		line-height: $forms-button-height;
 		.button-label {
-			font-weight: 400;
+			font-weight: 700;
 			line-height: 1.5;
 			@include mixins.ellipsis;
 		}
 	}
-	.button-primary {
-		background-color: $forms-button-color-01;
-		border-color: $forms-button-color-02;
-		color: $forms-button-color-03;
-		&:hover {
-			background-color: $forms-button-color-04;
-			border-color: $forms-button-color-05;
-			color: $forms-button-color-06;
+	.pixel-circle, .pixel-frame {
+		&.button {
+			background-color: transparent;
+		}
+		&.button-primary {
+			color: $forms-button-color-03;
+			&:before {
+				--pixel-fill: #{$forms-button-color-01};
+			}
+			&:after {
+				background-color: $forms-button-color-02;
+			}
+			&:hover {
+				color: $forms-button-color-06;
+				&:before {
+					--pixel-fill: #{$forms-button-color-04};
+				}
+				&:after {
+					background-color: $forms-button-color-05;
+				}
+			}
+		}
+		&.button-secondary {
+			color: $forms-button-color-09;
+			&:before {
+				--pixel-fill: #{$forms-button-color-07};
+			}
+			&:after {
+				background-color: $forms-button-color-08;
+			}
+			&:hover {
+				color: $forms-button-color-12;
+				&:before {
+					--pixel-fill: #{$forms-button-color-10};
+				}
+				&:after {
+					background-color: $forms-button-color-11;
+				}
+			}
+		}
+		&.button-tertiary {
+			color: $forms-button-color-15;
+			&:before {
+				--pixel-fill: #{$forms-button-color-13};
+			}
+			&:after {
+				background-color: $forms-button-color-14;
+			}
+			&:hover {
+				color: $forms-button-color-18;
+				&:before {
+					--pixel-fill: #{$forms-button-color-16};
+				}
+				&:after {
+					background-color: $forms-button-color-17;
+				}
+			}
 		}
 	}
-	.button-secondary {
-		background-color: $forms-button-color-07;
-		border-color: $forms-button-color-08;
-		color: $forms-button-color-09;
-		&:hover {
-			background-color: $forms-button-color-10;
-			border-color: $forms-button-color-11;
-			color: $forms-button-color-12;
-		}
-	}
-	.button-tertiary {
-		background-color: $forms-button-color-13;
-		border-color: $forms-button-color-14;
-		color: $forms-button-color-15;
-		&:hover {
-			background-color: $forms-button-color-16;
-			border-color: $forms-button-color-17;
-			color: $forms-button-color-18;
+	.pixel-circle {
+		&.button {
+			padding: 0 calc(theme.$spacing-x1 / 2);
+			height: auto;
+			line-height: 1;
 		}
 	}
 	.button-unstyled {
@@ -303,9 +339,9 @@
 		background-color: transparent;
 		border: 0;
 	}
-	.select-wrapper {
-		position: relative;
-		&.pixel-frame {
+	.pixel-frame {
+		&.select-wrapper {
+			position: relative;
 			padding: 0;
 			&:before {
 				--pixel-fill: #{$forms-select-color-01};
@@ -313,9 +349,9 @@
 			&:after {
 				background-color: theme.$color-form-field-border;
 			}
-		}
-		.icon-wrapper {
-			@include mixins.position($top: 0, $bottom: 0, $right: theme.$spacing-x2);
-			margin: auto 0;
+			.icon-wrapper {
+				@include mixins.position($top: 0, $bottom: 0, $right: theme.$spacing-x2);
+				margin: auto 0;
+			}
 		}
 	}

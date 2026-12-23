@@ -5,26 +5,28 @@ import './styles/pixels.scss';
 import type { PixelCircleProps, PixelFrameProps, PixelTVProps } from './scripts/pixels-types';
 
 export const PixelCircle = (props: PixelCircleProps) => {
-	const { children, className: propClassName, size = 4, thickness = 1, ...rest } = props;
+	const { children, className: propClassName, size = 4, tag = 'div', thickness = 1, ...rest } = props;
 	const classes = `pixel-circle pixel-circle-thickness-${thickness}`;
 	const className = propClassName ? `${propClassName} ${classes}` : classes;
+	const Tag = tag as React.ElementType;
 
 	return (
-		<div className={className} style={{ '--pixel-size': `${size}px` }} {...rest}>
+		<Tag className={className} style={{ '--pixel-size': `${size}px` }} {...rest}>
 			{children}
-		</div>
+		</Tag>
 	);
 };
 
 export const PixelFrame = (props: PixelFrameProps) => {
-	const { children, className: propClassName, corners = 1, size = 4, ...rest } = props;
+	const { children, className: propClassName, corners = 1, size = 4, tag = 'div', ...rest } = props;
 	const classes = `pixel-frame pixel-frame-corners-${corners}`;
 	const className = propClassName ? `${propClassName} ${classes}` : classes;
+	const Tag = tag as React.ElementType;
 
 	return (
-		<div className={className} style={{ '--pixel-size': `${size}px` }} {...rest}>
+		<Tag className={className} style={{ '--pixel-size': `${size}px` }} {...rest}>
 			{children}
-		</div>
+		</Tag>
 	);
 };
 
