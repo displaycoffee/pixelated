@@ -43,7 +43,7 @@
 	}
 	.list-unordered {
 		& > li:before {
-			top: 0;
+			top: -3px;
 			content: '\002022';
 			font-size: 22px;
 			line-height: 1;

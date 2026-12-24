@@ -85,6 +85,33 @@
 		}
 	}
 
+//// PIXELS - GRID
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	// Pixel art: equal columns that share the width, and square blocks that fill their column
+	// Note: to cap the height, set --pixels-max-height on .pixels (e.g. 300px); without it, the grid fills the width
+	.pixels {
+		--pixels-gap: 10px; // space between columns
+		.pixels-grid {
+			display: grid;
+			grid-template-columns: repeat(var(--pixel-columns), 1fr);
+			align-items: end;
+			column-gap: var(--pixels-gap);
+			// The width at which the grid is exactly the max height tall: the blocks' share (max height x columns / rows), plus the gaps
+			width: min(100%, calc(var(--pixels-max-height, 100000px) * var(--pixel-columns) / var(--pixel-rows) + var(--pixels-gap) * (var(--pixel-columns) - 1)));
+			margin: 0 auto;
+		}
+		.pixels-column {
+			display: flex;
+			flex-direction: column;
+		}
+		.pixel-block {
+			aspect-ratio: 1 / 1;
+		}
+	}
+
 //// PIXELS - TV
 //// --------------------------------------------------------------------------
 
@@ -129,12 +156,10 @@
 			}
 			.tv-screen, .tv-controls {
 				flex: 1 1 100%;
-			}
-			.tv-screen, .tv-controls.tv-controls-side {
 				@include mixins.flex-layout((flex-flow: column nowrap));
 			}
 			.tv-screen {
-				//min-height: 350px;
+				min-height: 420px; // fits the round with every element showing (status, errors, three hints), so every screen is the same size
 				&:before {
 					--pixel-fill: #202020;
 					@include pixels-mixins.pixel-gradient-tv;
@@ -144,6 +169,7 @@
 				}
 			}
 			.tv-controls {
+				justify-content: center;
 				&:before {
 					--pixel-fill: #5e81c1;
 					@include pixels-mixins.pixel-gradient-alternating;
@@ -152,7 +178,7 @@
 					background-color: #3c5f9f;
 				}
 				&.tv-controls-bottom {
-					padding: theme.$spacing-x2 + 2 theme.$spacing-x4;
+					min-height: 117px; // fits the round's guess form and toolbar, so the panel is the same size on every screen
 				}
 			}
 		}
@@ -186,8 +212,8 @@
 	@include mixins.respond(theme.$breakpoint-sm) {
 		.container-tv {
 			.tv {
-				.form-field .form-field-label {
-					width: 84px;
+				.tv-screen {
+					min-height: 390px;
 				}
 			}
 		}
@@ -197,10 +223,11 @@
 			.tv {
 				.tv-screen {
 					flex: 1 1 0%;
+					min-height: 410px;
 				}
 				.tv-controls {
 					&.tv-controls-bottom {
-						//min-height: 50px;
+						min-height: 77px;
 					}
 					&.tv-controls-side {
 						flex: 0 1 auto;

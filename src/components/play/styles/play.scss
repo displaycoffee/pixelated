@@ -3,21 +3,147 @@
 @use 'pkg:@displaycoffee/alexandria/mixins';
 @use '_core/styles/_theme';
 
-//// PLAY - PIXELS
+//// PLAY - GALLERY
 //// --------------------------------------------------------------------------
 
 	// Style block
 
-	.pixels {
-		.row {
-			.column {
-				max-width: 75px;
+	.round-gallery {
+		.round-content {
+			align-items: flex-end;
+		}
+	}
+
+//// PLAY - POINTS
+//// --------------------------------------------------------------------------
+
+	// Style block
+	
+	.points {
+		gap: calc(theme.$spacing-x1 / 2) theme.$spacing-x2;
+		& > p, & > span {
+			min-width: 1px;
+			flex: 0 1 auto;
+			margin: 0;
+		}
+		.flawless-victory {
+			flex: 1 1 100%;
+		}
+	}
+
+//// PLAY - ROUND
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.round .container-tv .tv {
+		.tv-screen {
+			.tv-screen-top, .tv-screen-bottom {
+				flex: 0 1 auto;
+				min-width: 1px;
+				min-height: 1px;
+			}
+			.tv-screen-top {
+				margin: 0 0 theme.$spacing-x4 0;
+				& > * {
+					background-color: color-mix(in srgb, #{theme.$color-black} 25%, transparent);
+					border: 1px solid color-mix(in srgb, #{theme.$color-black} 50%, transparent);
+					padding: theme.$spacing-x1;
+					margin: 0 0 theme.$spacing-x2 0;
+				}
+				& > *, .details > p {
+					&:last-child {
+						margin-bottom: 0;
+					}
+				}
+				.info h2, .status p, .hints .list-unordered {
+					margin: 0;
+				}
+				.info {
+					gap: theme.$spacing-x2;
+					&:not(:has(.flawless-victory)) {						
+						align-items: center;
+					}
+					h2, .points {
+						min-width: 1px;
+					}
+					h2 {
+						flex: 0 1 auto;
+						font-size: functions.em(14px, 'rem');
+					}
+					.points {
+						flex: 1 1 0%;
+						justify-content: flex-end;
+						margin-left: auto;
+						text-align: right;
+					}
+				}
+				.hints {
+					.list-unordered > li {
+						margin: 0 0 calc(theme.$spacing-x1 / 2) 0;
+					}
+				}
+				.details {
+					& > p {
+						margin: 0 0 calc(theme.$spacing-x1 / 2) 0;
+					}
+				}
+			}
+			.tv-screen-bottom {
+				margin-top: auto;
+				.pixels {
+					--pixels-max-height: 150px;
+				}
 			}
 		}
-		.pixel-block {
-			height: 0;
-			line-height: 0;
-			padding-bottom: 100%;
+		.tv-controls {
+			&.tv-controls-bottom {
+				.toolbar-form .form, .toolbar-form .form .form-actions, .toolbar-actions {
+					gap: theme.$spacing-x1;
+				}
+				.toolbar-form .form .form-field, .toolbar-form .form .form-actions, .toolbar-actions .button {
+					min-width: 1px;
+				}
+				.toolbar-form .form .form-field, .toolbar-actions .button {
+					flex: 1 1 0%;
+				}
+				.toolbar-form {
+					.form {
+						.form-field {
+							margin: 0;
+						}
+						.form-actions {
+							flex: 0 1 auto;
+						}
+					}
+				}
+				.toolbar-actions {
+					margin: theme.$spacing-x1 0 0 0;
+				}
+			}
+			&.tv-controls-side {
+				.toolbar-actions {
+					flex-wrap: wrap;
+					gap: theme.$spacing-x1;
+					.button {
+						flex: 1 1 100%;
+					}
+					.actions-next, .actions-previous {
+						flex: 1 1 0%;
+					}
+				}
+			}
+		}
+	}
+	@include mixins.respond(theme.$breakpoint-sm) {
+		.round .container-tv .tv {
+			.tv-controls.tv-controls-bottom {
+				.toolbar-actions {
+					.actions-next, .actions-previous {
+						flex: 0 1 auto;
+					}
+				}
+			}
 		}
 	}
 
@@ -28,7 +154,7 @@
 
 	.settings {
 		.container-tv .tv {
-			.tv-screen, .tv-controls.tv-controls-side {
+			.tv-screen {
 				justify-content: center;
 			}
 			.tv-controls {
@@ -54,6 +180,11 @@
 	}
 	@include mixins.respond(theme.$breakpoint-sm) {
 		.settings .container-tv .tv {
+			.tv-screen {
+				.form-field .form-field-label {
+					width: 84px;
+				}
+			}
 			#settings-category-description {
 				min-height: 38px;
 				@include mixins.line-clamp(2);

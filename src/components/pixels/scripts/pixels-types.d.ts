@@ -38,6 +38,11 @@ type PixelFrame = PixelFrameAttributes & PixelDiv & PixelDivOmit;
 
 type PixelFrameButton = PixelFrameAttributes & PixelButton & PixelButtonOmit;
 
+type Pixels = {
+	className?: string;
+	values: string[][]; // columns of colors, top to bottom
+};
+
 type PixelTV = {
 	children: ReactNode;
 	className?: string;
@@ -49,5 +54,7 @@ type PixelTV = {
 export type PixelCircleProps = PixelCircle | PixelCircleButton;
 
 export type PixelFrameProps = PixelFrame | PixelFrameButton;
+
+export type PixelsProps = Pixels;
 
 export type PixelTVProps = PixelTV;

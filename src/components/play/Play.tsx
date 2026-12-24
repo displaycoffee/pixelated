@@ -7,6 +7,7 @@ import { getSettings } from '@/_core/scripts/queries';
 
 /* Components */
 import { PlayClient } from './PlayClient';
+import { Pixels } from '@/components/pixels/Pixels';
 
 export const Play = async () => {
 	// Get settings from the database (runs on the server, at build time since nothing here is per-request)
@@ -40,21 +41,7 @@ export const Gallery = async () => {
 									<div className="round-content row row-wrap row-spacing-20">
 										{question.values.map((value, valueIndex) => (
 											<div className="round-pixels column column-width-20" key={valueIndex}>
-												<div className="pixels">
-													<div className="row row-fit row-nowrap row-align-items-center row-justify-content-center row-spacing-10">
-														{value.map((pixels, pixelsIndex) => (
-															<div className="column" key={pixelsIndex}>
-																{pixels.map((pixel, pixelIndex) => (
-																	<div
-																		className="pixel-block"
-																		style={{ backgroundColor: pixel }}
-																		key={pixelIndex}
-																	></div>
-																))}
-															</div>
-														))}
-													</div>
-												</div>
+												<Pixels values={value} />
 											</div>
 										))}
 									</div>

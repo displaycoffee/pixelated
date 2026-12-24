@@ -30,7 +30,7 @@ type Button = {
 	label: string;
 	ref?: Ref<HTMLButtonElement>;
 	type?: 'button' | 'reset' | 'submit';
-	variant?: 'link' | 'primary' | 'secondary' | 'tertiary' | 'quaternary' | 'unstyled';
+	variant?: 'link' | 'primary' | 'secondary' | 'tertiary' | 'unstyled';
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'className' | 'style' | 'type' | 'variant'>;
 
 type ButtonLink = {
@@ -40,7 +40,7 @@ type ButtonLink = {
 	label: string;
 	ref?: Ref<HTMLAnchorElement>;
 	url: Route;
-	variant?: 'link' | 'primary' | 'secondary' | 'tertiary' | 'quaternary' | 'unstyled';
+	variant?: 'link' | 'primary' | 'secondary' | 'tertiary' | 'unstyled';
 } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'children' | 'className' | 'href' | 'variant'>;
 
 type ButtonScroll = Omit<Button, 'onClick' | 'type' | 'variant'> & {

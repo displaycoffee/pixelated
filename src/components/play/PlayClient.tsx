@@ -6,7 +6,7 @@ import { useActionState, useEffect, useRef, useState, useTransition } from 'reac
 import Link from 'next/link';
 
 /* Scripts */
-import type { GuessFormStateType, PlayClientProps, HUDProps, SettingsProps, StatusProps } from './scripts/play-types';
+import type { GuessFormStateType, PlayClientProps, SettingsProps, StatusProps } from './scripts/play-types';
 import { useRespond, useViewTransition } from '@displaycoffee/alexandria/hooks';
 import { checkGuess, getHint as getHintAction, startGame, submitScore as submitScoreAction } from './scripts/play-actions';
 import { usePlayContext } from './scripts/play-hooks';
@@ -19,7 +19,7 @@ import { Alert } from '@/components/alert/Alert';
 import { List } from '@/components/blocks/Blocks';
 import { Button, Form, FormActions, Input, Select } from '@/components/forms/Forms';
 import { Icon } from '@/components/icons/Icons';
-import { PixelTV } from '@/components/pixels/Pixels';
+import { Pixels, PixelTV } from '@/components/pixels/Pixels';
 
 export const PlayClient = (props: PlayClientProps) => {
 	const { settings } = props;
@@ -135,20 +135,6 @@ const GameOver = () => {
 	);
 };
 
-const HUD = (props: HUDProps) => {
-	const { showPoints = false, title } = props;
-
-	return (
-		<div className="container-compact">
-			<div className="round-hud">
-				<h2>{title}</h2>
-
-				{showPoints ? <Points /> : null}
-			</div>
-		</div>
-	);
-};
-
 const Points = () => {
 	const { game } = usePlayContext();
 	const { current, rounds } = game;
@@ -157,11 +143,14 @@ const Points = () => {
 	const total = playUtils.getTotalPoints(rounds);
 
 	return (
-		<div className="points">
+		<div className="points flex flex-wrap">
 			{current.phase != 'game over' ? (
-				<p>
-					<strong>Current:</strong> {currentRound.points}
-				</p>
+				<>
+					<p>
+						<strong>Current:</strong> {currentRound.points}
+					</p>
+					<span aria-hidden="true">&bull;</span>
+				</>
 			) : null}
 
 			<p>
@@ -177,6 +166,7 @@ const Round = () => {
 	const { dispatch, game } = usePlayContext();
 	const { current, rounds } = game;
 	const roundTitle = `Round ${playUtils.getRoundNumber(current.round)}`;
+	const isSmallUp = useRespond(context.theme.breakpoints.sm);
 	const isDesktop = useRespond(context.theme.breakpoints.md);
 	const currentRound = rounds[`${current.round}`];
 
@@ -263,15 +253,11 @@ const Round = () => {
 	const [showAnswer, setShowAnswer] = useState(false);
 	const [showCharacters, setShowCharacters] = useState(false);
 
-	// Configurations for pagination
+	// Configurations for toolbar actions
 	const handleTransition = useViewTransition();
 	const isFinal = current.round == 'round5';
 	const hasPrevious = current.round != 'round1';
 	const hasNext = status != 'pending';
-	const previousLabel = 'Previous';
-	const previousAriaLabel = 'Previous';
-	const nextLabel = isFinal ? 'Game End' : 'Next';
-	const nextAriaLabel = nextLabel;
 
 	// Next reference and effect to handle focus when a guess is submitted
 	const nextRef = useRef<HTMLButtonElement>(null);
@@ -289,23 +275,35 @@ const Round = () => {
 		dispatch({ type: 'game_reset' });
 	};
 
+	// Toolbar button and input content
+	const guessLabel = isPending ? 'Loading...' : 'Guess';
+	const inputLabel = 'Guess the title';
+	const nextLabel = isFinal ? 'Game End' : 'Next';
+
+	// Toolbar button labels: the short label shows from the small breakpoint up, and the long one on desktop or when the label is hidden
+	// Note: Button uses a hidden label as the aria-label, so icon-only buttons still get the long label as their name
+	const getToolbarLabel = (short: string, long = short, alwaysHide = false) => {
+		const hideLabel = alwaysHide || !isSmallUp;
+		return { hideLabel, label: hideLabel || isDesktop ? long : short };
+	};
+
 	// toolbar-form component
 	const toolbarForm = (
 		<div className="toolbar toolbar-form">
 			<Form className={'flex flex-nowrap flex-align-items-center'} action={formAction}>
 				<Input
-					hasClose={true}
+					label={inputLabel}
 					hideLabel={true}
+					placeholder={`${inputLabel}.`}
+					hasClose={true}
 					id={`guess-${current.round}`}
-					label={'Guess'}
 					name={'guess'}
-					placeholder={'Guess the pixels.'}
 					disabled={status != 'pending'}
 					ref={guessRef}
 				/>
 				<FormActions>
 					<Button
-						label={isPending ? 'Loading...' : 'Guess'}
+						{...getToolbarLabel(guessLabel)}
 						className={'guess-submit'}
 						type={'submit'}
 						variant={'secondary'}
@@ -313,7 +311,7 @@ const Round = () => {
 					>
 						<Icon name={'lightbulb'} />
 					</Button>
-					<Button label={'Reset'} variant={'quaternary'} onClick={(e) => handleTransition(e, () => resetGame())}>
+					<Button {...getToolbarLabel('New Game')} variant={'tertiary'} onClick={(e) => handleTransition(e, () => resetGame())}>
 						<Icon name={'refresh'} />
 					</Button>
 				</FormActions>
@@ -323,62 +321,48 @@ const Round = () => {
 
 	// toolbar-actions component
 	const toolbarActions = (
-		<div className="toolbar toolbar-actions">
-			<div className="row row-auto row-nowrap row-align-items-center row-justify-content-center row-spacing-10">
-				<div className="column">
-					<Button
-						label={'Get Hint'}
-						className={'actions-get-hint'}
-						onClick={() => getHint()}
-						disabled={!hasHints || isHintPending || status != 'pending'}
-					>
-						<Icon name={'search'} />
-					</Button>
-				</div>
-				<div className="column">
-					<Button
-						label={'Get Answer'}
-						className={'actions-get-answer'}
-						onClick={() => setShowAnswer(true)}
-						disabled={showAnswer || status == 'pending'}
-					>
-						<Icon name={'sparkles'} />
-					</Button>
-				</div>
-				<div className="column">
-					<Button
-						label={'Get Characters'}
-						className={'actions-get-characters'}
-						onClick={() => setShowCharacters(true)}
-						disabled={showCharacters || status == 'pending'}
-					>
-						<Icon name={'users'} />
-					</Button>
-				</div>
-				<div className="column">
-					<Button
-						label={previousLabel}
-						aria-label={previousAriaLabel}
-						className={'pagination-previous'}
-						onClick={(e) => handleTransition(e, () => goToRound('previous'))}
-						disabled={!hasPrevious}
-					>
-						<Icon name={'angle-left'} />
-					</Button>
-				</div>
-				<div className="column">
-					<Button
-						label={nextLabel}
-						aria-label={nextAriaLabel}
-						className={'pagination-next'}
-						onClick={(e) => handleTransition(e, () => goToRound('next'))}
-						disabled={!hasNext}
-						ref={nextRef}
-					>
-						<Icon name={'angle-right'} />
-					</Button>
-				</div>
-			</div>
+		<div className="toolbar toolbar-actions flex flex-nowrap">
+			<Button
+				{...getToolbarLabel('Hint', 'Get Hint')}
+				className={'actions-get-hint'}
+				onClick={() => getHint()}
+				disabled={!hasHints || isHintPending || status != 'pending'}
+			>
+				<Icon name={'search'} />
+			</Button>
+			<Button
+				{...getToolbarLabel('Answer', 'Get Answer')}
+				className={'actions-get-answer'}
+				onClick={() => setShowAnswer(true)}
+				disabled={showAnswer || status == 'pending'}
+			>
+				<Icon name={'sparkles'} />
+			</Button>
+			<Button
+				{...getToolbarLabel('Characters', 'Get Characters')}
+				className={'actions-get-characters'}
+				onClick={() => setShowCharacters(true)}
+				disabled={showCharacters || status == 'pending'}
+			>
+				<Icon name={'users'} />
+			</Button>
+			<Button
+				{...getToolbarLabel('Previous', 'Previous', true)}
+				className={'actions-previous'}
+				onClick={(e) => handleTransition(e, () => goToRound('previous'))}
+				disabled={!hasPrevious}
+			>
+				<Icon name={'angle-left'} />
+			</Button>
+			<Button
+				{...getToolbarLabel(nextLabel, nextLabel, true)}
+				className={'actions-next'}
+				onClick={(e) => handleTransition(e, () => goToRound('next'))}
+				disabled={!hasNext}
+				ref={nextRef}
+			>
+				<Icon name={'angle-right'} />
+			</Button>
 		</div>
 	);
 
@@ -393,60 +377,55 @@ const Round = () => {
 
 	return (
 		<div className={`round ${current.round}`}>
-			<HUD showPoints={true} title={roundTitle} />
-
 			<PixelTV controlsBottom={controlsBottom} controlsSide={controlsSide}>
-				{status == 'pending' ? (
-					<>
-						{state.result == 'incorrect' || state.result == 'close' ? <Status status={state.result} /> : null}
-						{state.error ? <Status status={'error'} message={`😵 ${state.error}`} /> : null}
-						{hintError ? <Status status={'error'} message={`😵 ${hintError}`} /> : null}
-					</>
-				) : (
-					<Status status={status} />
-				)}
-
-				{status != 'pending' && (showAnswer || showCharacters) ? (
-					<div className="details">
-						{showAnswer && (
-							<p>
-								<strong>Title:</strong> {title}
-							</p>
-						)}
-
-						{showCharacters && (
-							<p>
-								<strong>Characters:</strong> {characters}
-							</p>
-						)}
+				<div className="tv-screen-top">
+					<div className="info flex flex-nowrap">
+						<h2>{roundTitle}</h2>
+						<Points />
 					</div>
-				) : null}
 
-				{hints.length !== 0 ? (
-					<div className="hints">
-						<List>
-							{hints.map((hint) => (
-								<li key={hint}>{hint}</li>
-							))}
-						</List>
-					</div>
-				) : null}
+					{status == 'pending' ? (
+						<>
+							{state.result == 'incorrect' || state.result == 'close' ? <Status status={state.result} /> : null}
+							{state.error ? <Status status={'error'} message={`😵 ${state.error}`} /> : null}
+							{hintError ? <Status status={'error'} message={`😵 ${hintError}`} /> : null}
+
+							{hints.length !== 0 ? (
+								<div className="hints">
+									<List>
+										{hints.map((hint) => (
+											<li key={hint}>{hint}</li>
+										))}
+									</List>
+								</div>
+							) : null}
+						</>
+					) : (
+						<>
+							<Status status={status} />
+
+							{showAnswer || showCharacters ? (
+								<div className="details">
+									{showAnswer && (
+										<p>
+											<strong>Title:</strong> {title}
+										</p>
+									)}
+
+									{showCharacters && (
+										<p>
+											<strong>Characters:</strong> {characters}
+										</p>
+									)}
+								</div>
+							) : null}
+						</>
+					)}
+				</div>
 
 				{pixels.length !== 0 ? (
-					<div className="pixels">
-						<div className="row row-fit row-nowrap row-align-items-center row-justify-content-center row-spacing-10">
-							{pixels.map((pixel, index) => {
-								return (
-									<div className="column" key={`${current.round}-${index}`}>
-										{pixel.map((color, colorIndex) => {
-											return (
-												<div className="pixel-block" style={{ backgroundColor: color }} key={`${color}-${colorIndex}`}></div>
-											);
-										})}
-									</div>
-								);
-							})}
-						</div>
+					<div className="tv-screen-bottom">
+						<Pixels values={pixels} />
 					</div>
 				) : null}
 			</PixelTV>
@@ -528,9 +507,9 @@ const Settings = (props: SettingsProps) => {
 	// Note: Settings is in the server HTML, where the screen width isn't known, so CSS avoids the layout switching after load (the button has no state of its own, so rendering it twice is fine)
 	return (
 		<div className="settings">
-			<HUD title={'Choose settings'} />
-
 			<PixelTV controlsBottom={toolbarForm} controlsSide={toolbarForm}>
+				<h2 className="h4">Choose settings</h2>
+
 				{state.error ? <Alert>{state.error}</Alert> : null}
 
 				<Form id={formId} action={formAction}>

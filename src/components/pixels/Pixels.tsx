@@ -2,7 +2,7 @@
 import './styles/pixels.scss';
 
 /* Scripts */
-import type { PixelCircleProps, PixelFrameProps, PixelTVProps } from './scripts/pixels-types';
+import type { PixelCircleProps, PixelFrameProps, PixelsProps, PixelTVProps } from './scripts/pixels-types';
 
 export const PixelCircle = (props: PixelCircleProps) => {
 	const { children, className: propClassName, size = 4, tag = 'div', thickness = 1, ...rest } = props;
@@ -27,6 +27,33 @@ export const PixelFrame = (props: PixelFrameProps) => {
 		<Tag className={className} style={{ '--pixel-size': `${size}px` }} {...rest}>
 			{children}
 		</Tag>
+	);
+};
+
+export const Pixels = (props: PixelsProps) => {
+	const { className: propClassName, values } = props;
+	const classes = 'pixels';
+	const className = propClassName ? `${propClassName} ${classes}` : classes;
+
+	// Grid size, for the max height in pixels.scss (columns over rows is the grid's shape)
+	const columns = values.length;
+	const rows = Math.max(0, ...values.map((column) => column.length));
+
+	// Nothing to draw without colors
+	if (columns === 0 || rows === 0) return null;
+
+	return (
+		<div className={className} style={{ '--pixel-columns': columns, '--pixel-rows': rows }}>
+			<div className="pixels-grid">
+				{values.map((column, columnIndex) => (
+					<div className="pixels-column" key={columnIndex}>
+						{column.map((color, colorIndex) => (
+							<div className="pixel-block" style={{ backgroundColor: color }} key={colorIndex}></div>
+						))}
+					</div>
+				))}
+			</div>
+		</div>
 	);
 };
 

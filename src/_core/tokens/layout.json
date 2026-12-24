@@ -5,7 +5,7 @@
 	},
 	"compact": {
 		"$type": "dimension",
-		"width": { "$value": "650px" }
+		"width": { "$value": "675px" }
 	},
 	"spacing": {
 		"$type": "dimension",

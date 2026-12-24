@@ -1,6 +1,6 @@
 {
 	"breakpoint": {
-		"sm": "541px",
+		"sm": "561px",
 		"md": "768px",
 		"lg": "992px",
 		"xl": "1200px",
@@ -29,18 +29,12 @@
 		"button-secondary-bg-hover": "#417347",
 		"button-secondary-border-hover": false,
 		"button-secondary-body-hover": "#f5f5f5",
-		"button-tertiary-bg": "#688bcc",
-		"button-tertiary-border": "#3c5f9f",
+		"button-tertiary-bg": "#cc6868",
+		"button-tertiary-border": "#9f3c3c",
 		"button-tertiary-body": "#1a1a1a",
-		"button-tertiary-bg-hover": "#3c5f9f",
+		"button-tertiary-bg-hover": "#9f3c3c",
 		"button-tertiary-border-hover": false,
 		"button-tertiary-body-hover": "#f5f5f5",
-		"button-quaternary-bg": "#cc6868",
-		"button-quaternary-border": "#9f3c3c",
-		"button-quaternary-body": "#1a1a1a",
-		"button-quaternary-bg-hover": "#9f3c3c",
-		"button-quaternary-border-hover": false,
-		"button-quaternary-body-hover": "#f5f5f5",
 		"error-bg": "#fee3e1",
 		"error-border": "#cf0902",
 		"focus": "#666666",
@@ -111,7 +105,7 @@
 		"width": "1600px"
 	},
 	"compact": {
-		"width": "650px"
+		"width": "675px"
 	},
 	"spacing": {
 		"x1": "5px",

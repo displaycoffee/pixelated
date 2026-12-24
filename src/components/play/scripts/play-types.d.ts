@@ -83,11 +83,6 @@ type Hints = {
 	points: number;
 };
 
-type HUD = {
-	showPoints?: boolean;
-	title: string;
-};
-
 type PixelRow = {
 	colors: string[][];
 	hex_map: HexMap | null;
@@ -184,8 +179,6 @@ export type SubmitScoreType = SubmitScore;
 export type SubmitScoreRowType = SubmitScoreRow;
 
 /* Export prop types */
-export type HUDProps = HUD;
-
 export type PlayClientProps = PlayClient;
 
 export type PlayContextProps = PlayContext;
