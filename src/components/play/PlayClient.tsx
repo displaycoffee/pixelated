@@ -19,7 +19,7 @@ import { Alert } from '@/components/alert/Alert';
 import { List } from '@/components/blocks/Blocks';
 import { Button, Form, FormActions, Input, Select } from '@/components/forms/Forms';
 import { Icon } from '@/components/icons/Icons';
-import { Pixels, PixelTV } from '@/components/pixels/Pixels';
+import { PixelFrame, Pixels, PixelTV } from '@/components/pixels/Pixels';
 
 export const PlayClient = (props: PlayClientProps) => {
 	const { settings } = props;
@@ -38,7 +38,7 @@ const PlaySwitch = (props: PlayClientProps) => {
 	// One screen per phase (typed by the keys, so a missing phase is a type error)
 	const screens = {
 		settings: <Settings settings={settings} />,
-		playing: <Round key={game.current.round} />,
+		playing: <Level key={game.current.level} />,
 		'game over': <GameOver />,
 	};
 
@@ -135,44 +135,22 @@ const GameOver = () => {
 	);
 };
 
-const Points = () => {
-	const { game } = usePlayContext();
-	const { current, rounds } = game;
-	const currentRound = rounds[`${current.round}`];
-	const isFinal = current.round == 'round5';
-	const total = playUtils.getTotalPoints(rounds);
-
-	return (
-		<div className="points flex flex-wrap">
-			{current.phase != 'game over' ? (
-				<>
-					<p>
-						<strong>Current:</strong> {currentRound.points}
-					</p>
-					<span aria-hidden="true">&bull;</span>
-				</>
-			) : null}
-
-			<p>
-				<strong>Total:</strong> {total}
-			</p>
-
-			{isFinal && total == 500 ? <p className="flawless-victory">Flawless Victory</p> : null}
-		</div>
-	);
-};
-
-const Round = () => {
+const Level = () => {
 	const { dispatch, game } = usePlayContext();
-	const { current, rounds } = game;
-	const roundTitle = `Round ${playUtils.getRoundNumber(current.round)}`;
+	const { current, levels } = game;
+	const levelTitle = `Level ${playUtils.getLevelNumber(current.level)}`;
 	const isSmallUp = useRespond(context.theme.breakpoints.sm);
 	const isDesktop = useRespond(context.theme.breakpoints.md);
-	const currentRound = rounds[`${current.round}`];
+	const currentLevel = levels[`${current.level}`];
 
-	// Variables for the current round
-	const { characters, hints, status, title } = currentRound;
-	const pixels = currentRound.values;
+	// Variables for the current level
+	const { characters, hints, status, title } = currentLevel;
+	const pixels = currentLevel.values;
+
+	// Determine when to show answers, characters, or overlay
+	const [showAnswer, setShowAnswer] = useState(false);
+	const [showCharacters, setShowCharacters] = useState(false);
+	const [showOverlay, setShowOverlay] = useState(false);
 
 	// Configurations for hints
 	const [hintError, setHintError] = useState('');
@@ -189,10 +167,10 @@ const Round = () => {
 
 		startHintTransition(async () => {
 			try {
-				// Get hint from current round
-				const hintData = await getHintAction(playUtils.getRoundNumber(current.round));
+				// Get hint from current level
+				const hintData = await getHintAction(playUtils.getLevelNumber(current.level));
 
-				// Show errors a player can run into (expired game or finished round)
+				// Show errors a player can run into (expired game or finished level)
 				if ('error' in hintData) {
 					setHintError(hintData.error);
 					return;
@@ -221,18 +199,28 @@ const Round = () => {
 			const comparableGuess = guess.trim().toLowerCase();
 			if (comparableGuess === lastGuess) return previousState;
 
-			try {
-				// Check guess from user input and current round
-				const answerData = await checkGuess(guess, playUtils.getRoundNumber(current.round));
+			// Additionally reset overlay if opened
+			if (showOverlay) setShowOverlay(false);
 
-				// Show errors a player can run into (expired game, finished round, empty guess)
+			try {
+				// Check guess from user input and current level
+				const answerData = await checkGuess(guess, playUtils.getLevelNumber(current.level));
+
+				// Show errors a player can run into (expired game, finished level, empty guess)
 				if ('error' in answerData) return { error: answerData.error, success: false };
 
-				// Update the round with the saved guesses, status, and points
+				// Update the level with the saved guesses, status, and points
 				setLastGuess(comparableGuess);
 				dispatch({ type: 'answer_received', answer: answerData });
 
-				// Return success state and show the result message for a miss (a correct guess finishes the round, which shows its own status)
+				// Show tv-screen overlay with status
+				// Then hide it on a timeout
+				setShowOverlay(true);
+				setTimeout(() => {
+					setShowOverlay(false);
+				}, 5000);
+
+				// Return success state and show the result message for a miss (a correct guess finishes the level, which shows its own status)
 				return { error: null, success: true, ...(answerData.result !== 'correct' && { result: answerData.result }) };
 			} catch (error) {
 				// Return error state
@@ -243,20 +231,16 @@ const Round = () => {
 		{ error: null, success: false },
 	);
 
-	// Focus the guess field when a round starts
-	// Round remounts each round (it's keyed by round in PlaySwitch)
+	// Focus the guess field when a level starts
+	// Level remounts each level (it's keyed by level in PlaySwitch)
 	useEffect(() => {
 		guessRef.current?.focus();
 	}, []);
 
-	// Determine when to show answers or characters
-	const [showAnswer, setShowAnswer] = useState(false);
-	const [showCharacters, setShowCharacters] = useState(false);
-
 	// Configurations for toolbar actions
 	const handleTransition = useViewTransition();
-	const isFinal = current.round == 'round5';
-	const hasPrevious = current.round != 'round1';
+	const isFinal = current.level == 'level5';
+	const hasPrevious = current.level != 'level1';
 	const hasNext = status != 'pending';
 
 	// Next reference and effect to handle focus when a guess is submitted
@@ -265,9 +249,9 @@ const Round = () => {
 		if (status != 'pending') nextRef.current?.focus();
 	}, [status]);
 
-	// Navigation to round
-	const goToRound = (direction: 'previous' | 'next') => {
-		dispatch({ type: 'round_changed', direction });
+	// Navigation to level
+	const goToLevel = (direction: 'previous' | 'next') => {
+		dispatch({ type: 'level_changed', direction });
 	};
 
 	// Reset game
@@ -296,7 +280,7 @@ const Round = () => {
 					hideLabel={true}
 					placeholder={`${inputLabel}.`}
 					hasClose={true}
-					id={`guess-${current.round}`}
+					id={`guess-${current.level}`}
 					name={'guess'}
 					disabled={status != 'pending'}
 					ref={guessRef}
@@ -347,9 +331,18 @@ const Round = () => {
 				<Icon name={'users'} />
 			</Button>
 			<Button
+				{...getToolbarLabel('Scene', 'Change Scene')}
+				className={'actions-change-scene'}
+				onClick={() => {
+					return null;
+				}}
+			>
+				<Icon name={'retro-camera'} />
+			</Button>
+			<Button
 				{...getToolbarLabel('Previous', 'Previous', true)}
 				className={'actions-previous'}
-				onClick={(e) => handleTransition(e, () => goToRound('previous'))}
+				onClick={(e) => handleTransition(e, () => goToLevel('previous'))}
 				disabled={!hasPrevious}
 			>
 				<Icon name={'angle-left'} />
@@ -357,7 +350,7 @@ const Round = () => {
 			<Button
 				{...getToolbarLabel(nextLabel, nextLabel, true)}
 				className={'actions-next'}
-				onClick={(e) => handleTransition(e, () => goToRound('next'))}
+				onClick={(e) => handleTransition(e, () => goToLevel('next'))}
 				disabled={!hasNext}
 				ref={nextRef}
 			>
@@ -376,59 +369,83 @@ const Round = () => {
 	const controlsSide = isDesktop ? toolbarActions : null;
 
 	return (
-		<div className={`round ${current.round}`}>
+		<div className={`level ${current.level}`}>
 			<PixelTV controlsBottom={controlsBottom} controlsSide={controlsSide}>
-				<div className="tv-screen-top">
-					<div className="info flex flex-nowrap">
-						<h2>{roundTitle}</h2>
+				<div className="tv-screen-section tv-screen-top">
+					<div className="info flex flex-wrap">
+						<h2>{levelTitle}</h2>
 						<Points />
 					</div>
 
 					{status == 'pending' ? (
-						<>
-							{state.result == 'incorrect' || state.result == 'close' ? <Status status={state.result} /> : null}
-							{state.error ? <Status status={'error'} message={`😵 ${state.error}`} /> : null}
-							{hintError ? <Status status={'error'} message={`😵 ${hintError}`} /> : null}
-
-							{hints.length !== 0 ? (
-								<div className="hints">
-									<List>
-										{hints.map((hint) => (
-											<li key={hint}>{hint}</li>
-										))}
-									</List>
-								</div>
-							) : null}
-						</>
-					) : (
-						<>
-							<Status status={status} />
-
-							{showAnswer || showCharacters ? (
-								<div className="details">
-									{showAnswer && (
-										<p>
-											<strong>Title:</strong> {title}
-										</p>
-									)}
-
-									{showCharacters && (
-										<p>
-											<strong>Characters:</strong> {characters}
-										</p>
-									)}
-								</div>
-							) : null}
-						</>
-					)}
+						hints.length !== 0 ? (
+							<div className="hints">
+								<List>
+									{hints.map((hint) => (
+										<li key={hint}>{hint}</li>
+									))}
+								</List>
+							</div>
+						) : null
+					) : showAnswer || showCharacters ? (
+						<div className="details">
+							{showAnswer && (
+								<p>
+									<strong>Title:</strong> {title}
+								</p>
+							)}
+							{showCharacters && (
+								<p>
+									<strong>Characters:</strong> {characters}
+								</p>
+							)}
+						</div>
+					) : null}
 				</div>
 
-				{pixels.length !== 0 ? (
-					<div className="tv-screen-bottom">
-						<Pixels values={pixels} />
-					</div>
-				) : null}
+				<div className="tv-screen-section tv-screen-bottom">{pixels.length !== 0 ? <Pixels values={pixels} /> : null}</div>
+
+				<div className={`tv-screen-section tv-screen-overlay${showOverlay || status != 'pending' ? ' tv-screen-overlay-active' : ''}`}>
+					<PixelFrame size={2}>
+						{status == 'pending' ? (
+							<>
+								{state.result == 'incorrect' || state.result == 'close' ? <Status status={state.result} /> : null}
+								{state.error ? <Status status={'error'} message={`😵 ${state.error}`} /> : null}
+								{hintError ? <Status status={'error'} message={`😵 ${hintError}`} /> : null}
+							</>
+						) : (
+							<Status status={status} />
+						)}
+					</PixelFrame>
+				</div>
 			</PixelTV>
+		</div>
+	);
+};
+
+const Points = () => {
+	const { game } = usePlayContext();
+	const { current, levels } = game;
+	const currentLevel = levels[`${current.level}`];
+	const isFinal = current.level == 'level5';
+	const total = playUtils.getTotalPoints(levels);
+
+	return (
+		<div className="points flex flex-wrap">
+			{current.phase != 'game over' ? (
+				<>
+					<p>
+						<strong>Current:</strong> {currentLevel.points}
+					</p>
+					<span aria-hidden="true">&bull;</span>
+				</>
+			) : null}
+
+			<p>
+				<strong>Total:</strong> {total}
+			</p>
+
+			{isFinal && total == 500 ? <p className="flawless-victory">Flawless Victory</p> : null}
 		</div>
 	);
 };
@@ -473,8 +490,8 @@ const Settings = (props: SettingsProps) => {
 				// Set game data from the selected category handle and difficulty level
 				const gameData = await startGame(selected.category.handle, selected.difficulty.id);
 
-				// Update game settings and questions (this also starts round 1)
-				dispatch({ type: 'settings_submitted', settings: selected, rounds: gameData });
+				// Update game settings and questions (this also starts level 1)
+				dispatch({ type: 'settings_submitted', settings: selected, levels: gameData });
 
 				// Return success state
 				return { error: null, success: true };

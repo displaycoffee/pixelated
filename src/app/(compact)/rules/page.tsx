@@ -44,9 +44,9 @@ export default async function Rules() {
 						startText
 					)}
 				</li>
-				<li>There are five rounds and each round is randomly generated.</li>
-				<li>In each round, you will have three guesses and three hints to complete the round.</li>
-				<li>You can log your score once "Round 5" is complete.</li>
+				<li>There are five levels and each level is randomly generated.</li>
+				<li>In each level, you will have three guesses and three hints to complete the level.</li>
+				<li>You can log your score once "Level 5" is complete.</li>
 			</List>
 
 			<h3>Scoring</h3>
@@ -56,7 +56,7 @@ export default async function Rules() {
 					Each wrong or close guess is <strong>minus 10 points</strong>.
 				</li>
 				<li>
-					Each hint is <strong>minus 10 points</strong>. You'll get the same type of hint for each round:
+					Each hint is <strong>minus 10 points</strong>. You'll get the same type of hint for each level:
 					<List>
 						<li>
 							<strong>Hint 1:</strong> The first letter of each character's name.
@@ -70,11 +70,11 @@ export default async function Rules() {
 					</List>
 				</li>
 				<li>
-					Therefore, if you use three hints and two guesses and complete the round on the third guess, you have <strong>50 points</strong>{' '}
-					for the round.
+					Therefore, if you use three hints and two guesses and complete the level on the third guess, you have <strong>50 points</strong>{' '}
+					for the level.
 				</li>
 				<li>
-					If you aren't able to guess correctly, it's <strong>0 points</strong> for that round.
+					If you aren't able to guess correctly, it's <strong>0 points</strong> for that level.
 				</li>
 			</List>
 
@@ -82,7 +82,7 @@ export default async function Rules() {
 
 			<List variant={'ol'}>
 				<li>
-					Each round you will have five characters generated. The pixel blocks rendered are not to the scale of a character's height.
+					Each level you will have five characters generated. The pixel blocks rendered are not to the scale of a character's height.
 					Meaning, all characters will be rendered the same height. The topmost block can be thought of as the character's hat or hair,
 					while the bottom block would be pants or shoes. The characters displayed are usually going to be five main characters from the
 					category, however, some will be secondary or supporting.

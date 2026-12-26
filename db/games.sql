@@ -1,4 +1,4 @@
-drop table if exists game_rounds;
+drop table if exists game_levels;
 drop table if exists games;
 
 create table games (
@@ -13,15 +13,15 @@ create table games (
   check ((initials is null) = (points is null) and (points is null) = (submitted_at is null))
 );
 
-create table game_rounds (
+create table game_levels (
   game_id     uuid not null,
-  round       integer not null check (round between 1 and 5),
+  level       integer not null check (level between 1 and 5),
   question_id integer not null check (question_id > 0),
   guesses     integer not null default 0 check (guesses between 0 and 3),
   hints       integer not null default 0 check (hints between 0 and 3),
   status      text not null default 'pending' check (status in ('pending', 'complete', 'failed')),
   points      integer not null default 100 check (points between 0 and 100),
-  primary key (game_id, round),
+  primary key (game_id, level),
   foreign key (game_id) references games on delete cascade
 );
 

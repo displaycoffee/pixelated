@@ -2,15 +2,15 @@
 import type { GameType, HexMapType } from './play-types';
 
 export const playUtils = {
-	getRoundNumber: (value: string) => {
-		// Get number back from round text, i.e. "round1" returns 1
-		return Number(value.replace('round', ''));
+	getLevelNumber: (value: string) => {
+		// Get number back from level text, i.e. "level1" returns 1
+		return Number(value.replace('level', ''));
 	},
-	getTotalPoints: (rounds: GameType['rounds']) => {
-		// Add up the points of finished rounds (the points come from the server, so this is the saved score)
-		return Object.values(rounds)
-			.filter((round) => round.status !== 'pending')
-			.reduce((total, round) => total + round.points, 0);
+	getTotalPoints: (levels: GameType['levels']) => {
+		// Add up the points of finished levels (the points come from the server, so this is the saved score)
+		return Object.values(levels)
+			.filter((level) => level.status !== 'pending')
+			.reduce((total, level) => total + level.points, 0);
 	},
 	normalize: (value: string) => {
 		// Normalize strings for matching (replace & with 'and', strip special characters, trim, lowercase)

@@ -8,8 +8,8 @@
 
 	// Style block
 
-	.round-gallery {
-		.round-content {
+	.level-gallery {
+		.level-content {
 			align-items: flex-end;
 		}
 	}
@@ -20,7 +20,7 @@
 	// Style block
 	
 	.points {
-		gap: calc(theme.$spacing-x1 / 2) theme.$spacing-x2;
+		gap: theme.$spacing-x2;
 		& > p, & > span {
 			min-width: 1px;
 			flex: 0 1 auto;
@@ -31,14 +31,16 @@
 		}
 	}
 
-//// PLAY - ROUND
+//// PLAY - LEVEL
 //// --------------------------------------------------------------------------
 
 	// Style block
 
-	.round .container-tv .tv {
+	.level .container-tv .tv {
 		.tv-screen {
-			.tv-screen-top, .tv-screen-bottom {
+			position: relative;
+			overflow: hidden;
+			.tv-screen-section {
 				flex: 0 1 auto;
 				min-width: 1px;
 				min-height: 1px;
@@ -56,26 +58,20 @@
 						margin-bottom: 0;
 					}
 				}
-				.info h2, .status p, .hints .list-unordered {
+				.info h2, .hints .list-unordered {
 					margin: 0;
 				}
 				.info {
-					gap: theme.$spacing-x2;
-					&:not(:has(.flawless-victory)) {						
-						align-items: center;
+					&, .points {
+						gap: calc(theme.$spacing-x1 / 2) theme.$spacing-x2;
 					}
 					h2, .points {
+						flex: 1 1 100%;
 						min-width: 1px;
 					}
 					h2 {
-						flex: 0 1 auto;
 						font-size: functions.em(14px, 'rem');
-					}
-					.points {
-						flex: 1 1 0%;
-						justify-content: flex-end;
-						margin-left: auto;
-						text-align: right;
+						line-height: 1.290;
 					}
 				}
 				.hints {
@@ -93,6 +89,30 @@
 				margin-top: auto;
 				.pixels {
 					--pixels-max-height: 150px;
+				}
+			}
+			.tv-screen-overlay {
+				@include mixins.position($bottom: -50px, $left: theme.$spacing-x4, $right: theme.$spacing-x4);
+				margin: 0 auto;
+				text-align: center;
+				transition: bottom theme.$duration-slow ease-out;
+				&.tv-screen-overlay-active {
+					bottom: 0;
+				}
+				.pixel-frame {
+					display: inline-block;
+					min-height: 36px;
+					padding: theme.$spacing-x2 theme.$spacing-x2 (theme.$spacing-x2 + 2) theme.$spacing-x2;
+					&:before {
+						--pixel-fill: #202020;
+					}
+					&:after {
+						background-color: #202020;
+					}
+					.status p {
+						margin: 0;
+						line-height: 1;
+					}
 				}
 			}
 		}
@@ -135,10 +155,50 @@
 			}
 		}
 	}
+	@include mixins.respond(theme.$breakpoint-xs) {
+		.level .container-tv .tv {
+			.tv-screen {
+				.tv-screen-top {
+					.info {
+						flex-flow: nowrap;
+						&:not(:has(.flawless-victory)) {
+							align-items: center;
+						}
+						h2 {
+							flex: 0 1 auto;
+						}
+						.points {
+							flex: 1 1 0%;
+							justify-content: flex-end;
+							margin-left: auto;
+							text-align: right;
+						}
+					}
+				}
+			}
+		}
+	}
 	@include mixins.respond(theme.$breakpoint-sm) {
-		.round .container-tv .tv {
+		.level .container-tv .tv {
 			.tv-controls.tv-controls-bottom {
 				.toolbar-actions {
+					.button {
+						flex: 1 1 auto;
+					}
+					.actions-next, .actions-previous {
+						flex: 0 1 auto;
+					}
+				}
+			}
+		}
+	}
+	@include mixins.respond(theme.$breakpoint-md) {
+		.level .container-tv .tv {
+			.tv-controls.tv-controls-bottom {
+				.toolbar-actions {
+					.button {
+						flex: 1 1 0%;
+					}
 					.actions-next, .actions-previous {
 						flex: 0 1 auto;
 					}
@@ -168,7 +228,7 @@
 		}
 	}
 
-	// Both control panels are rendered, so hide the Play button that doesn't match the screen size (the same breakpoint as useRespond in the rounds)
+	// Both control panels are rendered, so hide the Play button that doesn't match the screen size (the same breakpoint as useRespond in the levels)
 	// Note: display: none also takes the hidden Play button out of the tab order and away from screen readers
 	// Note: the selectors are long to outrank the TV's own display: flex on the side panel in pixels.scss
 	@include mixins.respond(theme.$breakpoint-md - 0.02px, 'max-width') {
@@ -193,7 +253,7 @@
 	}	
 	@include mixins.respond(theme.$breakpoint-md) {
 		.settings .container-tv .tv {
-			// Keep the bottom panel itself, so the TV is the same size as in the rounds, but hide its Play button
+			// Keep the bottom panel itself, so the TV is the same size as in the levels, but hide its Play button
 			.tv-controls.tv-controls-bottom > * {
 				display: none;
 			}

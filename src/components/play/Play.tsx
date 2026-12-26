@@ -26,21 +26,21 @@ export const Gallery = async () => {
 
 	return (
 		<div className="play margin-trim">
-			<div className="round round1">
+			<div className="level level1">
 				{galleries.map((gallery) => {
 					return (
-						<div className="round-gallery" key={gallery.handle}>
+						<div className="level-gallery" key={gallery.handle}>
 							<h2>{gallery.category}</h2>
 
 							{gallery.questions.map((question) => (
-								<div className="round-question" key={`${gallery.handle}-${question.id}`}>
-									<div className="round-header">
+								<div className="level-question" key={`${gallery.handle}-${question.id}`}>
+									<div className="level-header">
 										<h3>{question.id}</h3>
 									</div>
 
-									<div className="round-content row row-wrap row-spacing-20">
+									<div className="level-content row row-wrap row-spacing-20">
 										{question.values.map((value, valueIndex) => (
-											<div className="round-pixels column column-width-20" key={valueIndex}>
+											<div className="level-pixels column column-width-20" key={valueIndex}>
 												<Pixels values={value} />
 											</div>
 										))}

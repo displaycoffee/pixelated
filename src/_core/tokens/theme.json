@@ -1,6 +1,7 @@
 {
 	"breakpoint": {
-		"sm": "561px",
+		"xs": "425px",
+		"sm": "575px",
 		"md": "768px",
 		"lg": "992px",
 		"xl": "1200px",

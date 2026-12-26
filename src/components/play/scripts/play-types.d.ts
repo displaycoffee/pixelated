@@ -7,7 +7,7 @@ type Answers = {
 	guesses: number;
 	points: number;
 	result: 'correct' | 'close' | 'incorrect';
-	status: Round['status'];
+	status: Level['status'];
 	title?: string;
 };
 
@@ -19,7 +19,7 @@ type CheckGuessRow = {
 	title: string;
 };
 
-type CheckGuessUpdateRow = Pick<Round, 'guesses' | 'points' | 'status'>;
+type CheckGuessUpdateRow = Pick<Level, 'guesses' | 'points' | 'status'>;
 
 type Gallery = {
 	category?: string;
@@ -40,14 +40,14 @@ type GalleryQuestions = {
 type Game = {
 	current: {
 		phase: 'settings' | 'playing' | 'game over';
-		round: 'round1' | 'round2' | 'round3' | 'round4' | 'round5';
+		level: 'level1' | 'level2' | 'level3' | 'level4' | 'level5';
 	};
-	rounds: {
-		round1: Round;
-		round2: Round;
-		round3: Round;
-		round4: Round;
-		round5: Round;
+	levels: {
+		level1: Level;
+		level2: Level;
+		level3: Level;
+		level4: Level;
+		level5: Level;
 	};
 	settings: SettingMapType;
 };
@@ -56,8 +56,8 @@ type GameAction =
 	| { type: 'answer_received'; answer: Answers }
 	| { type: 'game_reset' }
 	| { type: 'hint_received'; hint: string; points: number }
-	| { type: 'round_changed'; direction: 'previous' | 'next' }
-	| { type: 'settings_submitted'; settings: SettingMapType; rounds: StartGameRound[] };
+	| { type: 'level_changed'; direction: 'previous' | 'next' }
+	| { type: 'settings_submitted'; settings: SettingMapType; levels: StartGameLevel[] };
 
 type GameCookies = {
 	id: string;
@@ -83,6 +83,16 @@ type Hints = {
 	points: number;
 };
 
+type Level = {
+	characters: string;
+	guesses: number;
+	hints: string[];
+	points: number;
+	status: 'pending' | 'complete' | 'failed';
+	title: string;
+	values: string[][];
+};
+
 type PixelRow = {
 	colors: string[][];
 	hex_map: HexMap | null;
@@ -102,16 +112,6 @@ type PlayContextValues = {
 	game: GameType;
 };
 
-type Round = {
-	characters: string;
-	guesses: number;
-	hints: string[];
-	points: number;
-	status: 'pending' | 'complete' | 'failed';
-	title: string;
-	values: string[][];
-};
-
 type Score = {
 	points: number;
 };
@@ -120,14 +120,14 @@ type Settings = {
 	settings: SettingType[];
 };
 
-type StartGameRound = {
-	round: number;
+type StartGameLevel = {
+	level: number;
 	values: string[][];
 };
 
 type StartGameRow = PixelRow & {
 	game_id: string;
-	round: number;
+	level: number;
 };
 
 type Status = {
@@ -166,11 +166,11 @@ export type GuessFormStateType = GuessFormState;
 
 export type HexMapType = HexMap;
 
+export type LevelType = Level;
+
 export type PlayContextValuesType = PlayContextValues;
 
-export type RoundType = Round;
-
-export type StartGameRoundType = StartGameRound;
+export type StartGameLevelType = StartGameLevel;
 
 export type StartGameRowType = StartGameRow;
 
