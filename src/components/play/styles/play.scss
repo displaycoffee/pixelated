@@ -3,6 +3,13 @@
 @use 'pkg:@displaycoffee/alexandria/mixins';
 @use '_core/styles/_theme';
 
+// Height of each line as the screen scans in, registered so the animation can step it
+@property --tv-scanline {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
 //// PLAY - GALLERY
 //// --------------------------------------------------------------------------
 
@@ -14,20 +21,130 @@
 		}
 	}
 
-//// PLAY - POINTS
+//// PLAY - SHARED
 //// --------------------------------------------------------------------------
 
 	// Style block
-	
-	.points {
-		gap: theme.$spacing-x2;
-		& > p, & > span {
-			min-width: 1px;
-			flex: 0 1 auto;
-			margin: 0;
+
+	.play-shared {
+		.container-tv .tv {
+			.tv-screen {
+				position: relative;
+				overflow: hidden;
+				.tv-screen-section {
+					flex: 0 1 auto;
+					min-width: 1px;
+					min-height: 1px;
+				}
+				.tv-screen-overlay {
+					@include mixins.position($bottom: -50px, $left: theme.$spacing-x4, $right: theme.$spacing-x4);
+					margin: 0 auto;
+					text-align: center;
+					transition: bottom theme.$duration-slow ease-out;
+					&.tv-screen-overlay-active {
+						bottom: 0;
+					}
+					.pixel-frame {
+						display: inline-block;
+						min-height: 36px;
+						padding: theme.$spacing-x2 theme.$spacing-x2 (theme.$spacing-x2 + 2) theme.$spacing-x2;
+						&:before {
+							--pixel-fill: #202020;
+						}
+						&:after {
+							background-color: #202020;
+						}
+						.status p {
+							margin: 0;
+						}
+					}
+				}
+			}			
+			.tv-controls {
+				&.tv-controls-bottom {
+					.toolbar-form .form, .toolbar-form .form .form-actions, .toolbar-actions {
+						gap: theme.$spacing-x1;
+					}
+					.toolbar-form .form .form-field, .toolbar-form .form .form-actions, .toolbar-actions .button {
+						min-width: 1px;
+					}
+					.toolbar-form .form .form-field, .toolbar-actions .button {
+						flex: 1 1 0%;
+					}
+					.toolbar-form {
+						.form {
+							.form-field {
+								margin: 0;
+							}
+							.form-actions {
+								flex: 0 1 auto;
+							}
+						}
+					}
+					.toolbar-actions {
+						margin: theme.$spacing-x1 0 0 0;
+					}
+				}
+				&.tv-controls-side {
+					.toolbar-actions {
+						flex-wrap: wrap;
+						gap: theme.$spacing-x1;
+						.button {
+							flex: 1 1 100%;
+						}
+						.actions-next, .actions-previous {
+							flex: 1 1 0%;
+						}
+					}
+				}
+			}
 		}
-		.flawless-victory {
-			flex: 1 1 100%;
+	}	
+	
+//// PLAY - GAME OVER
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.game-over .container-tv .tv {
+		.tv-screen {
+			justify-content: center;
+		}
+		.tv-controls.tv-controls-bottom {
+			.toolbar-form {
+				.form {
+					flex-wrap: wrap;
+					.form-field, .form-actions {
+						flex: 1 1 100%;
+					}
+					.form-actions {
+						flex-wrap: nowrap;
+						.button {
+							flex: 0 1 auto;
+							@include mixins.gap-width(theme.$spacing-x1, 3);
+						}
+					}
+				}
+			}
+		}
+	}
+	@include mixins.respond(theme.$breakpoint-md) {
+		.game-over .container-tv .tv {
+			.tv-controls.tv-controls-bottom {
+				.toolbar-form {
+					.form {
+						flex-wrap: nowrap;
+						.form-field, .form-actions {
+							flex: 1 1 0%;
+						}
+						.form-actions {
+							.button {
+								width: auto;
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 
@@ -38,13 +155,6 @@
 
 	.level .container-tv .tv {
 		.tv-screen {
-			position: relative;
-			overflow: hidden;
-			.tv-screen-section {
-				flex: 0 1 auto;
-				min-width: 1px;
-				min-height: 1px;
-			}
 			.tv-screen-top {
 				margin: 0 0 theme.$spacing-x4 0;
 				& > * {
@@ -91,68 +201,6 @@
 					--pixels-max-height: 150px;
 				}
 			}
-			.tv-screen-overlay {
-				@include mixins.position($bottom: -50px, $left: theme.$spacing-x4, $right: theme.$spacing-x4);
-				margin: 0 auto;
-				text-align: center;
-				transition: bottom theme.$duration-slow ease-out;
-				&.tv-screen-overlay-active {
-					bottom: 0;
-				}
-				.pixel-frame {
-					display: inline-block;
-					min-height: 36px;
-					padding: theme.$spacing-x2 theme.$spacing-x2 (theme.$spacing-x2 + 2) theme.$spacing-x2;
-					&:before {
-						--pixel-fill: #202020;
-					}
-					&:after {
-						background-color: #202020;
-					}
-					.status p {
-						margin: 0;
-						line-height: 1;
-					}
-				}
-			}
-		}
-		.tv-controls {
-			&.tv-controls-bottom {
-				.toolbar-form .form, .toolbar-form .form .form-actions, .toolbar-actions {
-					gap: theme.$spacing-x1;
-				}
-				.toolbar-form .form .form-field, .toolbar-form .form .form-actions, .toolbar-actions .button {
-					min-width: 1px;
-				}
-				.toolbar-form .form .form-field, .toolbar-actions .button {
-					flex: 1 1 0%;
-				}
-				.toolbar-form {
-					.form {
-						.form-field {
-							margin: 0;
-						}
-						.form-actions {
-							flex: 0 1 auto;
-						}
-					}
-				}
-				.toolbar-actions {
-					margin: theme.$spacing-x1 0 0 0;
-				}
-			}
-			&.tv-controls-side {
-				.toolbar-actions {
-					flex-wrap: wrap;
-					gap: theme.$spacing-x1;
-					.button {
-						flex: 1 1 100%;
-					}
-					.actions-next, .actions-previous {
-						flex: 1 1 0%;
-					}
-				}
-			}
 		}
 	}
 	@include mixins.respond(theme.$breakpoint-xs) {
@@ -181,6 +229,11 @@
 	@include mixins.respond(theme.$breakpoint-sm) {
 		.level .container-tv .tv {
 			.tv-controls.tv-controls-bottom {
+				.toolbar-form {
+					.form-actions .button {
+						min-width: 120px;
+					}
+				}
 				.toolbar-actions {
 					.button {
 						flex: 1 1 auto;
@@ -207,23 +260,90 @@
 		}
 	}
 
+//// PLAY - OVERLAY
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.play-overlay {
+		--play-overlay-header: 60px; // height of the dark header band, from the top of the frame
+		width: min(100% - #{theme.$spacing-x4 * 2}, 420px); // narrower on desktop, but never too narrow on phones
+		background-color: transparent;
+		.overlay-content {
+			& > .pixel-frame {
+				&:before {
+					--pixel-fill: #1a1a1a;
+					// The header band is drawn in the frame's fill, since the fill is what follows the frame's stepped corners
+					// Note: the title stays on one line (below), so the header can't grow past the band
+					background-image: linear-gradient(#1a1a1a 0, #1a1a1a var(--play-overlay-header), #f5f5f5 var(--play-overlay-header), #f5f5f5 100%);
+				}
+				&:after {
+					background-color: #1a1a1a;
+				}
+				.play-overlay-header {
+					gap: theme.$spacing-x4;
+					align-items: center;
+					.play-overlay-title, .play-overlay-close .icon-wrapper {
+						color: #fdfdfd;
+					}
+					.play-overlay-title {
+						min-width: 1px;
+						margin: 0;
+						line-height: 1;
+						@include mixins.ellipsis;
+					}
+					.play-overlay-close {
+						margin-left: auto;
+					}
+				}
+				.play-overlay-content {
+					margin: 40px 0 0 0;
+					color: #1a1a1a;
+					.play-overlay-actions {
+						.button {
+							min-width: 75px;
+							& ~ .button {
+								margin: 0 0 0 theme.$spacing-x1;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+//// PLAY - POINTS
+//// --------------------------------------------------------------------------
+
+	// Style block
+	
+	.points {
+		gap: theme.$spacing-x2;
+		& > p, & > span {
+			min-width: 1px;
+			flex: 0 1 auto;
+			margin: 0;
+		}
+		.flawless-victory {
+			flex: 1 1 100%;
+		}
+	}
+
 //// PLAY - SETTINGS
 //// --------------------------------------------------------------------------	
 
 	// Style block
 
-	.settings {
-		.container-tv .tv {
-			.tv-screen {
-				justify-content: center;
+	.settings .container-tv .tv {
+		.tv-screen {
+			justify-content: center;
+		}
+		.tv-controls {
+			&.tv-controls-bottom .form-actions .button {
+				margin-left: auto;
 			}
-			.tv-controls {
-				&.tv-controls-bottom .form-actions .button {
-					margin-left: auto;
-				}
-				&.tv-controls-side {
-					align-items: center;
-				}
+			&.tv-controls-side {
+				align-items: center;
 			}
 		}
 	}
@@ -257,5 +377,40 @@
 			.tv-controls.tv-controls-bottom > * {
 				display: none;
 			}
+		}
+	}
+
+//// PLAY - TRANSITIONS
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	// Level changes and New Game only transition the TV screen (named tv-screen by useViewTransition in PlayClient)
+	// Note: the rest of the page stays still, since content.scss turns off the root animation
+	::view-transition-group(tv-screen) {
+		animation: none; // the screen stays in place, so skip the size and position morph
+	}
+	::view-transition-image-pair(tv-screen) {
+		overflow: clip;
+	}
+	// The new screen scans in over the old one, a line at a time: each 4px band shows 1px more per step, until the bands meet
+	// Note: the old screen stays visible (dimmed) between the lines until then, like a TV changing channels
+	::view-transition-old(tv-screen), ::view-transition-new(tv-screen) {
+		mix-blend-mode: normal; // the default plus-lighter would brighten the screen where the two overlap
+	}
+	::view-transition-old(tv-screen) {
+		animation: none;
+		filter: brightness(0.6); // darker than the new screen, so the lines show across the whole screen (even where both screens match)
+	}
+	::view-transition-new(tv-screen) {
+		mask-image: repeating-linear-gradient(#000 0 var(--tv-scanline), transparent var(--tv-scanline) 4px);
+		animation: tv-screen-scan-in 0.4s steps(4) both;
+	}
+	@keyframes tv-screen-scan-in {
+		from {
+			--tv-scanline: 0px;
+		}
+		to {
+			--tv-scanline: 4px;
 		}
 	}

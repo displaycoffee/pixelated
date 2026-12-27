@@ -1,3 +1,5 @@
+'use client';
+
 /* Packages */
 import { createContext, useReducer } from 'react';
 

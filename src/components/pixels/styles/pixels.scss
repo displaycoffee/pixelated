@@ -116,7 +116,7 @@
 //// --------------------------------------------------------------------------
 
 	// Style block
-	
+
 	.container-tv {
 		position: relative;
 		.tv {
@@ -132,9 +132,6 @@
 				.alert-icon {
 					@include mixins.sizing(theme.$icon-md, theme.$icon-md);
 				}
-			}
-			.form-field {
-				color: #fdfdfd;
 			}
 			.pixel-frame {
 				&.input-wrapper, &.select-wrapper {
@@ -166,6 +163,10 @@
 				}
 				&:after {
 					background-color: #191919;
+				}
+				// Light text on the dark screen: set here and inherited, with headings and links (which set their own colors) told to inherit too
+				&, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, a, a:hover {
+					color: #fdfdfd;
 				}
 			}
 			.tv-controls {

@@ -2,36 +2,27 @@
 
 /* Packages */
 import type { ChangeEvent } from 'react';
-import { useActionState, useEffect, useRef, useState, useTransition } from 'react';
+import { useActionState, useEffect, useId, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 
 /* Scripts */
-import type { GuessFormStateType, PlayClientProps, SettingsProps, StatusProps } from './scripts/play-types';
+import type { GuessFormStateType, PlayClientProps, PlayOverlayProps, SettingsProps, StatusProps } from './scripts/play-types';
 import { useRespond, useViewTransition } from '@displaycoffee/alexandria/hooks';
 import { checkGuess, getHint as getHintAction, startGame, submitScore as submitScoreAction } from './scripts/play-actions';
-import { usePlayContext } from './scripts/play-hooks';
+import { usePlayContext, useScreenStatus } from './scripts/play-hooks';
 import { playUtils } from './scripts/play-utils';
 import { context } from '@/context/scripts/context';
 
 /* Components */
-import { PlayContextProvider } from './PlayContext';
 import { Alert } from '@/components/alert/Alert';
 import { List } from '@/components/blocks/Blocks';
 import { Button, Form, FormActions, Input, Select } from '@/components/forms/Forms';
 import { Icon } from '@/components/icons/Icons';
+import { Overlay } from '@/components/overlay/Overlay';
 import { PixelFrame, Pixels, PixelTV } from '@/components/pixels/Pixels';
 
+// Note: the game state comes from PlayContextProvider in the root layout, so a game survives navigating to other pages and back
 export const PlayClient = (props: PlayClientProps) => {
-	const { settings } = props;
-
-	return (
-		<PlayContextProvider>
-			<PlaySwitch settings={settings} />
-		</PlayContextProvider>
-	);
-};
-
-const PlaySwitch = (props: PlayClientProps) => {
 	const { settings } = props;
 	const { game } = usePlayContext();
 
@@ -45,9 +36,45 @@ const PlaySwitch = (props: PlayClientProps) => {
 	return screens[game.current.phase];
 };
 
+const PlayOverlay = (props: PlayOverlayProps) => {
+	const { content, header, isOpen, onClose, onConfirm } = props;
+	const titleId = useId();
+
+	// Note: aria-labelledby names the dialog with its title, so screen readers announce more than "dialog"
+	return (
+		<Overlay className={'play-overlay'} isOpen={isOpen} onClose={onClose} aria-labelledby={titleId}>
+			<PixelFrame>
+				<header className="play-overlay-header flex flex-nowrap">
+					<h3 id={titleId} className="play-overlay-title h5">
+						{header}
+					</h3>
+					<Button className={'play-overlay-close'} hideLabel={true} label={'Close'} onClick={() => onClose()} variant={'unstyled'}>
+						<Icon name={'times'} />
+					</Button>
+				</header>
+				<div className="play-overlay-content margin-trim">
+					<p>{content}</p>
+					<div className="play-overlay-actions">
+						<Button label={'Yes'} className={'play-overlay-action-yes'} variant={'secondary'} onClick={(e) => onConfirm(e)} />
+						<Button label={'No'} className={'play-overlay-action-no'} variant={'tertiary'} onClick={() => onClose()} />
+					</div>
+				</div>
+			</PixelFrame>
+		</Overlay>
+	);
+};
+
 const GameOver = () => {
-	const { dispatch } = usePlayContext();
-	const handleTransition = useViewTransition();
+	const { dispatch, game } = usePlayContext();
+	const { scoreSubmitted } = game;
+	const isDesktop = useRespond(context.theme.breakpoints.md);
+	// Note: New Game only transitions the TV screen, like in the levels
+	const handleScreenTransition = useViewTransition({ name: 'tv-screen', selector: '.tv-screen' });
+	const handlePageTransition = useViewTransition(); // the scoreboard link leaves the page, so it uses the page transition like the navigation links
+
+	// Determine when to show the screen status or the New Game confirm
+	const { flashStatus, showStatus } = useScreenStatus();
+	const [showConfirm, setShowConfirm] = useState(false);
 
 	// Reset game
 	const resetGame = () => {
@@ -65,17 +92,25 @@ const GameOver = () => {
 				// Get point data based on initials
 				const initialsData = await submitScoreAction(initials);
 
-				// Show errors a player can run into (expired game, invalid initials)
-				if ('error' in initialsData) return { error: initialsData.error, success: false };
+				// Show errors a player can run into (expired game, invalid initials) on the screen for a few seconds
+				if ('error' in initialsData) {
+					flashStatus();
+					return { error: initialsData.error, success: false };
+				}
 
-				// If action is both, reset game
-				if (action == 'both') dispatch({ type: 'game_reset' });
+				// If action is both, reset game (transitioning the screen; there's no click event in a form action)
+				if (action == 'both') {
+					handleScreenTransition(null, () => resetGame());
+					return { error: null, success: true };
+				}
 
-				// Nothing needs to be dispatched, but return a success (disables score submit buttons)
+				// Save the submission with the game, which keeps the success message up (it links to the scoreboard) and disables the score buttons
+				dispatch({ type: 'score_submitted' });
 				return { error: null, success: true };
 			} catch (error) {
 				// Return error state
 				console.error('Error:', error);
+				flashStatus();
 				return { error: 'Could not submit score. Please try again.', success: false };
 			}
 		},
@@ -86,51 +121,92 @@ const GameOver = () => {
 	const error = <>😵 {state.error}</>;
 	const success = (
 		<>
-			😍 Score submitted! Go to <Link href={'/scoreboard'}>scoreboard</Link>.
+			😍 Score submitted! Go to{' '}
+			<Link href={'/scoreboard'} onClick={(e) => handlePageTransition(e, '/scoreboard')}>
+				scoreboard
+			</Link>
+			.
 		</>
 	);
 
-	return (
-		<div className="game-over">
-			<h2>Game Over</h2>
-
-			<Points />
-
-			{state.error ? <Status status={'error'} message={error} /> : null}
-
-			{state.success ? <Status status={'complete'} message={success} /> : null}
-
-			<Form className={`game-end flex-wrap flex-align-items-center flex-justify-content-center`} action={formAction}>
+	// toolbar-form component
+	const toolbarForm = (
+		<div className="toolbar toolbar-form">
+			<Form className={'flex flex-nowrap flex-align-items-center'} action={formAction}>
 				<Input
-					className={'initials-field'}
-					hasClose={true}
-					hideLabel={true}
-					id={`initials`}
 					label={'Initials'}
-					name={'initials'}
+					hideLabel={true}
 					placeholder={'Enter your initials.'}
+					hasClose={true}
+					id={`initials`}
+					name={'initials'}
+					disabled={scoreSubmitted}
+					autoComplete={'off'}
 				/>
-
 				<FormActions>
 					<Button
 						label={isPending ? 'Loading...' : 'Log Score'}
 						name={'action'}
 						value={'log-score'}
 						type={'submit'}
-						disabled={isPending || state.success}
+						disabled={isPending || scoreSubmitted}
 					/>
-
-					<Button label={'New Game?'} onClick={(e) => handleTransition(e, () => resetGame())} />
-
+					<Button
+						label={'New Game?'}
+						onClick={(e) => (scoreSubmitted ? handleScreenTransition(e, () => resetGame()) : setShowConfirm(true))}
+					/>
 					<Button
 						label={isPending ? 'Loading...' : 'Why Not Both?'}
 						name={'action'}
 						value={'both'}
 						type={'submit'}
-						disabled={isPending || state.success}
+						disabled={isPending || scoreSubmitted}
 					/>
 				</FormActions>
 			</Form>
+		</div>
+	);
+
+	// toolbar-actions component
+	// Note: empty on purpose, so the side panel still renders and the TV keeps the same shape as the other screens
+	const toolbarActions = <></>;
+
+	// Control panels
+	const controlsBottom = toolbarForm;
+	const controlsSide = isDesktop ? toolbarActions : null;
+
+	return (
+		<div className="game-over play-shared">
+			<PixelTV controlsBottom={controlsBottom} controlsSide={controlsSide}>
+				<div className="tv-screen-section tv-screen-top">
+					<div className="info">
+						<h2 className="h4">Game Over</h2>
+						<Points />
+					</div>
+				</div>
+
+				{/* inert while hidden, so screen readers and the keyboard can't reach the message (or its link) below the screen */}
+				<div
+					className={`tv-screen-section tv-screen-overlay${showStatus || scoreSubmitted ? ' tv-screen-overlay-active' : ''}`}
+					inert={!(showStatus || scoreSubmitted)}
+				>
+					<PixelFrame size={2}>
+						{scoreSubmitted ? (
+							<Status status={'complete'} message={success} />
+						) : state.error ? (
+							<Status status={'error'} message={error} />
+						) : null}
+					</PixelFrame>
+				</div>
+			</PixelTV>
+
+			<PlayOverlay
+				content={"Your score hasn't been logged yet. Start a new game anyway?"}
+				header={'New Game?'}
+				isOpen={showConfirm}
+				onClose={() => setShowConfirm(false)}
+				onConfirm={(e) => handleScreenTransition(e, () => resetGame())}
+			/>
 		</div>
 	);
 };
@@ -147,10 +223,11 @@ const Level = () => {
 	const { characters, hints, status, title } = currentLevel;
 	const pixels = currentLevel.values;
 
-	// Determine when to show answers, characters, or overlay
+	// Determine when to show answers, characters, the screen status, or the New Game confirm
 	const [showAnswer, setShowAnswer] = useState(false);
 	const [showCharacters, setShowCharacters] = useState(false);
-	const [showOverlay, setShowOverlay] = useState(false);
+	const { flashStatus, showStatus } = useScreenStatus();
+	const [showConfirm, setShowConfirm] = useState(false);
 
 	// Configurations for hints
 	const [hintError, setHintError] = useState('');
@@ -199,9 +276,6 @@ const Level = () => {
 			const comparableGuess = guess.trim().toLowerCase();
 			if (comparableGuess === lastGuess) return previousState;
 
-			// Additionally reset overlay if opened
-			if (showOverlay) setShowOverlay(false);
-
 			try {
 				// Check guess from user input and current level
 				const answerData = await checkGuess(guess, playUtils.getLevelNumber(current.level));
@@ -213,12 +287,8 @@ const Level = () => {
 				setLastGuess(comparableGuess);
 				dispatch({ type: 'answer_received', answer: answerData });
 
-				// Show tv-screen overlay with status
-				// Then hide it on a timeout
-				setShowOverlay(true);
-				setTimeout(() => {
-					setShowOverlay(false);
-				}, 5000);
+				// Show the result on the screen for a few seconds
+				flashStatus();
 
 				// Return success state and show the result message for a miss (a correct guess finishes the level, which shows its own status)
 				return { error: null, success: true, ...(answerData.result !== 'correct' && { result: answerData.result }) };
@@ -232,13 +302,14 @@ const Level = () => {
 	);
 
 	// Focus the guess field when a level starts
-	// Level remounts each level (it's keyed by level in PlaySwitch)
+	// Level remounts each level (it's keyed by level in PlayClient)
 	useEffect(() => {
 		guessRef.current?.focus();
 	}, []);
 
 	// Configurations for toolbar actions
-	const handleTransition = useViewTransition();
+	// Note: level changes and New Game only transition the TV screen, so the page transition stays with the navigation links
+	const handleScreenTransition = useViewTransition({ name: 'tv-screen', selector: '.tv-screen' });
 	const isFinal = current.level == 'level5';
 	const hasPrevious = current.level != 'level1';
 	const hasNext = status != 'pending';
@@ -283,6 +354,7 @@ const Level = () => {
 					id={`guess-${current.level}`}
 					name={'guess'}
 					disabled={status != 'pending'}
+					autoComplete={'off'}
 					ref={guessRef}
 				/>
 				<FormActions>
@@ -295,7 +367,7 @@ const Level = () => {
 					>
 						<Icon name={'lightbulb'} />
 					</Button>
-					<Button {...getToolbarLabel('New Game')} variant={'tertiary'} onClick={(e) => handleTransition(e, () => resetGame())}>
+					<Button {...getToolbarLabel('New Game')} variant={'tertiary'} onClick={() => setShowConfirm(true)}>
 						<Icon name={'refresh'} />
 					</Button>
 				</FormActions>
@@ -342,7 +414,7 @@ const Level = () => {
 			<Button
 				{...getToolbarLabel('Previous', 'Previous', true)}
 				className={'actions-previous'}
-				onClick={(e) => handleTransition(e, () => goToLevel('previous'))}
+				onClick={(e) => handleScreenTransition(e, () => goToLevel('previous'))}
 				disabled={!hasPrevious}
 			>
 				<Icon name={'angle-left'} />
@@ -350,7 +422,7 @@ const Level = () => {
 			<Button
 				{...getToolbarLabel(nextLabel, nextLabel, true)}
 				className={'actions-next'}
-				onClick={(e) => handleTransition(e, () => goToLevel('next'))}
+				onClick={(e) => handleScreenTransition(e, () => goToLevel('next'))}
 				disabled={!hasNext}
 				ref={nextRef}
 			>
@@ -369,7 +441,7 @@ const Level = () => {
 	const controlsSide = isDesktop ? toolbarActions : null;
 
 	return (
-		<div className={`level ${current.level}`}>
+		<div className={`level ${current.level} play-shared`}>
 			<PixelTV controlsBottom={controlsBottom} controlsSide={controlsSide}>
 				<div className="tv-screen-section tv-screen-top">
 					<div className="info flex flex-wrap">
@@ -405,7 +477,11 @@ const Level = () => {
 
 				<div className="tv-screen-section tv-screen-bottom">{pixels.length !== 0 ? <Pixels values={pixels} /> : null}</div>
 
-				<div className={`tv-screen-section tv-screen-overlay${showOverlay || status != 'pending' ? ' tv-screen-overlay-active' : ''}`}>
+				{/* inert while hidden, so screen readers and the keyboard can't reach the message below the screen */}
+				<div
+					className={`tv-screen-section tv-screen-overlay${showStatus || status != 'pending' ? ' tv-screen-overlay-active' : ''}`}
+					inert={!(showStatus || status != 'pending')}
+				>
 					<PixelFrame size={2}>
 						{status == 'pending' ? (
 							<>
@@ -419,6 +495,14 @@ const Level = () => {
 					</PixelFrame>
 				</div>
 			</PixelTV>
+
+			<PlayOverlay
+				content={'Are you sure you want to start a new game?'}
+				header={'New Game?'}
+				isOpen={showConfirm}
+				onClose={() => setShowConfirm(false)}
+				onConfirm={(e) => handleScreenTransition(e, () => resetGame())}
+			/>
 		</div>
 	);
 };
@@ -454,6 +538,7 @@ const Settings = (props: SettingsProps) => {
 	const { settings } = props;
 	const { dispatch } = usePlayContext();
 	const formId = 'settings-form';
+	const handleScreenTransition = useViewTransition({ name: 'tv-screen', selector: '.tv-screen' });
 
 	// Get default settings
 	const getDefaultValue = (setting: SettingType) => setting.values.find((value) => value.isDefault) ?? setting.values[0];
@@ -490,8 +575,9 @@ const Settings = (props: SettingsProps) => {
 				// Set game data from the selected category handle and difficulty level
 				const gameData = await startGame(selected.category.handle, selected.difficulty.id);
 
-				// Update game settings and questions (this also starts level 1)
-				dispatch({ type: 'settings_submitted', settings: selected, levels: gameData });
+				// Update game settings and questions (this also starts level 1), transitioning the TV screen
+				// Note: a form action gets no click event, so pass null (the transition starts once the game data is back)
+				handleScreenTransition(null, () => dispatch({ type: 'settings_submitted', settings: selected, levels: gameData }));
 
 				// Return success state
 				return { error: null, success: true };

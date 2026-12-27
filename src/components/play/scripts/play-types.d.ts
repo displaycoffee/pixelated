@@ -1,5 +1,5 @@
 /* Packages */
-import type { Dispatch, ReactNode } from 'react';
+import type { Dispatch, MouseEvent, ReactNode } from 'react';
 
 /* Type definitions */
 type Answers = {
@@ -49,6 +49,7 @@ type Game = {
 		level4: Level;
 		level5: Level;
 	};
+	scoreSubmitted: boolean; // kept with the game (not the Game Over screen), so leaving the page and coming back doesn't offer the score again
 	settings: SettingMapType;
 };
 
@@ -57,6 +58,7 @@ type GameAction =
 	| { type: 'game_reset' }
 	| { type: 'hint_received'; hint: string; points: number }
 	| { type: 'level_changed'; direction: 'previous' | 'next' }
+	| { type: 'score_submitted' }
 	| { type: 'settings_submitted'; settings: SettingMapType; levels: StartGameLevel[] };
 
 type GameCookies = {
@@ -110,6 +112,14 @@ type PlayContext = {
 type PlayContextValues = {
 	dispatch: Dispatch<GameActionType>;
 	game: GameType;
+};
+
+type PlayOverlay = {
+	content: string;
+	header: string;
+	isOpen: boolean;
+	onClose: () => void;
+	onConfirm: (e: MouseEvent<HTMLButtonElement>) => void;
 };
 
 type Score = {
@@ -182,6 +192,8 @@ export type SubmitScoreRowType = SubmitScoreRow;
 export type PlayClientProps = PlayClient;
 
 export type PlayContextProps = PlayContext;
+
+export type PlayOverlayProps = PlayOverlay;
 
 export type SettingsProps = Settings;
 

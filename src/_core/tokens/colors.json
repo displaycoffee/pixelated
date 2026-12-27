@@ -42,7 +42,7 @@
 		"link-hover": { "$value": "#333333", "$extensions": { "dark": "#f5f5f5" } },
 		"link-underline": { "$value": "inherit", "$extensions": { "dark": "inherit" } },
 		"link-underline-hover": { "$value": "inherit", "$extensions": { "dark": "inherit" } },
-		"overlay": { "$value": "color-mix(in srgb, {color.black} 75%, transparent)" },
+		"overlay": { "$value": "color-mix(in srgb, {color.black} 65%, transparent)" },
 		"required": { "$value": "#f85149" },
 		"scrollbar-bg": { "$value": "#f5f5f5", "$extensions": { "dark": "#1a1a1a" } },
 		"scrollbar-foreground": { "$value": "#4762cb" },

@@ -4,6 +4,7 @@ import { head } from '@/layout/head/scripts/head';
 /* Components */
 import { PreloadedStyles } from '@/layout/head/Head';
 import { Container } from '@/layout/container/Container';
+import { PlayContextProvider } from '@/components/play/PlayContext';
 import { ThemeToggleScript } from '@/components/theme-toggle/ThemeToggleScript';
 
 export const metadata = head.metadata.all;
@@ -14,6 +15,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 	head.preload.fonts();
 
 	// Note: suppressHydrationWarning only covers <html>'s own attributes, since ThemeToggleScript sets data-theme before React hydrates
+	// Note: PlayContextProvider is here because the root layout stays mounted across navigations (route group layouts don't), so a game in progress isn't lost
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<head>
@@ -21,7 +23,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 				<PreloadedStyles />
 			</head>
 			<body className="scrollbar">
-				<Container>{children}</Container>
+				<PlayContextProvider>
+					<Container>{children}</Container>
+				</PlayContextProvider>
 			</body>
 		</html>
 	);

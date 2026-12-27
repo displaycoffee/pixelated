@@ -62,7 +62,7 @@
 		"link-underline-dark": "inherit",
 		"link-underline-hover": "inherit",
 		"link-underline-hover-dark": "inherit",
-		"overlay": "color-mix(in srgb, #000000 75%, transparent)",
+		"overlay": "color-mix(in srgb, #000000 65%, transparent)",
 		"required": "#f85149",
 		"scrollbar-bg": "#f5f5f5",
 		"scrollbar-bg-dark": "#1a1a1a",
