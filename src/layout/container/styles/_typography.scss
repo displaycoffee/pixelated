@@ -118,19 +118,16 @@
 		}
 	}
 	h1, .h1 {
-		font-size: functions.em(34px, rem);
+		font-size: functions.em(55px, rem);
 	}
 	h2, .h2 {
-		font-size: functions.em(30px, rem);
+		font-size: functions.em(44px, rem);
 	}
 	h3, .h3 {
-		font-size: functions.em(26px, rem);
+		font-size: functions.em(33px, rem);
 	}
-	h4, .h4 {
+	h4, h5, h6, .h4, .h5, .h6 {
 		font-size: functions.em(22px, rem);
-	}
-	h5, h6, .h5, .h6 {
-		font-size: functions.em(20px, rem);
 	}
 
 //// CONTENT BLOCKS

@@ -49,7 +49,7 @@ const PlayOverlay = (props: PlayOverlayProps) => {
 						{header}
 					</h3>
 					<Button className={'play-overlay-close'} hideLabel={true} label={'Close'} onClick={() => onClose()} variant={'unstyled'}>
-						<Icon name={'times'} />
+						<Icon name={'close'} />
 					</Button>
 				</header>
 				<div className="play-overlay-content margin-trim">
@@ -214,7 +214,6 @@ const GameOver = () => {
 const Level = () => {
 	const { dispatch, game } = usePlayContext();
 	const { current, levels } = game;
-	const levelTitle = `Level ${playUtils.getLevelNumber(current.level)}`;
 	const isSmallUp = useRespond(context.theme.breakpoints.sm);
 	const isDesktop = useRespond(context.theme.breakpoints.md);
 	const currentLevel = levels[`${current.level}`];
@@ -365,7 +364,7 @@ const Level = () => {
 						variant={'secondary'}
 						disabled={isPending || status != 'pending'}
 					>
-						<Icon name={'lightbulb'} />
+						<Icon name={'lightbulb-off'} />
 					</Button>
 					<Button {...getToolbarLabel('New Game')} variant={'tertiary'} onClick={() => setShowConfirm(true)}>
 						<Icon name={'refresh'} />
@@ -409,7 +408,7 @@ const Level = () => {
 					return null;
 				}}
 			>
-				<Icon name={'retro-camera'} />
+				<Icon name={'camera'} />
 			</Button>
 			<Button
 				{...getToolbarLabel('Previous', 'Previous', true)}
@@ -417,7 +416,7 @@ const Level = () => {
 				onClick={(e) => handleScreenTransition(e, () => goToLevel('previous'))}
 				disabled={!hasPrevious}
 			>
-				<Icon name={'angle-left'} />
+				<Icon name={'chevron-left'} />
 			</Button>
 			<Button
 				{...getToolbarLabel(nextLabel, nextLabel, true)}
@@ -426,7 +425,7 @@ const Level = () => {
 				disabled={!hasNext}
 				ref={nextRef}
 			>
-				<Icon name={'angle-right'} />
+				<Icon name={'chevron-right'} />
 			</Button>
 		</div>
 	);
@@ -445,7 +444,7 @@ const Level = () => {
 			<PixelTV controlsBottom={controlsBottom} controlsSide={controlsSide}>
 				<div className="tv-screen-section tv-screen-top">
 					<div className="info flex flex-wrap">
-						<h2>{levelTitle}</h2>
+						<h2>Level {playUtils.getLevelNumber(current.level)}</h2>
 						<Points />
 					</div>
 

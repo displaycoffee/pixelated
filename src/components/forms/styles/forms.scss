@@ -79,8 +79,10 @@
 		height: $forms-button-height;
 		line-height: $forms-button-height;
 		.button-label {
-			font-weight: 700;
+			font-family: theme.$font-family-header;
+			font-weight: 600;
 			line-height: 1.5;
+			text-transform: uppercase;
 			@include mixins.ellipsis;
 		}
 	}
@@ -233,6 +235,7 @@
 		}
 		.form-field-label {
 			@include mixins.position($type: relative, $top: $forms-form-field-label-vertical);
+			font-weight: 700;
 		}
 		.form-field-control {
 			& > * {
@@ -268,7 +271,7 @@
 	.form-field-close {
 		position: relative;
 		.input {
-			padding-right: calc(theme.$spacing-x4 + theme.$icon-sm);
+			padding-right: calc(theme.$spacing-x4 + theme.$icon-md);
 		}
 		.button-close {
 			@include mixins.position($top: 0, $bottom: 0, $right: $forms-close-spacing);

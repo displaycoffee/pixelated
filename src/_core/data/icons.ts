@@ -2,156 +2,86 @@
 /* Packages */
 import type { IconifyIcon } from '@iconify/react';
 
-/* Icons used in this project, keyed by name (pixel) or 'prefix:name' (other sets) */
+/* Icons used in this project, keyed by name (pixelarticons) or 'prefix:name' (other sets) */
 export const icons = {
-	'angle-down': {
-		body: '<path fill="currentColor" d="M20 8v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1h-1v-1H9v-1H8v-1H7v-1H6v-1H5V9H4V8h1V7h1v1h1v1h1v1h1v1h1v1h1v1h2v-1h1v-1h1v-1h1V9h1V8h1V7h1v1z"/>',
+	camera: {
+		body: '<path fill="currentColor" d="M4 5h4v2H4zm4-2h8v2H8zm8 2h4v2h-4zM2 7h2v12H2zm2 12h16v2H4zM20 7h2v12h-2zM10 8h4v2h-4zm0 6h4v2h-4zm-2-4h2v4H8zm6 0h2v4h-2z"/>',
 		width: 24,
 		height: 24,
 	},
-	'angle-left': {
-		body: '<path fill="currentColor" d="M11 13h1v1h1v1h1v1h1v1h1v1h1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1H9v-1H8v-2h1v-1h1V9h1V8h1V7h1V6h1V5h1V4h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1z"/>',
+	'checkbox-on': {
+		body: '<path fill="currentColor" d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zM7 12h2v2H7zm2 2h2v2H9zm2-2h2v2h-2zm2-2h2v2h-2zm2-2h2v2h-2z"/>',
 		width: 24,
 		height: 24,
 	},
-	'angle-right': {
-		body: '<path fill="currentColor" d="M16 11v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v-1H7v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-2h-1v-1h-1V9h-1V8H9V7H8V6H7V5h1V4h1v1h1v1h1v1h1v1h1v1h1v1h1v1z"/>',
+	'chevron-down': {
+		body: '<path fill="currentColor" d="M13 16h-2v-2h2zm-2-2H9v-2h2zm4 0h-2v-2h2zm-6-2H7v-2h2zm8 0h-2v-2h2zM7 10H5V8h2zm12 0h-2V8h2z"/>',
 		width: 24,
 		height: 24,
 	},
-	'badge-check': {
-		body: '<path fill="currentColor" d="M22 10V9h-1V5h-1V4h-1V3h-4V2h-1V1h-4v1H9v1H5v1H4v1H3v4H2v1H1v4h1v1h1v4h1v1h1v1h4v1h1v1h4v-1h1v-1h4v-1h1v-1h1v-4h1v-1h1v-4zm-1 4h-1v1h-1v4h-4v1h-1v1h-4v-1H9v-1H5v-4H4v-1H3v-4h1V9h1V5h4V4h1V3h4v1h1v1h4v4h1v1h1z"/><path fill="currentColor" d="M17 9v2h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1H9v-1H8v-1H7v-2h1v-1h1v1h1v1h2v-1h1v-1h1V9h1V8h1v1z"/>',
+	'chevron-left': {
+		body: '<path fill="currentColor" d="M8 13v-2h2v2zm2-2V9h2v2zm0 4v-2h2v2zm2-6V7h2v2zm0 8v-2h2v2zm2-10V5h2v2zm0 12v-2h2v2z"/>',
 		width: 24,
 		height: 24,
 	},
-	bars: { body: '<path fill="currentColor" d="M1 11h22v2H1zm0 8h22v2H1zM1 3h22v2H1z"/>', width: 24, height: 24 },
-	'bracket-round': {
-		body: '<path fill="currentColor" d="M7 3v2H5v2H4v2H3v6h1v2h1v2h2v2H5v-1H4v-1H3v-2H2v-2H1V9h1V7h1V5h1V4h1V3zm16 6v6h-1v2h-1v2h-1v1h-1v1h-2v-2h2v-2h1v-2h1V9h-1V7h-1V5h-2V3h2v1h1v1h1v2h1v2z"/>',
+	'chevron-right': {
+		body: '<path fill="currentColor" d="M16 13v-2h-2v2zm-2-2V9h-2v2zm0 4v-2h-2v2zm-2-6V7h-2v2zm0 8v-2h-2v2zM10 7V5H8v2zm0 12v-2H8v2z"/>',
 		width: 24,
 		height: 24,
 	},
-	'brightness-high': {
-		body: '<path fill="currentColor" d="M4 5H3V4h1V3h1v1h1v1h1v1h1v1H7v1H6V7H5V6H4zm-3 6h5v2H1zm6 6h1v1H7v1H6v1H5v1H4v-1H3v-1h1v-1h1v-1h1v-1h1zm4 1h2v5h-2zm0-17h2v5h-2zm7 10h5v2h-5zm-1-4h-1V6h1V5h1V4h1V3h1v1h1v1h-1v1h-1v1h-1v1h-1zm4 12v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h1v-1h1v1h1v1h1v1zm-5-5h1v-4h-1V8h-2V7h-4v1H8v2H7v4h1v2h2v1h4v-1h2zm-1 0h-1v1h-4v-1H9v-4h1V9h4v1h1z"/>',
+	close: {
+		body: '<path fill="currentColor" d="M7 19H5v-2h2zm12 0h-2v-2h2zM9 15v2H7v-2zm8 2h-2v-2h2zm-6-2H9v-2h2zm4 0h-2v-2h2zm-2-2h-2v-2h2zm-2-2H9V9h2zm4 0h-2V9h2zM9 9H7V7h2zm8 0h-2V7h2zM7 7H5V5h2zm12 0h-2V5h2z"/>',
 		width: 24,
 		height: 24,
 	},
-	'brightness-low': {
-		body: '<path fill="currentColor" d="M19 11h1v2h-1zm3 0h1v2h-1zm-2-1h2v1h-2zm0 3h2v1h-2zm-3-9h1v2h-1zm1 2h2v1h-2zm2-2h1v2h-1zm-2-1h2v1h-2zm0 14h2v1h-2zm2 1h1v2h-1zm-3 0h1v2h-1zm1 2h2v1h-2zm-7-1h2v1h-2zm0 3h2v1h-2zm2-2h1v2h-1zm-3 0h1v2h-1zm3-18h1v2h-1zm-3 0h1v2h-1zm1-1h2v1h-2zm0 3h2v1h-2zm5 6V8h-2V7h-4v1H8v2H7v4h1v2h2v1h4v-1h2v-2h1v-4zm-2 4v1h-4v-1H9v-4h1V9h4v1h1v4zM3 18h1v2H3zm1 2h2v1H4zm0-3h2v1H4zm2 1h1v2H6zM6 4h1v2H6zM4 3h2v1H4zm0 3h2v1H4zM3 4h1v2H3zm-1 9h2v1H2zm0-3h2v1H2zm-1 1h1v2H1zm3 0h1v2H4z"/>',
+	'info-box': {
+		body: '<path fill="currentColor" d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zm-9 5h2V7h-2zm0 8h2v-6h-2z"/>',
 		width: 24,
 		height: 24,
 	},
-	check: {
-		body: '<path fill="currentColor" d="M22 4v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H8v-1H7v-1H6v-1H5v-1H4v-1H3v-1H2v-2h2v1h1v1h1v1h1v1h1v1h2v-1h1v-1h1v-1h1v-1h1v-1h1V9h1V8h1V7h1V6h1V5h1V4z"/>',
+	'letter-x-circle': {
+		body: '<path fill="currentColor" d="M18 22H6v-2h12zM6 20H4v-2h2zm14 0h-2v-2h2zM4 18H2V6h2zm18 0h-2V6h2zM9 17H7v-2h2zm8 0h-2v-2h2zm-6-2H9v-2h2zm4 0h-2v-2h2zm-2-2h-2v-2h2zm-2-2H9V9h2zm4 0h-2V9h2zM9 9H7V7h2zm8 0h-2V7h2zM6 6H4V4h2zm14 0h-2V4h2zm-2-2H6V2h12z"/>',
 		width: 24,
 		height: 24,
 	},
-	'check-circle': {
-		body: '<path fill="currentColor" d="M19 9v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1H9v-1H8v-1H7v-1H6v-1h1v-1h1v1h1v1h1v1h2v-1h1v-1h1v-1h1v-1h1V9h1V8h1v1z"/><path fill="currentColor" d="M22 9V7h-1V5h-1V4h-1V3h-2V2h-2V1H9v1H7v1H5v1H4v1H3v2H2v2H1v6h1v2h1v2h1v1h1v1h2v1h2v1h6v-1h2v-1h2v-1h1v-1h1v-2h1v-2h1V9zm-2 6v2h-1v2h-2v1h-2v1H9v-1H7v-1H5v-2H4v-2H3V9h1V7h1V5h2V4h2V3h6v1h2v1h2v2h1v2h1v6z"/>',
+	'lightbulb-off': {
+		body: '<path fill="currentColor" d="M9 3h6v2H9zM7 5h2v2H7zm8 0h2v2h-2zm-8 8h2v2H7zm8 0h2v2h-2zM5 7h2v6H5zm12 0h2v6h-2zm-8 8h6v2H9zm0 4h6v2H9zm0-2h2v2H9zm4 0h2v2h-2z"/>',
 		width: 24,
 		height: 24,
 	},
-	'check-list': {
-		body: '<path fill="currentColor" d="M9 18h14v1H9zm0-6h14v1H9zm0-6h14v1H9zm-2 9h1v2H7v1H6v1H5v1H4v1H3v-1H2v-1H1v-2h1v1h1v1h1v-1h1v-1h1v-1h1zm1-6v2H7v1H6v1H5v1H4v1H3v-1H2v-1H1v-2h1v1h1v1h1v-1h1v-1h1v-1h1V9zm0-6v2H7v1H6v1H5v1H4v1H3V8H2V7H1V5h1v1h1v1h1V6h1V5h1V4h1V3z"/>',
-		width: 24,
-		height: 24,
-	},
-	'comment-dots': {
-		body: '<path fill="currentColor" d="M19 10v2h-1v1h-2v-1h-1v-2h1V9h2v1zm-5 0v2h-1v1h-2v-1h-1v-2h1V9h2v1zm-5 0v2H8v1H6v-1H5v-2h1V9h2v1z"/><path fill="currentColor" d="M22 8V6h-1V5h-1V4h-2V3h-3V2H9v1H6v1H4v1H3v1H2v2H1v6h1v2h1v2H2v1H1v2h5v-1h1v-1h2v1h6v-1h3v-1h2v-1h1v-1h1v-2h1V8zm-1 6h-1v2h-2v1h-3v1H9v-1H7v1H6v1H4v-1h1v-2H4v-2H3V8h1V6h2V5h3V4h6v1h3v1h2v2h1z"/>',
-		width: 24,
-		height: 24,
-	},
-	'exclamation-triangle': {
-		body: '<path fill="currentColor" d="M14 11v3h-1v3h-2v-3h-1v-3zm-3 7h2v2h-2z"/><path fill="currentColor" d="M22 20v-2h-1v-2h-1v-2h-1v-2h-1v-2h-1V8h-1V6h-1V4h-1V2h-1V1h-2v1h-1v2H9v2H8v2H7v2H6v2H5v2H4v2H3v2H2v2H1v2h1v1h20v-1h1v-2zM3 21v-1h1v-2h1v-2h1v-2h1v-2h1v-2h1V8h1V6h1V4h2v2h1v2h1v2h1v2h1v2h1v2h1v2h1v2h1v1z"/>',
-		width: 24,
-		height: 24,
-	},
-	heart: {
-		body: '<path fill="currentColor" d="M22 6V5h-1V4h-1V3h-6v1h-1v1h-2V4h-1V3H4v1H3v1H2v1H1v5h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h2v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1V6zm-2 4v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1h-1v-1H9v-1H8v-1H7v-1H6v-1H5v-1H4v-1H3V7h1V6h1V5h4v1h1v1h1v1h2V7h1V6h1V5h4v1h1v1h1v3z"/>',
-		width: 24,
-		height: 24,
-	},
-	'info-circle': {
-		body: '<path fill="currentColor" d="M14 15v2h-4v-2h1v-5h-1V9h3v6zm-3-9h2v2h-2z"/><path fill="currentColor" d="M22 9V7h-1V5h-1V4h-1V3h-2V2h-2V1H9v1H7v1H5v1H4v1H3v2H2v2H1v6h1v2h1v2h1v1h1v1h2v1h2v1h6v-1h2v-1h2v-1h1v-1h1v-2h1v-2h1V9zm-1 6h-1v2h-1v1h-1v1h-1v1h-2v1H9v-1H7v-1H6v-1H5v-1H4v-2H3V9h1V7h1V6h1V5h1V4h2V3h6v1h2v1h1v1h1v1h1v2h1z"/><path fill="none" d="M0 0h24v24H0z"/>',
-		width: 24,
-		height: 24,
-	},
-	lightbulb: {
-		body: '<path fill="currentColor" d="M14 21v1h-1v1h-2v-1h-1v-1zM11 4h2v1h-2zm-1 1h1v1h-1z"/><path fill="currentColor" d="M19 7V5h-1V4h-1V3h-1V2h-2V1h-4v1H8v1H7v1H6v1H5v2H4v4h1v2h1v1h1v1h1v1h1v4h6v-4h1v-1h1v-1h1v-1h1v-2h1V7zm-1 4h-1v2h-1v1h-1v1h-1v1h-4v-1H9v-1H8v-1H7v-2H6V7h1V5h1V4h2V3h4v1h2v1h1v2h1z"/><path fill="currentColor" d="M9 6h1v1H9zM8 7h1v2H8z"/>',
-		width: 24,
-		height: 24,
-	},
+	menu: { body: '<path fill="currentColor" d="M20 18H4v-2h16zm0-5H4v-2h16zm0-5H4V6h16z"/>', width: 24, height: 24 },
 	moon: {
-		body: '<path fill="currentColor" d="M21 17v1h-2v1h-4v-1h-2v-1h-2v-1h-1v-2H9v-2H8V8h1V6h1V4h1V3h2V2h2V1h-5v1H8v1H6v1H5v1H4v2H3v2H2v6h1v2h1v2h1v1h1v1h2v1h2v1h6v-1h2v-1h2v-1h1v-1h1v-2zM8 20v-1H6v-2H5v-2H4V9h1V7h1V5h2v1H7v2H6v4h1v2h1v2h1v1h1v1h1v1h2v1h2v1h-5v-1z"/>',
-		width: 24,
-		height: 24,
-	},
-	question: {
-		body: '<path fill="currentColor" d="M10 18h3v3h-3zm7-13v6h-1v1h-1v1h-2v2h-3v-3h1v-1h2v-1h1V6h-4v1H9v1H7V5h1V4h1V3h6v1h1v1z"/>',
-		width: 24,
-		height: 24,
-	},
-	'question-circle': {
-		body: '<path fill="currentColor" d="M11 17h2v2h-2zm5-10v4h-1v1h-1v1h-1v2h-2v-3h1v-1h1v-1h1V8h-1V7h-2v1h-1v1H8V7h1V6h1V5h4v1h1v1z"/><path fill="currentColor" d="M22 9V7h-1V5h-1V4h-1V3h-2V2h-2V1H9v1H7v1H5v1H4v1H3v2H2v2H1v6h1v2h1v2h1v1h1v1h2v1h2v1h6v-1h2v-1h2v-1h1v-1h1v-2h1v-2h1V9Zm-2 6v2h-1v1h-1v1h-1v1h-2v1H9v-1H7v-1H6v-1H5v-1H4v-2H3V9h1V7h1V6h1V5h1V4h2V3h6v1h2v1h1v1h1v1h1v2h1v6Z"/>',
-		width: 24,
-		height: 24,
-	},
-	refresh: {
-		body: '<path fill="currentColor" d="M23 14v1h-1v2h-1v2h-1v1h-1v1h-2v1h-2v1H9v-1H7v-1H5v-1H3v1H2v1H1v-7h7v1H7v1H6v2h1v1h2v1h6v-1h2v-1h2v-2h1v-3zm0-12v7h-7V8h1V7h1V5h-1V4h-2V3H9v1H7v1H5v2H4v3H1V9h1V7h1V5h1V4h1V3h2V2h2V1h6v1h2v1h2v1h2V3h1V2z"/>',
-		width: 24,
-		height: 24,
-	},
-	'retro-camera': {
-		body: '<path fill="currentColor" d="M22 3V2H2v1H1v18h1v1h20v-1h1V3zM3 4h6v1H3zm7 16H3V10h7v1H8v2H7v4h1v2h2zm-1-3v-4h1v-1h4v1h1v4h-1v1h-4v-1zm12 3h-7v-1h2v-2h1v-4h-1v-2h-2v-1h7zm0-12H3V7h6V6h1V5h1V4h10z"/><path fill="currentColor" d="M13 13v1h-2v2h-1v-3z"/>',
-		width: 24,
-		height: 24,
-	},
-	search: {
-		body: '<path fill="currentColor" d="M22 20v-1h-1v-1h-1v-1h-1v-1h-2v-1h1v-2h1V7h-1V5h-1V4h-1V3h-1V2h-2V1H7v1H5v1H4v1H3v1H2v2H1v6h1v2h1v1h1v1h1v1h2v1h6v-1h2v-1h1v2h1v1h1v1h1v1h1v1h2v-1h1v-2zm-10-5v1H8v-1H6v-1H5v-2H4V8h1V6h1V5h2V4h4v1h2v1h1v2h1v4h-1v2h-1v1z"/>',
-		width: 24,
-		height: 24,
-	},
-	sparkles: {
-		body: '<path fill="currentColor" d="M23 5v1h-2v1h-1v2h-1V7h-1V6h-2V5h2V4h1V2h1v2h1v1zm0 13v1h-2v1h-1v2h-1v-2h-1v-1h-2v-1h2v-1h1v-2h1v2h1v1zm-8-7v-1h-2V9h-1V8h-1V6h-1V4H8v2H7v2H6v1H5v1H3v1H1v2h2v1h2v1h1v1h1v2h1v2h2v-2h1v-2h1v-1h1v-1h2v-1h2v-2Zm-3 2v1h-1v1h-1v2H8v-2H7v-1H6v-1H4v-2h2v-1h1V9h1V7h2v2h1v1h1v1h2v2Z"/>',
-		width: 24,
-		height: 24,
-	},
-	star: {
-		body: '<path fill="currentColor" d="M16 8V6h-1V4h-1V2h-1V1h-2v1h-1v2H9v2H8v2H1v2h1v1h1v1h1v1h1v1h1v5H5v4h2v-1h2v-1h2v-1h2v1h2v1h2v1h2v-4h-1v-5h1v-1h1v-1h1v-1h1v-1h1V8zm4 3h-1v1h-1v1h-1v1h-1v5h1v1h-2v-1h-2v-1h-2v1H9v1H7v-1h1v-5H7v-1H6v-1H5v-1H4v-1h4V9h1V8h1V6h1V4h2v2h1v2h1v1h1v1h4z"/>',
-		width: 24,
-		height: 24,
-	},
-	sun: {
-		body: '<path fill="currentColor" d="M21 11v-1h1V9h1V7h-3V6h-2V4h-1V1h-2v1h-1v1h-1v1h-2V3h-1V2H9V1H7v3H6v2H4v1H1v2h1v1h1v1h1v2H3v1H2v1H1v2h3v1h2v2h1v3h2v-1h1v-1h1v-1h2v1h1v1h1v1h2v-3h1v-2h2v-1h3v-2h-1v-1h-1v-1h-1v-2zm-2 2v1h1v1h1v1h-3v1h-1v1h-1v3h-1v-1h-1v-1h-1v-1h-2v1h-1v1H9v1H8v-3H7v-1H6v-1H3v-1h1v-1h1v-1h1v-2H5v-1H4V9H3V8h3V7h1V6h1V3h1v1h1v1h1v1h2V5h1V4h1V3h1v2h1v2h1v1h3v1h-1v1h-1v1h-1v2z"/><path fill="currentColor" d="M16 10V9h-1V8h-1V7h-4v1H9v1H8v1H7v4h1v1h1v1h1v1h4v-1h1v-1h1v-1h1v-4zm-1 4h-1v1h-4v-1H9v-4h1V9h4v1h1z"/>',
-		width: 24,
-		height: 24,
-	},
-	times: {
-		body: '<path fill="currentColor" d="M14 13h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-2v1h-1v1H9v1H8v1H7v1H6v1H5v1H4v1H3v-1H2v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-2H9v-1H8V9H7V8H6V7H5V6H4V5H3V4H2V3h1V2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h2V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1z"/>',
-		width: 24,
-		height: 24,
-	},
-	'times-circle': {
-		body: '<path fill="currentColor" d="M14 13h1v1h1v1h1v1h-1v1h-1v-1h-1v-1h-1v-1h-2v1h-1v1H9v1H8v-1H7v-1h1v-1h1v-1h1v-2H9v-1H8V9H7V8h1V7h1v1h1v1h1v1h2V9h1V8h1V7h1v1h1v1h-1v1h-1v1h-1z"/><path fill="currentColor" d="M22 9V7h-1V5h-1V4h-1V3h-2V2h-2V1H9v1H7v1H5v1H4v1H3v2H2v2H1v6h1v2h1v2h1v1h1v1h2v1h2v1h6v-1h2v-1h2v-1h1v-1h1v-2h1v-2h1V9zm-1 6h-1v2h-1v2h-2v1h-2v1H9v-1H7v-1H5v-2H4v-2H3V9h1V7h1V5h2V4h2V3h6v1h2v1h2v2h1v2h1z"/>',
-		width: 24,
-		height: 24,
-	},
-	users: {
-		body: '<path fill="currentColor" d="M19 18v-1h-1v-1h-2v-1H8v1H6v1H5v1H4v3h1v1h14v-1h1v-3zM8 18v-1h8v1h2v2H6v-2zm7-11V6h-1V5h-4v1H9v1H8v4h1v1h1v1h4v-1h1v-1h1V7zm-5 4V7h4v4zM7 5h1v1H7v2H5V7H4V5h1V4h2zm0 7h1v1H2v-1H1v-2h1V9h5zm10-6h-1V5h1V4h2v1h1v2h-1v1h-2zm6 4v2h-1v1h-6v-1h1V9h5v1z"/>',
-		width: 24,
-		height: 24,
-	},
-	'pixelarticons:circle': {
-		body: '<path fill="currentColor" d="M6 2h12v2H6zm0 18h12v2H6zM2 6h2v12H2zm18 0h2v12h-2zm-2-2h2v2h-2zm0 14h2v2h-2zM4 4h2v2H4zm0 14h2v2H4z"/>',
-		width: 24,
-		height: 24,
-	},
-	'pixelarticons:moon': {
 		body: '<path fill="currentColor" d="M18 22H8v-2h10zM8 20H6v-2h2zm12 0h-2v-2h2zM6 18H4v-2h2zm16 0h-2v-4h-2v-2h2v-2h2zM4 16H2V6h2zm14 0h-6v-2h6zm-6-2h-2v-2h2zm-2-2H8V6h2zM6 6H4V4h2zm8-2h-2v2h-2V4H6V2h8z"/>',
 		width: 24,
 		height: 24,
 	},
-	'pixelarticons:sun': {
+	refresh: {
+		body: '<path fill="currentColor" d="M13 20H9v-2h4zm6-4h2v2h-2v2h-2v-2h-2v-2h2V8h2zM9 18H7v-2h2zM7 6h2v2H7v8H5V8H3V6h2V4h2zm8 10h-2v-2h2zm8 0h-2v-2h2zM3 10H1V8h2zm8 0H9V8h2zm6-2h-2V6h2zm-2-2h-4V4h4z"/>',
+		width: 24,
+		height: 24,
+	},
+	search: {
+		body: '<path fill="currentColor" d="M22 22h-2v-2h2zm-2-2h-2v-2h2zm-6-2H6v-2h8zm4 0h-2v-2h2zM6 16H4v-2h2zm10 0h-2v-2h2zM4 14H2V6h2zm14 0h-2V6h2zM6 6H4V4h2zm10 0h-2V4h2zm-2-2H6V2h8z"/>',
+		width: 24,
+		height: 24,
+	},
+	sparkles: {
+		body: '<g fill="currentColor"><path d="M11 1h2v4h-2zm0 22h2v-4h-2zM9 5h2v4H9zm0 14h2v-4H9zm4-14h2v4h-2zm0 14h2v-4h-2zM5 9h4v2H5zm14 0h-4v2h4zM1 11h4v2H1zm22 0h-4v2h4zM5 13h4v2H5zm14 0h-4v2h4zm0-12h2v6h-2z"/><path d="M17 3h6v2h-6zM3 17h2v2H3zm-2 2h2v2H1zm2 2h2v2H3zm2-2h2v2H5z"/></g>',
+		width: 24,
+		height: 24,
+	},
+	'square-alert': {
+		body: '<path fill="currentColor" d="M4 2h16v2H4zm0 18h16v2H4zM20 4h2v16h-2zM2 4h2v16H2zm9 2h2v8h-2zm0 10h2v2h-2z"/>',
+		width: 24,
+		height: 24,
+	},
+	sun: {
 		body: '<path fill="currentColor" d="M13 22h-2v-3h2zm-6-3H5v-2h2zm12 0h-2v-2h2zm-4-2H9v-2h6zm-6-2H7V9h2zm8 0h-2V9h2zM5 13H2v-2h3zm17 0h-3v-2h3zm-7-4H9V7h6zM7 7H5V5h2zm12 0h-2V5h2zm-6-2h-2V2h2z"/>',
+		width: 24,
+		height: 24,
+	},
+	users: {
+		body: '<path fill="currentColor" d="M5 2h6v2H5zm10 0h4v2h-4zM5 10h6v2H5zm10 0h4v2h-4zm4-6h2v6h-2zm-8 0h2v6h-2zM3 4h2v6H3zM0 18h2v4H0zm14 0h2v4h-2zm8 0h2v4h-2zM4 14h8v2H4zm12 0h4v2h-4zM2 16h2v2H2zm10 0h2v2h-2zm8 0h2v2h-2z"/>',
 		width: 24,
 		height: 24,
 	},

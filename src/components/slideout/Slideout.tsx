@@ -82,7 +82,7 @@ export const Slideout = (props: SlideoutProps) => {
 				aria-haspopup={'dialog'}
 				aria-label={`Open ${options.label}`}
 			>
-				<Icon name={'bars'} size={'lg'} />
+				<Icon name={'menu'} />
 			</Button>
 
 			<Overlay
@@ -108,7 +108,7 @@ export const Slideout = (props: SlideoutProps) => {
 						variant={'unstyled'}
 						data-autofocus
 					>
-						<Icon name={'times'} size={'2xl'} />
+						<Icon name={'close'} />
 					</Button>
 				</header>
 

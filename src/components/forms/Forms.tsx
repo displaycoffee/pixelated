@@ -212,7 +212,7 @@ export const Select = (props: SelectProps) => {
 				<select {...selectAttributes} {...rest}>
 					{children}
 				</select>
-				<Icon name={icon ?? 'angle-down'} />
+				<Icon name={icon ?? 'chevron-down'} />
 			</PixelFrame>
 			<FormFieldDetails description={description} descriptionId={descriptionId} error={error} errorId={errorId} />
 		</FormField>
