@@ -1,6 +1,6 @@
 {
 	"breakpoint": {
-		"xs": { "$value": "428px" },
+		"xs": { "$value": "458px" },
 		"sm": { "$value": "668px" },
 		"md": { "$value": "768px" },
 		"lg": { "$value": "992px" },

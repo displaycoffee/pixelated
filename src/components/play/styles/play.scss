@@ -179,11 +179,6 @@
 						flex: 1 1 100%;
 						min-width: 1px;
 					}
-					h2 {
-						font-family: theme.$font-family-body;
-						font-size: functions.em(14px, 'rem');
-						font-weight: theme.$font-weight-body;
-					}
 				}
 				.hints {
 					.list-unordered > li {
@@ -210,11 +205,17 @@
 				.tv-screen-top {
 					.info {
 						flex-flow: nowrap;
+						align-items: center;
+						&:has(.flawless-victory) {
+							align-items: flex-start;
+							.points {
+								@include mixins.position($type: relative, $top: 3px);
+							}
+						}
 						h2 {
 							flex: 0 1 auto;
 						}
 						.points {
-							@include mixins.position($type: relative, $top: 2px);
 							flex: 1 1 0%;
 							justify-content: flex-end;
 							margin-left: auto;

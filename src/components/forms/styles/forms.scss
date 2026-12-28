@@ -79,10 +79,12 @@
 		height: $forms-button-height;
 		line-height: $forms-button-height;
 		.button-label {
+			@include mixins.position($type: relative, $top: 1px);
+			font-size: functions.em(8px, 'rem');
 			font-family: theme.$font-family-header;
-			font-weight: 600;
-			line-height: 1.5;
-			text-transform: uppercase;
+			font-weight: 700;
+			line-height: 1;
+			text-transform: theme.$font-transform-header;
 			@include mixins.ellipsis;
 		}
 	}

@@ -127,9 +127,6 @@
 			&:after {
 				background-color: #3b271d;
 			}
-			.button .button-label {
-				font-size: functions.em(14px, 'rem');
-			}
 			.alert {
 				padding: theme.$spacing-x2;
 				margin: 0 0 theme.$spacing-x4 0;
@@ -160,7 +157,7 @@
 				@include mixins.flex-layout((flex-flow: column nowrap));
 			}
 			.tv-screen {
-				min-height: 430px; // fits the level with every element showing (status, errors, three hints), so every screen is the same size
+				min-height: 435px; // fits the level with every element showing (status, errors, three hints), so every screen is the same size
 				&:before {
 					--pixel-fill: #202020;
 					@include pixels-mixins.pixel-gradient-tv;
@@ -218,7 +215,7 @@
 		.container-tv {
 			.tv {
 				.tv-screen {
-					min-height: 395px;
+					min-height: 410px;
 				}
 			}
 		}
@@ -228,6 +225,7 @@
 			.tv {
 				.tv-screen {
 					flex: 1 1 0%;
+					min-height: 400px;
 				}
 				.tv-controls {
 					&.tv-controls-bottom {

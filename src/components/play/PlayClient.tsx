@@ -444,7 +444,7 @@ const Level = () => {
 			<PixelTV controlsBottom={controlsBottom} controlsSide={controlsSide}>
 				<div className="tv-screen-section tv-screen-top">
 					<div className="info flex flex-wrap">
-						<h2>Level {playUtils.getLevelNumber(current.level)}</h2>
+						<h2 className="h4">Level {playUtils.getLevelNumber(current.level)}</h2>
 						<Points />
 					</div>
 
@@ -610,7 +610,7 @@ const Settings = (props: SettingsProps) => {
 	return (
 		<div className="settings">
 			<PixelTV controlsBottom={toolbarForm} controlsSide={toolbarForm}>
-				<h2 className="h4">Choose settings</h2>
+				<h2 className="h4">Choose Settings</h2>
 
 				{state.error ? <Alert>{state.error}</Alert> : null}
 

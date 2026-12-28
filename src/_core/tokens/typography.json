@@ -6,7 +6,7 @@
 		},
 		"size": {
 			"body": { "$value": "100%", "$extensions": { "sass": false } },
-			"header": { "$value": "98%", "$extensions": { "sass": false } }
+			"header": { "$value": "145%", "$extensions": { "sass": false } }
 		},
 		"src": {
 			"body": { "$value": "local('Courier New')", "$extensions": { "sass": false } },
@@ -21,11 +21,11 @@
 		},
 		"name": {
 			"body": { "$value": "JetBrains Mono", "$extensions": { "sass": false } },
-			"header": { "$value": "Pixelify Sans", "$extensions": { "sass": false } }
+			"header": { "$value": "Pixel Operator 8", "$extensions": { "sass": false } }
 		},
 		"path": {
 			"body": { "$value": "/assets/fonts/jetbrains-mono", "$extensions": { "sass": false } },
-			"header": { "$value": "/assets/fonts/pixelify-sans", "$extensions": { "sass": false } }
+			"header": { "$value": "/assets/fonts/pixel-operator-8", "$extensions": { "sass": false } }
 		},
 		"size": {
 			"$type": "dimension",
@@ -38,7 +38,7 @@
 			"body-bold": { "$value": "{font.path.body}-700.woff2", "$extensions": { "sass": false } },
 			"body-bold-italic": { "$value": "{font.path.body}-700-italic.woff2", "$extensions": { "sass": false } },
 			"header": { "$value": "{font.path.header}-400.woff2", "$extensions": { "sass": false } },
-			"header-bold": { "$value": "{font.path.header}-600.woff2", "$extensions": { "sass": false } }
+			"header-bold": { "$value": "{font.path.header}-700.woff2", "$extensions": { "sass": false } }
 		},
 		"style": {
 			"body": { "$value": "italic" },
@@ -46,7 +46,7 @@
 		},
 		"transform": {
 			"body": { "$value": false },
-			"header": { "$value": false }
+			"header": { "$value": "uppercase" }
 		},
 		"weight": {
 			"$type": "fontWeight",
