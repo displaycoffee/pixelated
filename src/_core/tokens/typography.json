@@ -27,6 +27,12 @@
 			"body": { "$value": "/assets/fonts/jetbrains-mono", "$extensions": { "sass": false } },
 			"header": { "$value": "/assets/fonts/pixel-operator-8", "$extensions": { "sass": false } }
 		},
+		"preload": {
+			"body": { "$value": true, "$extensions": { "sass": false } },
+			"body-bold": { "$value": true, "$extensions": { "sass": false } },
+			"header": { "$value": true, "$extensions": { "sass": false } },
+			"header-bold": { "$value": true, "$extensions": { "sass": false } }
+		},
 		"size": {
 			"$type": "dimension",
 			"base": { "$value": "16px" },

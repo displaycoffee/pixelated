@@ -166,7 +166,7 @@
 					background-color: #191919;
 				}
 				// Light text on the dark screen: set here and inherited, with headings and links (which set their own colors) told to inherit too
-				&, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, a, a:hover {
+				&, h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6, a, a:hover {
 					color: #fdfdfd;
 				}
 			}
