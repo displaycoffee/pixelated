@@ -7,9 +7,9 @@ import Link from 'next/link';
 /* Components */
 import { Alert } from '@/components/alert/Alert';
 import { Button } from '@/components/forms/Forms';
-import { ContainerFull } from '@/layout/container/Container';
+import { ContainerCompact } from '@/layout/container/Container';
 
-// Note: this renders in the root layout rather than a route group layout, so it adds its own Content wrapper
+// Note: this renders in the root layout rather than a route group layout, so it adds the whole compact container (header, navigation, content, and footer)
 export default function Error({ error, retry }: AppErrorProps) {
 	// Log error if in dev
 	useEffect(() => {
@@ -17,12 +17,12 @@ export default function Error({ error, retry }: AppErrorProps) {
 	}, [error]);
 
 	return (
-		<ContainerFull>
+		<ContainerCompact>
 			<Alert>
 				<p>
 					Something went wrong. <Button label={'Try again'} variant={'link'} onClick={() => retry()} /> or <Link href="/">go back</Link>.
 				</p>
 			</Alert>
-		</ContainerFull>
+		</ContainerCompact>
 	);
 }

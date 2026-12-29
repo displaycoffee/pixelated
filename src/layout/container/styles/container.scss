@@ -40,12 +40,11 @@
 			background-color: theme.$color-bg;
 		}
 	}
-	.container, .container-compact {
-		margin-right: auto;
-	}
 	.container {
-		margin-left: max(0px, round(down, (100% - #{theme.$container-width}) / 2, 1px));
-		max-width: theme.$container-width;
+		--container-max: #{theme.$compact-width};
+		max-width: var(--container-max);
+		margin-right: auto;
+		margin-left: max(0px, round(down, (100% - var(--container-max)) / 2, 1px));
 		padding: 0 theme.$spacing-x4;
 		& > * {
 			margin: 0 0 theme.$spacing-x8 0;
@@ -54,9 +53,13 @@
 			}
 		}
 	}
-	.container-compact {
-		margin-left: max(0px, round(down, (100% - #{theme.$compact-width}) / 2, 1px));
-		max-width: theme.$compact-width;
+	.container-wide {
+		--container-max: #{theme.$container-width};
+	}
+	.container-middle {
+		& > *:last-child {
+			margin: 0 0 theme.$spacing-x8 0;
+		}
 	}
 	.main {
 		.main-layout {

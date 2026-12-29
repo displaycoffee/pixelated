@@ -20,6 +20,16 @@ import { ThemeToggle } from '@/components/theme-toggle/ThemeToggle';
 export const Container = (props: ContainerProps) => {
 	const { children } = props;
 
+	return (
+		<div id="index" tabIndex={-1}>
+			{children}
+
+			<ThemeToggle />
+		</div>
+	);
+};
+
+export const ContainerTop = () => {
 	// Slideout options
 	const slideoutOptions = {
 		hideDesktop: true,
@@ -28,36 +38,68 @@ export const Container = (props: ContainerProps) => {
 	};
 
 	return (
-		<div id="index" tabIndex={-1}>
-			<div className="container">
-				<ContainerBody defaultPrefix={'index'} />
+		<>
+			<ContainerBody defaultPrefix={'index'} />
 
-				<a href="#main-content" className="skip-link sr-only no-decoration">
-					Skip to main content
-				</a>
+			<a href="#main-content" className="skip-link sr-only no-decoration">
+				Skip to main content
+			</a>
 
-				<Header />
+			<Header />
 
-				<Navigation data={navigationHeader} hideMobile={true} label={'Header Navigation'} />
+			<Navigation data={navigationHeader} hideMobile={true} label={'Header Navigation'} />
 
-				<Slideout options={slideoutOptions}>
-					<Navigation data={navigationHeader} direction={'vertical'} disableTransition={true} label={'Mobile Navigation'} />
-				</Slideout>
+			<Slideout options={slideoutOptions}>
+				<Navigation data={navigationHeader} direction={'vertical'} disableTransition={true} label={'Mobile Navigation'} />
+			</Slideout>
+		</>
+	);
+};
 
-				<ContainerMain>{children}</ContainerMain>
+export const ContainerBottom = () => {
+	return (
+		<>
+			<Footer />
 
-				<Footer />
+			<ButtonScroll target={'#index'} label={'Scroll to top'} />
+		</>
+	);
+};
 
-				<ButtonScroll target={'#index'} label={'Scroll to top'} />
-			</div>
+export const ContainerCompact = (props: ContainerLayoutProps) => {
+	const { children } = props;
 
-			<ThemeToggle />
+	return (
+		<div className="container">
+			<ContainerTop />
+
+			<ContainerMain>
+				<Content>{children}</Content>
+			</ContainerMain>
+
+			<ContainerBottom />
 		</div>
 	);
 };
 
-export const ContainerFull = (props: ContainerLayoutProps) => {
+export const ContainerWide = (props: ContainerLayoutProps) => {
 	const { children } = props;
 
-	return <Content>{children}</Content>;
+	return (
+		<>
+			<div className="container">
+				<ContainerTop />
+			</div>
+
+			<div className="container container-wide container-middle">
+				<ContainerMain>
+					<Content>{children}</Content>
+				</ContainerMain>
+			</div>
+
+			<div className="container">
+				<ContainerBottom />
+			</div>
+		</>
+	);
 };

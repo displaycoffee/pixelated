@@ -70,7 +70,7 @@ export const PixelTV = (props: PixelTVProps) => {
 	);
 
 	return (
-		<div className="container-compact container-tv">
+		<div className="container-tv">
 			<PixelFrame className={className} {...rest}>
 				<PixelFrame className={'tv-screen column'}>{children}</PixelFrame>
 				{controlsSide ? <PixelFrame className={'tv-controls tv-controls-side column'}>{controlsSide}</PixelFrame> : null}

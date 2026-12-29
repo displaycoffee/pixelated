@@ -16,8 +16,8 @@
 	$alert-spacing: theme.$spacing-x4; // spacing for alert
 	$alert-border-left-width: 5px; // make left border larger
 	$alert-border-radius: null; // alert border radius
-	$alert-icon-size: theme.$icon-xl; // size of icon
-	$alert-icon-vertical: 1px; // top vertical alignment of icon
+	$alert-icon-size: theme.$icon-md; // size of icon
+	$alert-icon-vertical: -3px; // top vertical alignment of icon
 
 	// Style block
 
@@ -30,6 +30,7 @@
 		border-radius: $alert-border-radius;
 		.alert-icon, .alert-message {
 			min-width: 1px;
+			color: theme.$color-error-border;
 		}
 		.alert-icon {
 			flex: 0 1 auto;
@@ -37,17 +38,21 @@
 			@if $alert-icon-vertical {
 				@include mixins.position($type: relative, $top: $alert-icon-vertical);
 			}
-			color: theme.$color-error-border;
 			svg {
 				@include mixins.sizing(100%);
 			}
 		}
 		.alert-message {
 			flex: 1 1 0%;
-			color: $alert-color-01;
+			@if $alert-color-01 {
+				a, .a {
+					color: $alert-color-01;
+					text-decoration-color: $alert-color-01;
+				}
+			}
 			@if $alert-color-02 {
 				a, .a {
-					&, &:active, &:hover {
+					&:active, &:hover {
 						color: $alert-color-02;
 						text-decoration-color: $alert-color-02;
 					}
@@ -58,21 +63,21 @@
 	.alert-warning {
 		background-color: theme.$color-warning-bg;
 		border-color: theme.$color-warning-border;
-		.alert-icon {
+		.alert-icon, .alert-message {
 			color: theme.$color-warning-border;
 		}
 	}
 	.alert-info {
 		background-color: theme.$color-info-bg;
 		border-color: theme.$color-info-border;
-		.alert-icon {
+		.alert-icon, .alert-message {
 			color: theme.$color-info-border;
 		}
 	}
 	.alert-success {
 		background-color: theme.$color-success-bg;
 		border-color: theme.$color-success-border;
-		.alert-icon {
+		.alert-icon, .alert-message {
 			color: theme.$color-success-border;
 		}
 	}

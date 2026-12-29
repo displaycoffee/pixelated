@@ -2,7 +2,7 @@
 	"color": {
 		"$type": "color",
 		"active": { "$value": "#4762cb" },
-		"alert-body": { "$value": "#333333" },
+		"alert-body": { "$value": "#1a1a1a" },
 		"alert-link": { "$value": "#000000" },
 		"bg": { "$value": "#f5f5f5", "$extensions": { "dark": "#1a1a1a" } },
 		"black": { "$value": "#000000" },

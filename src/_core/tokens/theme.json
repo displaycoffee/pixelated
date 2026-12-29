@@ -9,7 +9,7 @@
 	},
 	"color": {
 		"active": "#4762cb",
-		"alert-body": "#333333",
+		"alert-body": "#1a1a1a",
 		"alert-link": "#000000",
 		"bg": "#f5f5f5",
 		"bg-dark": "#1a1a1a",
@@ -103,10 +103,10 @@
 		"2xl": "96px"
 	},
 	"container": {
-		"width": "1600px"
+		"width": "1400px"
 	},
 	"compact": {
-		"width": "768px"
+		"width": "808px"
 	},
 	"spacing": {
 		"x1": "5px",

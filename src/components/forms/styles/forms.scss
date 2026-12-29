@@ -62,6 +62,7 @@
 	$forms-button-spacing: 0 theme.$spacing-x4; // button spacing
 	$forms-button-height: 36px; // button height
 	$forms-button-border-width: 1px; // button border width
+	$forms-button-text-shadow: 1px 1px 0; // values for text shadow on buttons
 
 	// Style block
 
@@ -83,9 +84,9 @@
 		font-weight: theme.$font-weight-body;
 		text-transform: theme.$font-transform-header;	
 		&, &:hover {
-			text-shadow: 1px 1px 0 theme.$color-black;
+			text-shadow: $forms-button-text-shadow theme.$color-black;
 			.icon-wrapper .icon {
-				filter: drop-shadow(1px 1px 0 theme.$color-black);
+				filter: drop-shadow($forms-button-text-shadow theme.$color-black);
 			}
 		}
 		.button-label {
@@ -98,42 +99,42 @@
 		background-color: $forms-button-color-01;
 		border-color: $forms-button-color-02;
 		color: $forms-button-color-03;
-		text-shadow: 1px 1px 0 $forms-button-color-02;
+		text-shadow: $forms-button-text-shadow $forms-button-color-02;
 		&:hover {
 			background-color: $forms-button-color-04;
 			border-color: $forms-button-color-05;
 			color: $forms-button-color-06;
 		}
 		.icon-wrapper .icon {
-			filter: drop-shadow(1px 1px 0 $forms-button-color-02);
+			filter: drop-shadow($forms-button-text-shadow $forms-button-color-02);
 		}
 	}
 	.button-secondary {
 		background-color: $forms-button-color-07;
 		border-color: $forms-button-color-08;
 		color: $forms-button-color-09;
-		text-shadow: 1px 1px 0 $forms-button-color-08;
+		text-shadow: $forms-button-text-shadow $forms-button-color-08;
 		&:hover {
 			background-color: $forms-button-color-10;
 			border-color: $forms-button-color-11;
 			color: $forms-button-color-12;
 		}
 		.icon-wrapper .icon {
-			filter: drop-shadow(1px 1px 0 $forms-button-color-08);
+			filter: drop-shadow($forms-button-text-shadow $forms-button-color-08);
 		}
 	}
 	.button-tertiary {
 		background-color: $forms-button-color-13;
 		border-color: $forms-button-color-14;
 		color: $forms-button-color-15;
-		text-shadow: 1px 1px 0 $forms-button-color-14;
+		text-shadow: $forms-button-text-shadow $forms-button-color-14;
 		&:hover {
 			background-color: $forms-button-color-16;
 			border-color: $forms-button-color-17;
 			color: $forms-button-color-18;
 		}
 		.icon-wrapper .icon {
-			filter: drop-shadow(1px 1px 0 $forms-button-color-14);
+			filter: drop-shadow($forms-button-text-shadow $forms-button-color-14);
 		}
 	}
 	.pixel-circle, .pixel-frame {
