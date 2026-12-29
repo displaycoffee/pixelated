@@ -3,6 +3,7 @@
 	"$default": "pixelarticons",
 	"pixelarticons": [
 		"camera",
+		"check-double",
 		"checkbox-on",
 		"chevron-down",
 		"chevron-left",

@@ -180,7 +180,7 @@
 					background-color: #3c5f9f;
 				}
 				&.tv-controls-bottom {
-					min-height: 117px; // fits the level's guess form and toolbar, so the panel is the same size on every screen
+					min-height: 11px; // fits the level's guess form and toolbar, so the panel is the same size on every screen
 				}
 			}
 		}
@@ -229,11 +229,11 @@
 				}
 				.tv-controls {
 					&.tv-controls-bottom {
-						min-height: 77px;
+						min-height: 78px;
 					}
 					&.tv-controls-side {
-						flex: 0 1 auto;
-						width: 30%;
+						flex: 0 0 auto;
+						width: 219px;
 					}
 				}
 			}

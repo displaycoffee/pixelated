@@ -112,12 +112,20 @@ type PlayContext = {
 type PlayContextValues = {
 	dispatch: Dispatch<GameActionType>;
 	game: GameType;
+	transitions: {
+		[key: string]: {
+			name: string;
+			selector: string;
+		};
+	};
 };
 
 type PlayOverlay = {
 	content: string;
 	header: string;
 	isOpen: boolean;
+	labelAccept?: string;
+	labelCancel?: string;
 	onClose: () => void;
 	onConfirm: (e: MouseEvent<HTMLButtonElement>) => void;
 };

@@ -16,8 +16,11 @@ export const PlayContextProvider = ({ children }: PlayContextProps) => {
 	const [game, dispatch] = useReducer(gameUtils.reducer, gameUtils.initialState);
 
 	const values: PlayContextValuesType = {
-		game,
 		dispatch,
+		game,
+		transitions: {
+			tvScreen: { name: 'tv-screen', selector: '.tv-screen' },
+		},
 	};
 
 	return <PlayContext value={values}>{children}</PlayContext>;

@@ -134,12 +134,14 @@
 				.toolbar-form {
 					.form {
 						flex-wrap: nowrap;
-						.form-field, .form-actions {
+						.form-field {
 							flex: 1 1 0%;
 						}
 						.form-actions {
+							flex: 0 1 auto;
 							.button {
 								width: auto;
+								min-width: 119px;
 							}
 						}
 					}
@@ -231,7 +233,7 @@
 			.tv-controls.tv-controls-bottom {
 				.toolbar-form {
 					.form-actions .button {
-						min-width: 120px;
+						min-width: 124px;
 					}
 				}
 				.toolbar-actions {
@@ -269,6 +271,11 @@
 		--play-overlay-header: 60px; // height of the dark header band, from the top of the frame
 		width: min(100% - #{theme.$spacing-x4 * 2}, 420px); // narrower on desktop, but never too narrow on phones
 		background-color: transparent;
+		margin: 0;
+		inset: auto;
+		top: round(down, 50%, 1px);
+		left: round(down, 50%, 1px);
+		translate: round(down, -50%, 1px) round(down, -50%, 1px);
 		.overlay-content {
 			& > .pixel-frame {
 				&:before {
@@ -301,7 +308,7 @@
 					color: #1a1a1a;
 					.play-overlay-actions {
 						.button {
-							min-width: 75px;
+							min-width: 100px;
 							& ~ .button {
 								margin: 0 0 0 theme.$spacing-x1;
 							}

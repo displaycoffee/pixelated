@@ -41,9 +41,10 @@
 		}
 	}
 	.container, .container-compact {
-		margin: 0 auto;
+		margin-right: auto;
 	}
 	.container {
+		margin-left: max(0px, round(down, (100% - #{theme.$container-width}) / 2, 1px));
 		max-width: theme.$container-width;
 		padding: 0 theme.$spacing-x4;
 		& > * {
@@ -54,6 +55,7 @@
 		}
 	}
 	.container-compact {
+		margin-left: max(0px, round(down, (100% - #{theme.$compact-width}) / 2, 1px));
 		max-width: theme.$compact-width;
 	}
 	.main {

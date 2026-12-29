@@ -60,7 +60,7 @@
 	// Configuration
 	
 	$forms-button-spacing: 0 theme.$spacing-x4; // button spacing
-	$forms-button-height: 35px; // button height
+	$forms-button-height: 36px; // button height
 	$forms-button-border-width: 1px; // button border width
 
 	// Style block
@@ -78,13 +78,19 @@
 		}
 		height: $forms-button-height;
 		line-height: $forms-button-height;
+		font-size: functions.em(8px, 'rem');
+		font-family: theme.$font-family-header;
+		font-weight: theme.$font-weight-body;
+		text-transform: theme.$font-transform-header;	
+		&, &:hover {
+			text-shadow: 1px 1px 0 theme.$color-black;
+			.icon-wrapper .icon {
+				filter: drop-shadow(1px 1px 0 theme.$color-black);
+			}
+		}
 		.button-label {
 			@include mixins.position($type: relative, $top: 1px);
-			font-size: functions.em(8px, 'rem');
-			font-family: theme.$font-family-header;
-			font-weight: 700;
 			line-height: 1;
-			text-transform: theme.$font-transform-header;
 			@include mixins.ellipsis;
 		}
 	}
@@ -92,30 +98,42 @@
 		background-color: $forms-button-color-01;
 		border-color: $forms-button-color-02;
 		color: $forms-button-color-03;
+		text-shadow: 1px 1px 0 $forms-button-color-02;
 		&:hover {
 			background-color: $forms-button-color-04;
 			border-color: $forms-button-color-05;
 			color: $forms-button-color-06;
+		}
+		.icon-wrapper .icon {
+			filter: drop-shadow(1px 1px 0 $forms-button-color-02);
 		}
 	}
 	.button-secondary {
 		background-color: $forms-button-color-07;
 		border-color: $forms-button-color-08;
 		color: $forms-button-color-09;
+		text-shadow: 1px 1px 0 $forms-button-color-08;
 		&:hover {
 			background-color: $forms-button-color-10;
 			border-color: $forms-button-color-11;
 			color: $forms-button-color-12;
+		}
+		.icon-wrapper .icon {
+			filter: drop-shadow(1px 1px 0 $forms-button-color-08);
 		}
 	}
 	.button-tertiary {
 		background-color: $forms-button-color-13;
 		border-color: $forms-button-color-14;
 		color: $forms-button-color-15;
+		text-shadow: 1px 1px 0 $forms-button-color-14;
 		&:hover {
 			background-color: $forms-button-color-16;
 			border-color: $forms-button-color-17;
 			color: $forms-button-color-18;
+		}
+		.icon-wrapper .icon {
+			filter: drop-shadow(1px 1px 0 $forms-button-color-14);
 		}
 	}
 	.pixel-circle, .pixel-frame {
@@ -297,7 +315,7 @@
 	// Configuration
 	
 	$forms-input-spacing: 0 theme.$spacing-x2; // input spacing
-	$forms-input-height: 35px; // input height
+	$forms-input-height: 36px; // input height
 	$forms-input-border-width: 1px; // input border width
 	$forms-input-color-type-size: 30px; // size of color input
 
@@ -369,7 +387,7 @@
 	// Configuration
 	
 	$forms-select-spacing: 0 theme.$spacing-x8 0 theme.$spacing-x2; // select spacing
-	$forms-select-height: 35px; // select height
+	$forms-select-height: 36px; // select height
 	$forms-select-border-width: 1px; // select border width
 
 	// Style block

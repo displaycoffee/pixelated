@@ -37,7 +37,7 @@ export const PlayClient = (props: PlayClientProps) => {
 };
 
 const PlayOverlay = (props: PlayOverlayProps) => {
-	const { content, header, isOpen, onClose, onConfirm } = props;
+	const { content, header, isOpen, labelAccept = 'Confirm', labelCancel = 'Cancel', onClose, onConfirm } = props;
 	const titleId = useId();
 
 	// Note: aria-labelledby names the dialog with its title, so screen readers announce more than "dialog"
@@ -55,8 +55,12 @@ const PlayOverlay = (props: PlayOverlayProps) => {
 				<div className="play-overlay-content margin-trim">
 					<p>{content}</p>
 					<div className="play-overlay-actions">
-						<Button label={'Yes'} className={'play-overlay-action-yes'} variant={'secondary'} onClick={(e) => onConfirm(e)} />
-						<Button label={'No'} className={'play-overlay-action-no'} variant={'tertiary'} onClick={() => onClose()} />
+						<Button label={labelAccept} className={'play-overlay-action-accept'} variant={'secondary'} onClick={(e) => onConfirm(e)}>
+							<Icon name={'check-double'} />
+						</Button>
+						<Button label={labelCancel} className={'play-overlay-action-cancel'} variant={'tertiary'} onClick={() => onClose()}>
+							<Icon name={'close'} />
+						</Button>
 					</div>
 				</div>
 			</PixelFrame>
@@ -65,11 +69,11 @@ const PlayOverlay = (props: PlayOverlayProps) => {
 };
 
 const GameOver = () => {
-	const { dispatch, game } = usePlayContext();
+	const { dispatch, game, transitions } = usePlayContext();
 	const { scoreSubmitted } = game;
 	const isDesktop = useRespond(context.theme.breakpoints.md);
 	// Note: New Game only transitions the TV screen, like in the levels
-	const handleScreenTransition = useViewTransition({ name: 'tv-screen', selector: '.tv-screen' });
+	const handleScreenTransition = useViewTransition(transitions.tvScreen);
 	const handlePageTransition = useViewTransition(); // the scoreboard link leaves the page, so it uses the page transition like the navigation links
 
 	// Determine when to show the screen status or the New Game confirm
@@ -212,7 +216,7 @@ const GameOver = () => {
 };
 
 const Level = () => {
-	const { dispatch, game } = usePlayContext();
+	const { dispatch, game, transitions } = usePlayContext();
 	const { current, levels } = game;
 	const isSmallUp = useRespond(context.theme.breakpoints.sm);
 	const isDesktop = useRespond(context.theme.breakpoints.md);
@@ -308,7 +312,7 @@ const Level = () => {
 
 	// Configurations for toolbar actions
 	// Note: level changes and New Game only transition the TV screen, so the page transition stays with the navigation links
-	const handleScreenTransition = useViewTransition({ name: 'tv-screen', selector: '.tv-screen' });
+	const handleScreenTransition = useViewTransition(transitions.tvScreen);
 	const isFinal = current.level == 'level5';
 	const hasPrevious = current.level != 'level1';
 	const hasNext = status != 'pending';
@@ -535,9 +539,9 @@ const Points = () => {
 
 const Settings = (props: SettingsProps) => {
 	const { settings } = props;
-	const { dispatch } = usePlayContext();
+	const { dispatch, transitions } = usePlayContext();
 	const formId = 'settings-form';
-	const handleScreenTransition = useViewTransition({ name: 'tv-screen', selector: '.tv-screen' });
+	const handleScreenTransition = useViewTransition(transitions.tvScreen);
 
 	// Get default settings
 	const getDefaultValue = (setting: SettingType) => setting.values.find((value) => value.isDefault) ?? setting.values[0];
