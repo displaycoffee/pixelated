@@ -141,7 +141,10 @@
 							flex: 0 1 auto;
 							.button {
 								width: auto;
-								min-width: 119px;
+								min-width: 120px;
+								&:last-child {
+									min-width: 119px;
+								}
 							}
 						}
 					}
