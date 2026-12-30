@@ -31,7 +31,7 @@ type PixelFrameAttributes = {
 
 /* Type definitions */
 type PixelArt = {
-	name: 'cloud' | 'cloud-02' | 'moon' | 'snowflake' | 'snowflake-02' | 'star' | 'star-small' | 'star-sparkle' | 'sun';
+	name: 'cloud' | 'cloud-02' | 'moon' | 'snowflake' | 'snowflake-02' | 'star' | 'star-small' | 'star-sparkle' | 'sun' | 'sun-half';
 	size?: 1 | 2 | 3 | 4 | 5 | 6;
 };
 

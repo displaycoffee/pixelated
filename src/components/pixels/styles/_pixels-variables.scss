@@ -144,5 +144,19 @@ $pixel-art: (
 			'.......x.......',
 			'.......x.......',
 		)
-	)
+	),
+	'sun-half': (
+		'colors': (x: $yellow-x2, X: $yellow-x1),
+		'grid': (
+			'.......x.......',
+			'.......x.......',
+			'..x.........x..',
+			'.....xxxxx.....',
+			'....xXXXXXx....',
+			'...xXXXXXXXx...',
+			'...xXXXXXXXx...',
+			'xx.xXXXXXXXx.xx',
+			'...xXXXXXXXx...',
+		)
+	)	
 );
