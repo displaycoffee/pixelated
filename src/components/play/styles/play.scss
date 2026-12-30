@@ -311,10 +311,13 @@
 					color: theme.$color-black-x8;
 					.play-overlay-actions {
 						.button {
-							min-width: 100px;
+							min-width: 110px;
 							& ~ .button {
 								margin: 0 0 0 theme.$spacing-x1;
 							}
+						}
+						.play-overlay-action-accept {
+							min-width: 111px;
 						}
 					}
 				}

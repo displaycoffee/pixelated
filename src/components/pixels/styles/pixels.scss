@@ -122,10 +122,10 @@
 		.tv {
 			font-size: functions.em(12px, 'rem');
 			&:before {
-				--pixel-fill: #{theme.$color-brown-x3};
+				--pixel-fill: #{theme.$color-brown-x4};
 			}
 			&:after {
-				background-color: theme.$color-brown-x4;
+				background-color: theme.$color-brown-x5;
 			}
 			.alert {
 				padding: theme.$spacing-x2;
@@ -200,7 +200,7 @@
 			.tv-leg {
 				width: 24px;
 				&, .tv-leg-inner, .tv-leg-inner:before, .tv-leg-inner:after {
-					border-top: 4px solid theme.$color-brown-x4;
+					border-top: 4px solid theme.$color-brown-x5;
 				}
 				.tv-leg-inner {
 					width: 20px;

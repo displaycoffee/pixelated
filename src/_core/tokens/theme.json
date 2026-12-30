@@ -12,7 +12,7 @@
 		"active-dark": "#af91e1",
 		"alert-body": "#1a1a1a",
 		"alert-link": "#000000",
-		"bg": "#f5f5f5",
+		"bg": "#ccb3a2",
 		"bg-dark": "#1a1a1a",
 		"black-x1": "#2f2f2f",
 		"black-x2": "#2c2c2c",
@@ -30,10 +30,11 @@
 		"blue-x4": "#3c5f9f",
 		"body": "#1a1a1a",
 		"body-dark": "#f5f5f5",
-		"brown-x1": "#876656",
-		"brown-x2": "#604233",
-		"brown-x3": "#523526",
-		"brown-x4": "#3b271d",
+		"brown-x1": "#ccb3a2",
+		"brown-x2": "#876656",
+		"brown-x3": "#604233",
+		"brown-x4": "#523526",
+		"brown-x5": "#3b271d",
 		"button-primary-bg": "#7d61ab",
 		"button-primary-border": "#503e6d",
 		"button-primary-body": "#e2d5f9",
@@ -56,7 +57,7 @@
 		"error-border": "#cf0902",
 		"focus": "#666666",
 		"focus-dark": "#999999",
-		"form-field-bg": "#f5f5f5",
+		"form-field-bg": "#ccb3a2",
 		"form-field-bg-dark": "#1a1a1a",
 		"form-field-body": "#1a1a1a",
 		"form-field-body-dark": "#f5f5f5",
@@ -90,7 +91,7 @@
 		"red-x3": "#cc6868",
 		"red-x4": "#9f3c3c",
 		"required": "#f85149",
-		"scrollbar-bg": "#f5f5f5",
+		"scrollbar-bg": "#ccb3a2",
 		"scrollbar-bg-dark": "#1a1a1a",
 		"scrollbar-foreground": "#3c5f9f",
 		"scrollbar-foreground-dark": "#7096dd",
@@ -129,6 +130,10 @@
 		"lg": "48px",
 		"xl": "72px",
 		"2xl": "96px"
+	},
+	"background": {
+		"body": "url('/assets/images/theme/background-transparent-light.png')",
+		"body-dark": "url('/assets/images/theme/background-transparent-dark.png')"
 	},
 	"container": {
 		"width": "1400px"
