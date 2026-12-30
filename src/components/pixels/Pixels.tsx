@@ -2,7 +2,13 @@
 import './styles/pixels.scss';
 
 /* Scripts */
-import type { PixelCircleProps, PixelFrameProps, PixelsProps, PixelsColumnProps, PixelTVProps } from './scripts/pixels-types';
+import type { PixelArtProps, PixelCircleProps, PixelFrameProps, PixelTVProps, PixelsProps, PixelsColumnProps } from './scripts/pixels-types';
+
+export const PixelArt = (props: PixelArtProps) => {
+	const { name, size = 4 } = props;
+
+	return <div className={`pixel-art pixel-art-${name}`} style={{ '--pixel-size': `${size}px` }}></div>;
+};
 
 export const PixelCircle = (props: PixelCircleProps) => {
 	const { children, className: propClassName, size = 4, tag = 'div', thickness = 1, ...rest } = props;
@@ -77,7 +83,10 @@ export const PixelTV = (props: PixelTVProps) => {
 	return (
 		<div className="container-tv">
 			<PixelFrame className={className} {...rest}>
-				<PixelFrame className={'tv-screen column'}>{children}</PixelFrame>
+				<PixelFrame className={'tv-screen column'}>
+					<PixelArt name={'sun'} />
+					{children}
+				</PixelFrame>
 				{controlsSide ? <PixelFrame className={'tv-controls tv-controls-side column'}>{controlsSide}</PixelFrame> : null}
 				{controlsBottom ? <PixelFrame className={'tv-controls tv-controls-bottom column'}>{controlsBottom}</PixelFrame> : null}
 			</PixelFrame>

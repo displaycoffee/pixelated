@@ -1,8 +1,8 @@
 {
 	"background": {
 		"body": {
-			"$value": "url('/assets/images/theme/background-transparent-light.png')",
-			"$extensions": { "dark": "url('/assets/images/theme/background-transparent-dark.png')" }
+			"$value": "url('/assets/images/theme/background-transparent-light-01.png')",
+			"$extensions": { "dark": "url('/assets/images/theme/background-transparent-dark-01.png')" }
 		}
 	}
 }

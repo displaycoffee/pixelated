@@ -1,7 +1,11 @@
+// Sass modules
+@use 'sass:map';
+
 // Local Sass modules
 @use 'pkg:@displaycoffee/alexandria/functions';
 @use 'pkg:@displaycoffee/alexandria/mixins';
 @use '_pixels-mixins';
+@use '_pixels-variables';
 @use '_core/styles/_theme';
 
 // Fill color inside a frame, not inherited, so nested frames don't pick up a parent frame's fill
@@ -10,6 +14,22 @@
 	inherits: false;
 	initial-value: transparent;
 }
+
+//// PIXELS - ART
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	@each $name, $art in pixels-variables.$pixel-art {
+		$colors: map.get($art, 'colors');
+		$grid: map.get($art, 'grid');
+		@if not $colors or not $grid {
+			@error 'pixel-art: "#{$name}" needs colors and grid';
+		}		
+		.pixel-art-#{$name} {
+			@include pixels-mixins.pixel-art($colors, $grid);
+		}
+	}
 
 //// PIXELS - CIRCLE
 //// --------------------------------------------------------------------------
@@ -122,10 +142,10 @@
 		.tv {
 			font-size: functions.em(12px, 'rem');
 			&:before {
-				--pixel-fill: #{theme.$color-brown-x4};
+				--pixel-fill: #{theme.$color-brown-x3};
 			}
 			&:after {
-				background-color: theme.$color-brown-x5;
+				background-color: theme.$color-brown-x4;
 			}
 			.alert {
 				padding: theme.$spacing-x2;
@@ -200,7 +220,7 @@
 			.tv-leg {
 				width: 24px;
 				&, .tv-leg-inner, .tv-leg-inner:before, .tv-leg-inner:after {
-					border-top: 4px solid theme.$color-brown-x5;
+					border-top: 4px solid theme.$color-brown-x4;
 				}
 				.tv-leg-inner {
 					width: 20px;

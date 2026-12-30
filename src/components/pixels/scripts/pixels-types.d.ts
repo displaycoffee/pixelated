@@ -30,6 +30,11 @@ type PixelFrameAttributes = {
 };
 
 /* Type definitions */
+type PixelArt = {
+	name: 'sun';
+	size?: 2 | 4 | 8;
+};
+
 type PixelCircle = PixelCircleAttributes & PixelDiv & PixelDivOmit;
 
 type PixelCircleButton = PixelCircleAttributes & PixelButton & PixelButtonOmit;
@@ -37,6 +42,13 @@ type PixelCircleButton = PixelCircleAttributes & PixelButton & PixelButtonOmit;
 type PixelFrame = PixelFrameAttributes & PixelDiv & PixelDivOmit;
 
 type PixelFrameButton = PixelFrameAttributes & PixelButton & PixelButtonOmit;
+
+type PixelTV = {
+	children: ReactNode;
+	className?: string;
+	controlsBottom?: ReactNode;
+	controlsSide?: ReactNode;
+};
 
 type Pixels = {
 	className?: string;
@@ -47,20 +59,15 @@ type PixelsColumn = {
 	values?: string[][]; // columns of colors, top to bottom
 };
 
-type PixelTV = {
-	children: ReactNode;
-	className?: string;
-	controlsBottom?: ReactNode;
-	controlsSide?: ReactNode;
-};
-
 /* Export prop types */
+export type PixelArtProps = PixelArt;
+
 export type PixelCircleProps = PixelCircle | PixelCircleButton;
 
 export type PixelFrameProps = PixelFrame | PixelFrameButton;
 
+export type PixelTVProps = PixelTV;
+
 export type PixelsProps = Pixels;
 
 export type PixelsColumnProps = PixelsColumn;
-
-export type PixelTVProps = PixelTV;

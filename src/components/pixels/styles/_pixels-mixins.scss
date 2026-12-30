@@ -3,6 +3,10 @@
 @use 'sass:math';
 @use 'sass:map';
 @use 'sass:meta';
+@use 'sass:string';
+
+// Local Sass modules
+@use 'pkg:@displaycoffee/alexandria/mixins';
 
 // Position of $count cells along a grid of $grid cells, as a percentage (e.g. 4 of 16 is 25%)
 @function pixel-percent($count, $grid) {
@@ -43,6 +47,65 @@
 		@return calc(100% - #{$count * $pixel});
 	}
 	@return calc(100% - #{$pixel} * #{$count});
+}
+
+// Mixin to create pixel art using box-shadow
+//
+// Example $colors:
+// $colors: (y: #f1ba09, Y: #f3d36c);
+// 
+// Example $grid: 
+// $grid: (
+//    '..yyyy..',
+//    '.yYYYYy.',
+//    'yYYYYYYy'
+// );
+@mixin pixel-art($colors: false, $grid: false, $size: var(--pixel-size)) {
+	@if $grid != false and $colors != false {
+		$columns: list.length(string.split(list.nth($grid, 1), ''));
+		$rows: list.length($grid);
+		$box-shadow: ();
+
+		// Start shape styles
+		position: relative;
+		@include mixins.sizing(calc($columns * $size), calc($rows * $size));
+		&:before {
+			// Pseudo element to hold the actual box-shadow while parent is the total size
+			content: '';
+			display: block;
+			@include mixins.sizing($size, $size);
+			@include mixins.position($top: calc(-1 * $size), $left: calc(-1 * $size));
+
+			// Loop through each row of the grid
+			@for $i from 1 through list.length($grid) {
+				$row: list.nth($grid, $i);
+				$column: string.split($row, '');
+
+				// If row and columns length are not the same, don't proceed
+				@if string.length($row) != $columns {
+					@error 'pixel-art: row #{$i} is #{string.length($row)} wide, expected #{$columns}';
+				}
+
+				// Then loop through each column to map out color and position for box-shadow
+				@for $j from 1 through list.length($column) {
+					$key: list.nth($column, $j);
+
+					// Get coordinate for box-shadow
+					$x: calc($j * $size);
+					$y: calc($i * $size);
+
+					// If key is a ".", skip adding box-shadow
+					@if $key != '.' {
+						@if not map.has-key($colors, $key) {
+							@error 'pixel-art: "#{$key}" is not in $colors';
+						}
+						$box-shadow: list.append($box-shadow, $x $y map.get($colors, $key), $separator: comma);
+					}
+				}
+			}
+			box-shadow: $box-shadow;
+		}
+	}
 }
 
 // Clip an element to a pixel frame: a line one pixel thick with stepped corners
