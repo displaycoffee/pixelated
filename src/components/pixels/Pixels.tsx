@@ -2,7 +2,7 @@
 import './styles/pixels.scss';
 
 /* Scripts */
-import type { PixelCircleProps, PixelFrameProps, PixelsProps, PixelTVProps } from './scripts/pixels-types';
+import type { PixelCircleProps, PixelFrameProps, PixelsProps, PixelsColumnProps, PixelTVProps } from './scripts/pixels-types';
 
 export const PixelCircle = (props: PixelCircleProps) => {
 	const { children, className: propClassName, size = 4, tag = 'div', thickness = 1, ...rest } = props;
@@ -45,16 +45,21 @@ export const Pixels = (props: PixelsProps) => {
 	return (
 		<div className={className} style={{ '--pixel-columns': columns, '--pixel-rows': rows }}>
 			<div className="pixels-grid">
-				{values.map((column, columnIndex) => (
-					<div className="pixels-column" key={columnIndex}>
-						{column.map((color, colorIndex) => (
-							<div className="pixel-block" style={{ backgroundColor: color }} key={colorIndex}></div>
-						))}
-					</div>
-				))}
+				<PixelsColumn values={values} />
 			</div>
 		</div>
 	);
+};
+export const PixelsColumn = (props: PixelsColumnProps) => {
+	const { values = [['#2f3e6b', '#f7dfba', '#ec1250', '#63a0aa', '#d6855a']] } = props;
+
+	return values.map((column, columnIndex) => (
+		<div className="pixels-column" key={columnIndex}>
+			{column.map((color, colorIndex) => (
+				<div className="pixel-block" style={{ backgroundColor: color }} key={colorIndex}></div>
+			))}
+		</div>
+	));
 };
 
 export const PixelTV = (props: PixelTVProps) => {

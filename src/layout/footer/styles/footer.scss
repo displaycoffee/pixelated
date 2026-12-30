@@ -9,7 +9,14 @@
 	// Style block
 
 	.footer {
-		p {
-			margin: 0;
+		.row {
+			gap: theme.$spacing-x1;
 		}
+	}
+	@include mixins.respond(theme.$breakpoint-sm) {
+		.footer {
+			.row {
+				gap: theme.$spacing-x2;
+			}
+		}		
 	}

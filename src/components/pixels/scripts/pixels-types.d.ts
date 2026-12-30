@@ -43,6 +43,10 @@ type Pixels = {
 	values: string[][]; // columns of colors, top to bottom
 };
 
+type PixelsColumn = {
+	values?: string[][]; // columns of colors, top to bottom
+};
+
 type PixelTV = {
 	children: ReactNode;
 	className?: string;
@@ -56,5 +60,7 @@ export type PixelCircleProps = PixelCircle | PixelCircleButton;
 export type PixelFrameProps = PixelFrame | PixelFrameButton;
 
 export type PixelsProps = Pixels;
+
+export type PixelsColumnProps = PixelsColumn;
 
 export type PixelTVProps = PixelTV;

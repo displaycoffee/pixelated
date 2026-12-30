@@ -15,4 +15,20 @@
 				margin-bottom: 0;
 			}
 		}
+		.header-title {
+			padding: 4px 0 0 0;
+			line-height: 1;
+			text-transform: none;
+			.header-letters {
+				gap: theme.$spacing-x1;
+				.letters {
+					flex: 0 1 auto;
+					min-width: 1px;
+				}
+				.letters-l {
+					@include mixins.position($type: relative, $top: -4px);
+					width: 8px;
+				}
+			}
+		}
 	}

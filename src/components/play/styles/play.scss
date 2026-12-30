@@ -49,10 +49,10 @@
 						min-height: 36px;
 						padding: theme.$spacing-x2 theme.$spacing-x2 (theme.$spacing-x2 + 2) theme.$spacing-x2;
 						&:before {
-							--pixel-fill: #202020;
+							--pixel-fill: #{theme.$color-black-x7};
 						}
 						&:after {
-							background-color: #202020;
+							background-color: theme.$color-black-x7;
 						}
 						.status p {
 							margin: 0;
@@ -282,19 +282,19 @@
 		.overlay-content {
 			& > .pixel-frame {
 				&:before {
-					--pixel-fill: #1a1a1a;
+					--pixel-fill: #{theme.$color-black-x8};
 					// The header band is drawn in the frame's fill, since the fill is what follows the frame's stepped corners
 					// Note: the title stays on one line (below), so the header can't grow past the band
-					background-image: linear-gradient(#1a1a1a 0, #1a1a1a var(--play-overlay-header), #f5f5f5 var(--play-overlay-header), #f5f5f5 100%);
+					background-image: linear-gradient(theme.$color-black-x8 0, theme.$color-black-x8 var(--play-overlay-header), theme.$color-white-x1 var(--play-overlay-header), theme.$color-white-x1 100%);
 				}
 				&:after {
-					background-color: #1a1a1a;
+					background-color: theme.$color-black-x8;
 				}
 				.play-overlay-header {
 					gap: theme.$spacing-x4;
 					align-items: center;
 					.play-overlay-title, .play-overlay-close .icon-wrapper {
-						color: #fdfdfd;
+						color: theme.$color-white-x1;
 					}
 					.play-overlay-title {
 						min-width: 1px;
@@ -308,7 +308,7 @@
 				}
 				.play-overlay-content {
 					margin: 40px 0 0 0;
-					color: #1a1a1a;
+					color: theme.$color-black-x8;
 					.play-overlay-actions {
 						.button {
 							min-width: 100px;
@@ -413,7 +413,7 @@
 		filter: brightness(0.6); // darker than the new screen, so the lines show across the whole screen (even where both screens match)
 	}
 	::view-transition-new(tv-screen) {
-		mask-image: repeating-linear-gradient(#000 0 var(--tv-scanline), transparent var(--tv-scanline) 4px);
+		mask-image: repeating-linear-gradient(theme.$color-black 0 var(--tv-scanline), transparent var(--tv-scanline) 4px);
 		animation: tv-screen-scan-in 0.4s steps(4) both;
 	}
 	@keyframes tv-screen-scan-in {

@@ -10,7 +10,6 @@ import { navigationHeader } from '@/components/navigation/scripts/navigation';
 /* Components */
 import { ContainerBody, ContainerMain } from './ContainerClient';
 import { Navigation } from '@/components/navigation/Navigation';
-import { ButtonScroll } from '@/components/forms/FormsClient';
 import { Slideout } from '@/components/slideout/Slideout';
 import { Header } from '@/layout/header/Header';
 import { Content } from '@/layout/content/Content';
@@ -29,7 +28,46 @@ export const Container = (props: ContainerProps) => {
 	);
 };
 
-export const ContainerTop = () => {
+export const ContainerCompact = (props: ContainerLayoutProps) => {
+	const { children } = props;
+
+	return (
+		<div className="container">
+			<ContainerTop />
+
+			<ContainerMain>
+				<Content>{children}</Content>
+			</ContainerMain>
+
+			<Footer />
+		</div>
+	);
+};
+
+export const ContainerWide = (props: ContainerLayoutProps) => {
+	const { children } = props;
+
+	return (
+		<>
+			<div className="container">
+				<ContainerTop />
+			</div>
+
+			<div className="container container-wide container-middle">
+				<ContainerMain>
+					<Content>{children}</Content>
+				</ContainerMain>
+			</div>
+
+			<div className="container">
+				<Footer />
+			</div>
+		</>
+	);
+};
+
+/* Components for containers only; not exported */
+const ContainerTop = () => {
 	// Slideout options
 	const slideoutOptions = {
 		hideDesktop: true,
@@ -52,54 +90,6 @@ export const ContainerTop = () => {
 			<Slideout options={slideoutOptions}>
 				<Navigation data={navigationHeader} direction={'vertical'} disableTransition={true} label={'Mobile Navigation'} />
 			</Slideout>
-		</>
-	);
-};
-
-export const ContainerBottom = () => {
-	return (
-		<>
-			<Footer />
-
-			<ButtonScroll target={'#index'} label={'Scroll to top'} />
-		</>
-	);
-};
-
-export const ContainerCompact = (props: ContainerLayoutProps) => {
-	const { children } = props;
-
-	return (
-		<div className="container">
-			<ContainerTop />
-
-			<ContainerMain>
-				<Content>{children}</Content>
-			</ContainerMain>
-
-			<ContainerBottom />
-		</div>
-	);
-};
-
-export const ContainerWide = (props: ContainerLayoutProps) => {
-	const { children } = props;
-
-	return (
-		<>
-			<div className="container">
-				<ContainerTop />
-			</div>
-
-			<div className="container container-wide container-middle">
-				<ContainerMain>
-					<Content>{children}</Content>
-				</ContainerMain>
-			</div>
-
-			<div className="container">
-				<ContainerBottom />
-			</div>
 		</>
 	);
 };

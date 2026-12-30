@@ -124,37 +124,32 @@
 }
 
 // Alternating pixel gradient
-@mixin pixel-gradient-alternating($color: #5e81c1, $pixel-size: 4px, $step: 0.035) {
-	$stripe: oklch(from #{$color} calc(l + #{$step}) c h); // the same color, $step lighter
-
+@mixin pixel-gradient-alternating($color-01: #ffffff, $color-02: #000000, $pixel-size: 4px) {
 	// Return background gradient
-	background-image: repeating-linear-gradient($color 0 $pixel-size, $stripe $pixel-size $pixel-size * 2);
+	background-image: repeating-linear-gradient($color-02 0 $pixel-size, $color-01 $pixel-size $pixel-size * 2);
 }
 
-// Create background gradient for tv screen: bands that get slightly lighter toward the bottom
-// $step is how much lighter each band is, in oklch lightness (0 to 1), where equal steps look equal on any color
-@mixin pixel-gradient-tv($color: #202020, $step: 0.010) {
-	$gradient-size: 20px;
-	$gradients: ();
+// Create background gradient for tv screen: one solid band per color, top to bottom, each $gradient-size tall
+// Note: the last color carries on to the bottom, since a gradient keeps its last color past the final stop
+@mixin pixel-gradient-tv($colors: false, $gradient-size: 20px) {
+	@if $colors {
+		$gradients: ();
 
-	// Loop through bands and process gradient rule
-	@each $n in (0, 1, 2, 3, 4, 5, 6) {
-		@if ($n == 0) {
-			$value: $color $gradient-size;
-			$gradients: list.append($gradients, $value);
-		} @else {
-			$lightness: $n * $step;
-			$band: oklch(from #{$color} calc(l + #{$lightness}) c h); // the same color, $lightness lighter
-			$value-stop: $gradient-size * $n;
-			$value-stop-2: if(sass($n == 6): (100%); else: ($value-stop + $gradient-size));
-			$value: $band $value-stop;
-			$value-2: $band $value-stop-2;
-			$gradients: list.append($gradients, ($value, $value-2));
+		// Loop through bands and process gradient rule (a counter rather than list.index, so a repeated color still gets its own band)
+		@for $i from 1 through list.length($colors) {
+			$color: list.nth($colors, $i);
+			$value-stop: $gradient-size * ($i - 1); // where this band starts
+
+			@if ($i == 1) {
+				$gradients: list.append($gradients, $color $gradient-size);
+			} @else {
+				$gradients: list.append($gradients, ($color $value-stop, $color $value-stop + $gradient-size));
+			}
 		}
-	}
 
-	// Return background gradient
-	background-image: linear-gradient(#{list.join($gradients, (), $separator: comma)});
+		// Return background gradient
+		background-image: linear-gradient(#{list.join($gradients, (), $separator: comma)});
+	}
 }
 
 // Clip an element to a pixel circle on a 16 x 16 grid: a line $thickness pixels thick (1 to 3), or the whole circle with $fill

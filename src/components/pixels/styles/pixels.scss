@@ -122,10 +122,10 @@
 		.tv {
 			font-size: functions.em(12px, 'rem');
 			&:before {
-				--pixel-fill: #523526;
+				--pixel-fill: #{theme.$color-brown-x3};
 			}
 			&:after {
-				background-color: #3b271d;
+				background-color: theme.$color-brown-x4;
 			}
 			.alert {
 				padding: theme.$spacing-x2;
@@ -136,20 +136,23 @@
 			}
 			.pixel-frame {
 				&.input-wrapper, &.select-wrapper {
-					.select, .icon-wrapper {
-						color: #fdfdfd;
-					}
 					&:before {
-						--pixel-fill: #202020;
+						--pixel-fill: #{theme.$color-black-x7};
 					}
 					&:after {
-						background-color: #1a1a1a;
+						background-color: theme.$color-black-x8;
+					}					
+					.select, .icon-wrapper {
+						color: theme.$color-white-x1;
 					}
 				}
 				&.input-wrapper .input-freeform {
 					@include mixins.placeholder {
-						color: color-mix(in srgb, #fdfdfd 50%, transparent);
+						color: color-mix(in srgb, theme.$color-white-x1 50%, transparent);
 					}
+				}
+				&.select-wrapper .select {
+					color-scheme: dark;
 				}
 			}
 			.tv-screen, .tv-controls {
@@ -159,25 +162,33 @@
 			.tv-screen {
 				min-height: 435px; // fits the level with every element showing (status, errors, three hints), so every screen is the same size
 				&:before {
-					--pixel-fill: #202020;
-					@include pixels-mixins.pixel-gradient-tv;
+					--pixel-fill: #{theme.$color-black-x7};
+					@include pixels-mixins.pixel-gradient-tv((
+						theme.$color-black-x7,
+						theme.$color-black-x6, 
+						theme.$color-black-x5, 
+						theme.$color-black-x4, 
+						theme.$color-black-x3, 
+						theme.$color-black-x2, 
+						theme.$color-black-x1
+					));
 				}
 				&:after {
-					background-color: #191919;
+					background-color: theme.$color-black-x9;
 				}
 				// Light text on the dark screen: set here and inherited, with headings and links (which set their own colors) told to inherit too
 				&, h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6, a, a:hover {
-					color: #fdfdfd;
+					color: theme.$color-white-x1;
 				}
 			}
 			.tv-controls {
 				justify-content: center;
 				&:before {
-					--pixel-fill: #5e81c1;
-					@include pixels-mixins.pixel-gradient-alternating;
+					--pixel-fill: #{theme.$color-blue-x3};
+					@include pixels-mixins.pixel-gradient-alternating(theme.$color-blue-x2, theme.$color-blue-x3);
 				}
 				&:after {
-					background-color: #3c5f9f;
+					background-color: theme.$color-blue-x4;
 				}
 				&.tv-controls-bottom {
 					min-height: 11px; // fits the level's guess form and toolbar, so the panel is the same size on every screen
@@ -189,7 +200,7 @@
 			.tv-leg {
 				width: 24px;
 				&, .tv-leg-inner, .tv-leg-inner:before, .tv-leg-inner:after {
-					border-top: 4px solid #3b271d;
+					border-top: 4px solid theme.$color-brown-x4;
 				}
 				.tv-leg-inner {
 					width: 20px;

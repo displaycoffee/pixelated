@@ -17,7 +17,7 @@ export const NavigationLink = (props: NavigationLinkComponentProps) => {
 	return (
 		<Link
 			href={href}
-			className={isActive ? `${className} navigation-link-active` : className}
+			className={isActive ? `${className} navigation-link-active` : `${className} no-decoration`}
 			aria-current={isActive ? 'page' : undefined}
 			onClick={disableTransition ? undefined : (e) => handleTransition(e, href)}
 		>

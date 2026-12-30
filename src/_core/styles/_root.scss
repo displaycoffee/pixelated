@@ -1,13 +1,29 @@
 // Do not edit directly, this file was auto-generated.
 :root {
 	color-scheme: light;
-	--color-active: #4762cb;
+	--color-active: #503e6d;
 	--color-alert-body: #1a1a1a;
 	--color-alert-link: #000000;
 	--color-bg: #f5f5f5;
+	--color-black-x1: #2f2f2f;
+	--color-black-x2: #2c2c2c;
+	--color-black-x3: #2a2a2a;
+	--color-black-x4: #272727;
+	--color-black-x5: #252525;
+	--color-black-x6: #222222;
+	--color-black-x7: #202020;
+	--color-black-x8: #1a1a1a;
+	--color-black-x9: #191919;
 	--color-black: #000000;
-	--color-body: #333333;
-	--color-border: #333333;
+	--color-blue-x1: #a8c4f7;
+	--color-blue-x2: #7096dd;
+	--color-blue-x3: #5e81c1;
+	--color-blue-x4: #3c5f9f;
+	--color-body: #1a1a1a;
+	--color-brown-x1: #876656;
+	--color-brown-x2: #604233;
+	--color-brown-x3: #523526;
+	--color-brown-x4: #3b271d;
 	--color-button-primary-bg: #7d61ab;
 	--color-button-primary-border: #503e6d;
 	--color-button-primary-body: #e2d5f9;
@@ -26,24 +42,36 @@
 	--color-form-field-bg: #f5f5f5;
 	--color-form-field-body: #1a1a1a;
 	--color-form-field-border: #1a1a1a;
-	--color-header: #333333;
+	--color-green-x1: #bcf3c3;
+	--color-green-x2: #7cc986;
+	--color-green-x3: #5a9d63;
+	--color-green-x4: #38643d;
+	--color-header: #1a1a1a;
 	--color-highlight: #f7f79e;
-	--color-highlight-body: #333333;
-	--color-inactive: #333333;
+	--color-highlight-body: #1a1a1a;
 	--color-info-bg: #c2edfe;
 	--color-info-border: #0062d6;
-	--color-link: #666666;
-	--color-link-hover: #333333;
+	--color-link: #3c5f9f;
+	--color-link-hover: #1a1a1a;
 	--color-link-underline: inherit;
 	--color-link-underline-hover: inherit;
 	--color-overlay: color-mix(in srgb, #000000 65%, transparent);
+	--color-purple-x1: #e2d5f9;
+	--color-purple-x2: #af91e1;
+	--color-purple-x3: #7d61ab;
+	--color-purple-x4: #503e6d;
+	--color-red-x1: #fbd0d0;
+	--color-red-x2: #e58e8e;
+	--color-red-x3: #cc6868;
+	--color-red-x4: #9f3c3c;
 	--color-required: #f85149;
 	--color-scrollbar-bg: #f5f5f5;
-	--color-scrollbar-foreground: #4762cb;
+	--color-scrollbar-foreground: #3c5f9f;
 	--color-success-bg: #b6ebcb;
 	--color-success-border: #007037;
 	--color-warning-bg: #ffe6c8;
 	--color-warning-border: #b57900;
+	--color-white-x1: #f5f5f5;
 	--color-white: #ffffff;
 	--icon-sm: 16px;
 	--icon-md: 24px;
@@ -60,37 +88,37 @@
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {
 		color-scheme: dark;
+		--color-active: #af91e1;
 		--color-bg: #1a1a1a;
 		--color-body: #f5f5f5;
-		--color-border: #f5f5f5;
 		--color-focus: #999999;
 		--color-form-field-bg: #1a1a1a;
 		--color-form-field-body: #f5f5f5;
 		--color-form-field-border: #f5f5f5;
 		--color-header: #f5f5f5;
-		--color-inactive: #f5f5f5;
-		--color-link: #999999;
+		--color-link: #7096dd;
 		--color-link-hover: #f5f5f5;
 		--color-link-underline: inherit;
 		--color-link-underline-hover: inherit;
 		--color-scrollbar-bg: #1a1a1a;
+		--color-scrollbar-foreground: #7096dd;
 	}
 }
 
 :root[data-theme='dark'] {
 	color-scheme: dark;
+	--color-active: #af91e1;
 	--color-bg: #1a1a1a;
 	--color-body: #f5f5f5;
-	--color-border: #f5f5f5;
 	--color-focus: #999999;
 	--color-form-field-bg: #1a1a1a;
 	--color-form-field-body: #f5f5f5;
 	--color-form-field-border: #f5f5f5;
 	--color-header: #f5f5f5;
-	--color-inactive: #f5f5f5;
-	--color-link: #999999;
+	--color-link: #7096dd;
 	--color-link-hover: #f5f5f5;
 	--color-link-underline: inherit;
 	--color-link-underline-hover: inherit;
 	--color-scrollbar-bg: #1a1a1a;
+	--color-scrollbar-foreground: #7096dd;
 }

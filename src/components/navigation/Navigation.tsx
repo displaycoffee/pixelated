@@ -11,13 +11,12 @@ import { navigationUtils } from './scripts/navigation-utils';
 /* Components */
 import { NavigationLink } from './NavigationClient';
 import { LinkExternal, List } from '@/components/blocks/Blocks';
-import { Dropdown } from '@/components/dropdown/Dropdown';
 
 export const Navigation = (props: NavigationComponentProps) => {
 	const { data, direction = 'horizontal', disableTransition, hideMobile, label } = props;
 	const navigationClass = typeof hideMobile == 'boolean' && hideMobile === true ? ' hide-mobile' : '';
 	const navigationList = Array.isArray(data) ? data : navigationUtils.get.list(data);
-	const navigationLinkClass = `no-decoration navigation-link`;
+	const navigationLinkClass = `navigation-link`;
 
 	return navigationList.length != 0 ? (
 		<nav className={`navigation${navigationClass}`} aria-label={label}>
@@ -25,34 +24,7 @@ export const Navigation = (props: NavigationComponentProps) => {
 				{navigationList.map((nav) => {
 					return (
 						<Fragment key={nav.id}>
-							{nav?.children && nav.children.length !== 0 ? (
-								<NavigationListItem
-									disableTransition={disableTransition ?? false}
-									navigationLinkClass={navigationLinkClass}
-									nav={nav}
-								>
-									<Dropdown buttonLabel={`${nav.label} Menu`} closeOnClick={true} hideLabel={true}>
-										<List className={'navigation-list-submenu'} variant={'ul-unstyled'}>
-											{nav.children.map((child) => {
-												return (
-													<NavigationListItem
-														disableTransition={disableTransition ?? false}
-														nav={child}
-														navigationLinkClass={navigationLinkClass}
-														key={child.id}
-													/>
-												);
-											})}
-										</List>
-									</Dropdown>
-								</NavigationListItem>
-							) : (
-								<NavigationListItem
-									disableTransition={disableTransition ?? false}
-									navigationLinkClass={navigationLinkClass}
-									nav={nav}
-								/>
-							)}
+							<NavigationListItem disableTransition={disableTransition ?? false} navigationLinkClass={navigationLinkClass} nav={nav} />
 						</Fragment>
 					);
 				})}

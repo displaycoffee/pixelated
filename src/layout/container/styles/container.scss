@@ -47,7 +47,7 @@
 		margin-left: max(0px, round(down, (100% - var(--container-max)) / 2, 1px));
 		padding: 0 theme.$spacing-x4;
 		& > * {
-			margin: 0 0 theme.$spacing-x8 0;
+			margin: 0 0 theme.$spacing-x6 0;
 			&:last-child {
 				margin-bottom: 0;
 			}
@@ -58,7 +58,7 @@
 	}
 	.container-middle {
 		& > *:last-child {
-			margin: 0 0 theme.$spacing-x8 0;
+			margin: 0 0 theme.$spacing-x6 0;
 		}
 	}
 	.main {
