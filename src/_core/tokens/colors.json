@@ -20,6 +20,7 @@
 		"blue-x3": { "$value": "#5e81c1" },
 		"blue-x4": { "$value": "#3c5f9f" },
 		"body": { "$value": "{color.black-x8}", "$extensions": { "dark": "{color.white-x1}" } },
+		"border": { "$value": "{color.black-x8}", "$extensions": { "dark": "{color.white-x1}" } },
 		"brown-x1": { "$value": "#876656" },
 		"brown-x2": { "$value": "#604233" },
 		"brown-x3": { "$value": "#523526" },

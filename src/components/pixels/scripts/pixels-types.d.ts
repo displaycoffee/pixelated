@@ -31,8 +31,8 @@ type PixelFrameAttributes = {
 
 /* Type definitions */
 type PixelArt = {
-	name: 'sun';
-	size?: 2 | 4 | 8;
+	name: 'cloud' | 'cloud-02' | 'moon' | 'snowflake' | 'snowflake-02' | 'star' | 'star-small' | 'star-sparkle' | 'sun';
+	size?: 1 | 2 | 3 | 4 | 5 | 6;
 };
 
 type PixelCircle = PixelCircleAttributes & PixelDiv & PixelDivOmit;

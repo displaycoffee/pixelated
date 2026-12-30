@@ -24,11 +24,11 @@
 		position: fixed;
 		#{$theme-toggle-horizontal}: $theme-toggle-horizontal-position;
 		#{$theme-toggle-vertical}: $theme-toggle-vertical-position;
-		background-color: theme.$color-bg;
 		margin: 0;
-		padding: theme.$spacing-x1;
+		padding: theme.$spacing-x2;
 		line-height: 0;
 		border-radius: 50%;
+		border: 1px dashed color-mix(in srgb, #{theme.$color-border} 25%, transparent);
 		&:has(.theme-toggle-choice:focus-visible) {
 			outline: 1px solid $theme-toggle-color-01;
 			outline-offset: 2px;

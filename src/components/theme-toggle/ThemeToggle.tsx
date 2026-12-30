@@ -8,14 +8,15 @@ import type { ThemeMode } from '@displaycoffee/alexandria/tokens';
 import { useSyncExternalStore } from 'react';
 
 /* Scripts */
+import type { PixelArtProps } from '@/components/pixels/scripts/pixels-types';
 import { settings } from '@/_core/data/settings';
 import { themeToggle } from './scripts/theme-toggle';
 
 /* Components */
-import { Icon } from '@/components/icons/Icons';
+import { PixelArt } from '@/components/pixels/Pixels';
 
-/* Icon for each theme, so changing an icon never touches the styles */
-const themeIcons = { light: 'sun', dark: 'moon' } satisfies Record<ThemeMode, IconNameType>;
+/* Pixel art for each theme, so changing a shape never touches the styles */
+const themeIcons = { light: 'sun', dark: 'moon' } satisfies Record<ThemeMode, PixelArtProps['name']>;
 
 /* Theme toggle
    Note: everything for the toggle lives in this folder, so it can be removed by deleting it, <ThemeToggle /> and <ThemeToggleScript />.
@@ -83,10 +84,10 @@ export const ThemeToggle = () => {
 				name="theme-toggle"
 			/>
 			<span className="theme-toggle-icon theme-toggle-icon-light">
-				<Icon name={themeIcons.light} size={'lg'} />
+				<PixelArt name={themeIcons.light} size={3} />
 			</span>
 			<span className="theme-toggle-icon theme-toggle-icon-dark">
-				<Icon name={themeIcons.dark} size={'lg'} />
+				<PixelArt name={themeIcons.dark} size={3} />
 			</span>
 		</label>
 	);

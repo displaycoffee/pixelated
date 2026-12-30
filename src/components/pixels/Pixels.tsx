@@ -7,7 +7,7 @@ import type { PixelArtProps, PixelCircleProps, PixelFrameProps, PixelTVProps, Pi
 export const PixelArt = (props: PixelArtProps) => {
 	const { name, size = 4 } = props;
 
-	return <div className={`pixel-art pixel-art-${name}`} style={{ '--pixel-size': `${size}px` }}></div>;
+	return <div className={`pixel-art pixel-art-${name}`} style={{ zoom: size }}></div>;
 };
 
 export const PixelCircle = (props: PixelCircleProps) => {
@@ -83,10 +83,7 @@ export const PixelTV = (props: PixelTVProps) => {
 	return (
 		<div className="container-tv">
 			<PixelFrame className={className} {...rest}>
-				<PixelFrame className={'tv-screen column'}>
-					<PixelArt name={'sun'} />
-					{children}
-				</PixelFrame>
+				<PixelFrame className={'tv-screen column'}>{children}</PixelFrame>
 				{controlsSide ? <PixelFrame className={'tv-controls tv-controls-side column'}>{controlsSide}</PixelFrame> : null}
 				{controlsBottom ? <PixelFrame className={'tv-controls tv-controls-bottom column'}>{controlsBottom}</PixelFrame> : null}
 			</PixelFrame>

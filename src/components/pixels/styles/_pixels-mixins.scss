@@ -49,57 +49,72 @@
 	@return calc(100% - #{$pixel} * #{$count});
 }
 
-// Mixin to create pixel art using box-shadow
+// Mixin to create pixel art using box-shadow: one shadow per pixel, on a pseudo element one pixel in size
+// Note: drawn at 1px per pixel by default, and scaled with zoom on the element (e.g. zoom: 4), so every value is plain px (no calc or var, which lagged DevTools)
+// Note: "." is empty, and every other character is a key in $colors
 //
 // Example $colors:
 // $colors: (y: #f1ba09, Y: #f3d36c);
-// 
-// Example $grid: 
+//
+// Example $grid:
 // $grid: (
 //    '..yyyy..',
 //    '.yYYYYy.',
 //    'yYYYYYYy'
 // );
-@mixin pixel-art($colors: false, $grid: false, $size: var(--pixel-size)) {
+@mixin pixel-art($colors: false, $grid: false, $size: 1px) {
 	@if $grid != false and $colors != false {
-		$columns: list.length(string.split(list.nth($grid, 1), ''));
+		$columns: string.length(list.nth($grid, 1)); // expected width, from the first row
 		$rows: list.length($grid);
 		$box-shadow: ();
 
+		// Mistakes are drawn in magenta (a "missing" color), with a warning, so they show on the page instead of failing the build
+		// Note: an unknown key, a pixel past the expected width, or the pixels a short row is missing (at the end of the row)
+		$missing-color: #ff00ff;
+
 		// Start shape styles
 		position: relative;
-		@include mixins.sizing(calc($columns * $size), calc($rows * $size));
+		@include mixins.sizing($columns * $size, $rows * $size);
 		&:before {
 			// Pseudo element to hold the actual box-shadow while parent is the total size
+			// Note: it sits one pixel up and left, since a box-shadow isn't drawn under its own element, so every shadow is one pixel further along
 			content: '';
 			display: block;
 			@include mixins.sizing($size, $size);
-			@include mixins.position($top: calc(-1 * $size), $left: calc(-1 * $size));
+			@include mixins.position($top: -$size, $left: -$size);
 
 			// Loop through each row of the grid
-			@for $i from 1 through list.length($grid) {
+			@for $i from 1 through $rows {
 				$row: list.nth($grid, $i);
-				$column: string.split($row, '');
+				$length: string.length($row);
 
-				// If row and columns length are not the same, don't proceed
-				@if string.length($row) != $columns {
-					@error 'pixel-art: row #{$i} is #{string.length($row)} wide, expected #{$columns}';
+				// If row and columns length are not the same, warn (the extra or missing pixels are drawn in magenta below)
+				@if $length != $columns {
+					@warn 'pixel-art: row #{$i} is #{$length} wide, expected #{$columns}';
 				}
 
 				// Then loop through each column to map out color and position for box-shadow
-				@for $j from 1 through list.length($column) {
-					$key: list.nth($column, $j);
+				@for $j from 1 through math.max($length, $columns) {
+					$color: null; // null is empty: a "."
 
-					// Get coordinate for box-shadow
-					$x: calc($j * $size);
-					$y: calc($i * $size);
+					@if $j > $length {
+						$color: $missing-color; // missing from a short row (already warned above)
+					} @else {
+						$key: string.slice($row, $j, $j);
 
-					// If key is a ".", skip adding box-shadow
-					@if $key != '.' {
-						@if not map.has-key($colors, $key) {
-							@error 'pixel-art: "#{$key}" is not in $colors';
+						@if $j > $columns {
+							$color: $missing-color; // past the expected width (already warned above)
+						} @else if $key != '.' {
+							$color: map.get($colors, $key);
+							@if not $color {
+								@warn 'pixel-art: "#{$key}" in row #{$i} is not in $colors (drawn in magenta)';
+								$color: $missing-color;
+							}
 						}
-						$box-shadow: list.append($box-shadow, $x $y map.get($colors, $key), $separator: comma);
+					}
+
+					@if $color {
+						$box-shadow: list.append($box-shadow, ($j * $size) ($i * $size) $color, $separator: comma);
 					}
 				}
 			}

@@ -1,16 +1,148 @@
+// Color variables
+$light-blue-x1: #ddedf9;
+$light-blue-x2: #acc8dd;
+$white-x1: #fdfdfd;
+$yellow-x1: #f3d36c;
+$yellow-x2: #f1ba09;
+
 // List of pixel art
 $pixel-art: (
-	'sun': (
-		'colors': (y: #f1ba09, Y: #f3d36c),
+	'cloud': (
+		'colors': (x: $light-blue-x2, X: $light-blue-x1),
 		'grid': (
-			'..yyyy..',
-			'.yYYYYy.',
-			'yYYYYYYy',
-			'yYYYYYYy',
-			'yYYYYYYy',
-			'yYYYYYYy',
-			'.yYYYYy.',
-			'..yyyy..',
+			'...........xxxxxxxxx.....',
+			'......xxxxxXXXXXXXXXx....',
+			'.....xXXXXXXXXXXXXXXXx...',
+			'...xxXXXXXXXXXXXXXXXXXxx.',
+			'..xXXXXXXXXXXXXXXXXXXXXXx',
+			'.xXXXXXXXXXXXXXXXXXXXXXXx',
+			'.xXXXXXXXXXXXXXXXXXXXXXXx',
+			'..xXXXXXXXXXXXXXXXXXXXXx.',
+			'...xXXXXXXXXXXXXXXXXxxx..',
+			'....xxxxxxxxxxxxxxxx.....',
+		)
+	),
+	'cloud-02': (
+		'colors': (x: $light-blue-x2, X: $light-blue-x1),
+		'grid': (
+			'......xxxxxxxxxx.........',
+			'.....xXXXXXXXXXXx........',
+			'...xxXXXXXXXXXXXXxxxx....',
+			'..xXXXXXXXXXXXXXXXXXXxxx.',
+			'.xXXXXXXXXXXXXXXXXXXXXXXx',
+			'.xXXXXXXXXXXXXXXXXXXXXXXx',
+			'..xXXXXXXXXXXXXXXXXXXXXx.',
+			'...xXXXXXXXXXXXXXXXXxxx..',
+			'....xxXXXXxxxXXXXXxx.....',
+			'......xxxx...xxxxx.......',
+		)
+	),
+	'moon': (
+		'colors': (x: $yellow-x2, X: $yellow-x1),
+		'grid': (
+			'.....x.........',
+			'...xxx.........',
+			'..xXXx.........',
+			'.xXXXx.........',
+			'.xXXXx.........',
+			'xXXXXx.........',
+			'xXXXXXx........',
+			'xXXXXXXx.......',
+			'xXXXXXXXx......',
+			'xXXXXXXXXxxxxxx',
+			'.xXXXXXXXXXXXx.',
+			'.xXXXXXXXXXXXx.',
+			'..xXXXXXXXXXx..',
+			'...xxXXXXXxx...',
+			'.....xxxxx.....',
+		)
+	),
+	'snowflake': (
+		'colors': (x: $light-blue-x1, X: $white-x1),
+		'grid': (
+			'....X....',
+			'....x....',
+			'..X.x.X..',
+			'...x.x...',
+			'Xxx...xxX',
+			'...x.x...',
+			'..X.x.X..',
+			'....x....',
+			'....X....',
+		)
+	),
+	'snowflake-02': (
+		'colors': (x: $light-blue-x1, X: $white-x1),
+		'grid': (
+			'X..X..X',
+			'.x.x.x.',
+			'..x.x..',
+			'Xx...xX',
+			'..x.x..',
+			'.x.x.x.',
+			'X..X..X',
+		)
+	),
+	'star': (
+		'colors': (x: $yellow-x2, X: $yellow-x1),
+		'grid': (
+			'........x........',
+			'.......xXx.......',
+			'.......xXx.......',
+			'......xXXXx......',
+			'......xXXXx......',
+			'...xxxXXXXXxxx...',
+			'.xxXXXXXXXXXXXxx.',
+			'xXXXXXXXXXXXXXXXx',
+			'.xXXXXXXXXXXXXXx.',
+			'..xXXXXXXXXXXXx..',
+			'...xXXXXXXXXXx...',
+			'....xXXXXXXXx....',
+			'...xXXXXXXXXXx...',
+			'...xXXXXxXXXXx...',
+			'..xXXXxx.xxXXXx..',
+			'..xXXx.....xXXx..',
+			'...xx.......xx...',
+		)
+	),
+	'star-small': (
+		'colors': (x: $yellow-x1, X: $white-x1),
+		'grid': (
+			'.x.',
+			'xXx',
+			'.x.',
+		)
+	),
+	'star-sparkle': (
+		'colors': (x: $yellow-x1, X: $white-x1),
+		'grid': (
+			'...x...',
+			'...x...',
+			'..xXx..',
+			'xxXXXxx',
+			'..xXx..',
+			'...x...',
+			'...x...',
+		)
+	),
+	'sun': (
+		'colors': (x: $yellow-x2, X: $yellow-x1),
+		'grid': (
+			'.......x.......',
+			'.......x.......',
+			'..x.........x..',
+			'.....xxxxx.....',
+			'....xXXXXXx....',
+			'...xXXXXXXXx...',
+			'...xXXXXXXXx...',
+			'xx.xXXXXXXXx.xx',
+			'...xXXXXXXXx...',
+			'...xXXXXXXXx...',
+			'....xXXXXXx....',
+			'.....xxxxx.....',
+			'..x.........x..',
+			'.......x.......',
+			'.......x.......',
 		)
 	)
 );
