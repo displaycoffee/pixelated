@@ -19,7 +19,7 @@ import { List } from '@/components/blocks/Blocks';
 import { Button, Form, FormActions, Input, Select } from '@/components/forms/Forms';
 import { Icon } from '@/components/icons/Icons';
 import { Overlay } from '@/components/overlay/Overlay';
-import { PixelFrame, Pixels, PixelTV } from '@/components/pixels/Pixels';
+import { PixelFrame, PixelTV, PixelScene, Pixels } from '@/components/pixels/Pixels';
 
 // Note: the game state comes from PlayContextProvider in the root layout, so a game survives navigating to other pages and back
 export const PlayClient = (props: PlayClientProps) => {
@@ -446,6 +446,8 @@ const Level = () => {
 	return (
 		<div className={`level ${current.level} play-shared`}>
 			<PixelTV controlsBottom={controlsBottom} controlsSide={controlsSide}>
+				<PixelScene name={'day'} />
+
 				<div className="tv-screen-section tv-screen-top">
 					<div className="info flex flex-wrap">
 						<h2 className="h4">Level {playUtils.getLevelNumber(current.level)}</h2>

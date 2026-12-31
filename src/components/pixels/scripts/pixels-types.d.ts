@@ -1,5 +1,5 @@
 /* Packages */
-import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, HTMLAttributes, JSX, ReactNode } from 'react';
 
 /* Shared types (not exported) */
 type PixelButton = {
@@ -43,6 +43,15 @@ type PixelFrame = PixelFrameAttributes & PixelDiv & PixelDivOmit;
 
 type PixelFrameButton = PixelFrameAttributes & PixelButton & PixelButtonOmit;
 
+type PixelScene = {
+	className?: string;
+	name: string;
+};
+
+type PixelSceneMap = {
+	[key: string]: JSX.Element;
+};
+
 type PixelTV = {
 	children: ReactNode;
 	className?: string;
@@ -59,12 +68,17 @@ type PixelsColumn = {
 	values?: string[][]; // columns of colors, top to bottom
 };
 
+/* Export types */
+export type PixelSceneMapType = PixelSceneMap;
+
 /* Export prop types */
 export type PixelArtProps = PixelArt;
 
 export type PixelCircleProps = PixelCircle | PixelCircleButton;
 
 export type PixelFrameProps = PixelFrame | PixelFrameButton;
+
+export type PixelSceneProps = PixelScene;
 
 export type PixelTVProps = PixelTV;
 

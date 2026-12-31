@@ -160,6 +160,9 @@
 
 	.level .container-tv .tv {
 		.tv-screen {
+			.pixel-scene {
+				@include mixins.position-fill($z: -1);
+			}
 			.tv-screen-top {
 				margin: 0 0 theme.$spacing-x4 0;
 				& > * {
