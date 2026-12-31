@@ -132,6 +132,152 @@
 		}
 	}
 
+//// PIXELS - SCENE
+//// --------------------------------------------------------------------------
+
+	// Style block
+	
+	.pixel-scene {
+		@include mixins.flex-layout((flex-flow: column nowrap));
+		padding: var(--pixel-size);
+		.pixel-scene-section {
+			position: relative;
+			isolation: isolate;
+			overflow: hidden; // shapes are clipped to their own band, so they never spill past the frame's corners (and the half sun sits on the horizon)
+			flex: 0 1 auto;
+			min-width: 1px;
+			min-height: 1px;
+			.pixel-scene-art {
+				position: absolute;
+			}
+		}
+		.pixel-scene-section-top {
+			flex: 1 1 0%;
+		}
+		.pixel-scene-section-bottom {
+			height: 50px;
+			&:before {
+				content: '';
+				@include mixins.position-fill;
+				background-image: url('/assets/images/theme/pixel-gradient.png');
+				background-repeat: repeat-x;
+				background-position: 0 -40px;
+				opacity: 0.25;
+			}
+		}
+	}
+
+	// Animations, added per shape with className in pixel-scene.ts
+	// Note: steps() moves shapes in whole pixels (one of the shape's own pixels where it can), so they jump like sprites instead of gliding
+	// Note: they animate the wrapper (.pixel-scene-art), since zoom on the shape itself would scale translate too
+	// Note: each delay is negative and set by --art-index, so every shape starts partway through and shapes of a kind don't move together
+	@media (prefers-reduced-motion: no-preference) {
+		.pixel-scene {
+			// Stars fade down and back up in three levels
+			.pixel-scene-twinkle {
+				animation: pixel-scene-twinkle 3s steps(3, jump-none) infinite;
+				animation-delay: calc(var(--art-index) * -0.43s);
+			}
+			// Clouds drift 16px to the right and back, 4px (one cloud pixel) at a time
+			.pixel-scene-drift {
+				animation: pixel-scene-drift 16s steps(5, jump-none) infinite;
+				animation-delay: calc(var(--art-index) * -2.3s);
+			}
+			// Snowflakes fall from above the section to past its bottom, 2px (one snowflake pixel) at a time, then start over
+			// Note: while falling, their top only offsets where each one is in the fall (with the delay); with reduced motion they stay at their top and left, which is the still scene
+			.pixel-scene-fall {
+				animation: pixel-scene-fall 16s steps(290) infinite;
+				animation-delay: calc(var(--art-index) * -1s);
+			}
+			// Seagulls bob up and down by one pixel
+			.pixel-scene-bob {
+				animation: pixel-scene-bob 1.4s steps(2, jump-none) infinite;
+				animation-delay: calc(var(--art-index) * -0.5s);
+			}
+		}
+	}
+	@keyframes pixel-scene-twinkle {
+		0%, 100% { opacity: 1; }
+		50% { opacity: 0.3; }
+	}
+	@keyframes pixel-scene-drift {
+		0%, 100% { translate: 0 0; }
+		50% { translate: 16px 0; }
+	}
+	@keyframes pixel-scene-fall {
+		from { translate: 0 -140px; } // above the section, past the tallest flake's top
+		to { translate: 0 440px; } // past the bottom of the tallest screen (580px in 290 steps of 2px)
+	}
+	@keyframes pixel-scene-bob {
+		0%, 100% { translate: 0 0; }
+		50% { translate: 0 -4px; }
+	}
+
+	.pixel-scene-day {
+		.pixel-scene-section-top {
+			@include pixels-mixins.pixel-gradient((
+				#2d8ccc, #3ea5dd, #63c6ef, #8fd6f2, #a9e2f9
+			), 40px);
+		}
+		.pixel-scene-section-bottom {
+			@include pixels-mixins.pixel-gradient((
+				#488610, #22580c, #1b4417
+			), 8px);
+		}
+	}
+	.pixel-scene-night {
+		.pixel-scene-section-top {
+			@include pixels-mixins.pixel-gradient((
+				#01010c, #020524, #041238, #031845, #031a4d
+			), 40px);
+		}
+		.pixel-scene-section-bottom {
+			@include pixels-mixins.pixel-gradient((
+				#254608, #163808, #133010
+			), 8px);
+			&:before {
+				opacity: 0.40;
+			}
+		}
+	}
+	.pixel-scene-summer {
+		// The half sun's wrapper spans the section (left and right are 0), so auto margins center it
+		.pixel-art-sun-half {
+			margin: 0 auto;
+		}
+		.pixel-scene-section-top {
+			@include pixels-mixins.pixel-gradient((
+				#530042, #78003d, #970131, #ed1925, #f54d16, #fb8617
+			), 25px);
+		}
+		.pixel-scene-section-middle {
+			height: 40%;
+			@include pixels-mixins.pixel-gradient((
+				#007199, #018baf, #009fbc, #1db2d0, #3dbbd4, #65c8df, #a3def2
+			), 15px);
+		}
+		.pixel-scene-section-bottom {
+			@include pixels-mixins.pixel-gradient((
+				#eec072, #f3d194, #f5deac
+			), 8px);
+		}
+	}
+	.pixel-scene-winter {
+		.pixel-scene-section-top {
+			@include pixels-mixins.pixel-gradient((
+				#89a6c4, #97b5cf, #c7e5f5, #d2eaf7, #e1f1f9, #f4f7fc
+			), 30px);
+		}
+		.pixel-scene-section-bottom {
+			@include pixels-mixins.pixel-gradient((
+				#a9c9e5, #c7e5f5, #f4f7fc
+			), 6px);
+			&:before {
+				opacity: 0.12;
+			}
+		}
+	}
+
 //// PIXELS - TV
 //// --------------------------------------------------------------------------
 
@@ -183,7 +329,7 @@
 				min-height: 435px; // fits the level with every element showing (status, errors, three hints), so every screen is the same size
 				&:before {
 					--pixel-fill: #{theme.$color-black-x7};
-					@include pixels-mixins.pixel-gradient-tv((
+					@include pixels-mixins.pixel-gradient((
 						theme.$color-black-x7,
 						theme.$color-black-x6, 
 						theme.$color-black-x5, 
@@ -199,6 +345,8 @@
 				// Light text on the dark screen: set here and inherited, with headings and links (which set their own colors) told to inherit too
 				&, h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6, a, a:hover {
 					color: theme.$color-white-x1;
+					-webkit-text-stroke: 2px theme.$color-black;
+					paint-order: stroke fill;
 				}
 			}
 			.tv-controls {
@@ -211,7 +359,7 @@
 					background-color: theme.$color-blue-x4;
 				}
 				&.tv-controls-bottom {
-					min-height: 11px; // fits the level's guess form and toolbar, so the panel is the same size on every screen
+					min-height: 120px; // fits the level's guess form and toolbar, so the panel is the same size on every screen
 				}
 			}
 		}

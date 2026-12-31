@@ -6,12 +6,13 @@ import type {
 	PixelArtProps,
 	PixelCircleProps,
 	PixelFrameProps,
+	PixelSceneAttributesType,
 	PixelSceneProps,
-	PixelSceneMapType,
 	PixelTVProps,
 	PixelsProps,
 	PixelsColumnProps,
 } from './scripts/pixels-types';
+import { pixelScene } from '@/components/pixels/scripts/pixel-scene';
 
 export const PixelArt = (props: PixelArtProps) => {
 	const { name, size = 4 } = props;
@@ -49,17 +50,37 @@ export const PixelScene = (props: PixelSceneProps) => {
 	const { className: propClassName, name } = props;
 	const classes = `pixel-scene pixel-scene-${name}`;
 	const className = propClassName ? `${propClassName} ${classes}` : classes;
+	const scene = pixelScene[name];
 
-	// Set up scene mapping
-	const scenes: PixelSceneMapType = {
-		day: <PixelSceneDay />,
+	const buildSceneSection = (section: keyof PixelSceneAttributesType) => {
+		return scene[section] ? (
+			<div className={`pixel-scene-section pixel-scene-section-${section}`}>
+				{scene[section]?.map((art, index) => {
+					// The rest of the placement is its position (top, right, bottom, left), which goes on the wrapper so zoom doesn't scale it
+					const { className: artClassName, name: artName, size: artSize, ...position } = art;
+
+					// The numbered class matches the shape's place in the scene data, to find it in DevTools (not for styling, since it changes when the data is reordered)
+					const classes = `pixel-scene-art pixel-scene-art-${index + 1}`;
+					const artClasses = artClassName ? `${classes} ${artClassName}` : classes;
+
+					// --art-index staggers the scene animations, so shapes with the same animation don't move in step
+					return (
+						<div className={artClasses} style={{ ...position, '--art-index': index }} key={index}>
+							<PixelArt name={artName} size={artSize} />
+						</div>
+					);
+				})}
+			</div>
+		) : null;
 	};
 
-	return <PixelFrame className={className}>{scenes[name]}</PixelFrame>;
-};
-
-export const PixelSceneDay = () => {
-	return <p>hello</p>;
+	return (
+		<PixelFrame className={className}>
+			{buildSceneSection('top')}
+			{buildSceneSection('middle')}
+			{buildSceneSection('bottom')}
+		</PixelFrame>
+	);
 };
 
 export const PixelTV = (props: PixelTVProps) => {

@@ -1,6 +1,7 @@
 // Color variables
+$gray-x1: #dddddd;
 $light-blue-x1: #ddedf9;
-$light-blue-x2: #acc8dd;
+$light-blue-x2: #bcdef7;
 $white-x1: #fdfdfd;
 $yellow-x1: #f3d36c;
 $yellow-x2: #f1ba09;
@@ -57,6 +58,14 @@ $pixel-art: (
 			'.....xxxxx.....',
 		)
 	),
+	'seagull': (
+		'colors': (x: $gray-x1, X: $white-x1),
+		'grid': (
+			'..Xxx.xxX..',
+			'.X...x...X.',
+			'x.........x',
+		)
+	),	
 	'snowflake': (
 		'colors': (x: $light-blue-x1, X: $white-x1),
 		'grid': (

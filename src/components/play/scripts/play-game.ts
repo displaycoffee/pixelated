@@ -29,6 +29,7 @@ const initialState: GameType = {
 		level4: { ...level },
 		level5: { ...level },
 	},
+	scene: 'default',
 	scoreSubmitted: false,
 	settings: {},
 };
@@ -74,6 +75,11 @@ export const game = {
 					} else if (action.direction == 'next' && hasNext) {
 						draft.current.level = `level${levelNumber + 1}` as keyof GameType['levels'];
 					}
+					break;
+				}
+				case 'scene_changed': {
+					// Update visible scene
+					draft.scene = action.scene;
 					break;
 				}
 				case 'score_submitted': {

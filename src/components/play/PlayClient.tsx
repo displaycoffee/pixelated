@@ -6,7 +6,7 @@ import { useActionState, useEffect, useId, useRef, useState, useTransition } fro
 import Link from 'next/link';
 
 /* Scripts */
-import type { GuessFormStateType, PlayClientProps, PlayOverlayProps, SettingsProps, StatusProps } from './scripts/play-types';
+import type { GuessFormStateType, PlayClientProps, PlayOverlayProps, SceneNameType, SettingsProps, StatusProps } from './scripts/play-types';
 import { useRespond, useViewTransition } from '@displaycoffee/alexandria/hooks';
 import { checkGuess, getHint as getHintAction, startGame, submitScore as submitScoreAction } from './scripts/play-actions';
 import { usePlayContext, useScreenStatus } from './scripts/play-hooks';
@@ -215,6 +215,15 @@ const GameOver = () => {
 	);
 };
 
+// Scene options for the scene toolbar (Default shows no scene)
+const scenes: { name: string; value: SceneNameType }[] = [
+	{ name: 'Default', value: 'default' },
+	{ name: 'Day', value: 'day' },
+	{ name: 'Night', value: 'night' },
+	{ name: 'Summer', value: 'summer' },
+	{ name: 'Winter', value: 'winter' },
+];
+
 const Level = () => {
 	const { dispatch, game, transitions } = usePlayContext();
 	const { current, levels } = game;
@@ -333,6 +342,16 @@ const Level = () => {
 		dispatch({ type: 'game_reset' });
 	};
 
+	// Scene toolbar, which takes the guess toolbar's place while it's open
+	const [toolbarSceneActive, setToolbarSceneActive] = useState(false);
+
+	// Close the scene toolbar, and send focus back to the button that opened it (Close hides itself, which would drop focus to the page)
+	const sceneRef = useRef<HTMLButtonElement>(null);
+	const closeToolbarScene = () => {
+		setToolbarSceneActive(false);
+		sceneRef.current?.focus();
+	};
+
 	// Toolbar button and input content
 	const guessLabel = isPending ? 'Loading...' : 'Guess';
 	const inputLabel = 'Guess the title';
@@ -347,7 +366,7 @@ const Level = () => {
 
 	// toolbar-form component
 	const toolbarForm = (
-		<div className="toolbar toolbar-form">
+		<div className={`toolbar toolbar-form${!toolbarSceneActive ? ' toolbar-active' : ''}`}>
 			<Form className={'flex flex-nowrap flex-align-items-center'} action={formAction}>
 				<Input
 					label={inputLabel}
@@ -372,6 +391,37 @@ const Level = () => {
 					</Button>
 					<Button {...getToolbarLabel('New Game')} variant={'tertiary'} onClick={() => setShowConfirm(true)}>
 						<Icon name={'refresh'} />
+					</Button>
+				</FormActions>
+			</Form>
+		</div>
+	);
+
+	// toolbar-scene component
+	const toolbarScene = (
+		<div className={`toolbar toolbar-scene${toolbarSceneActive ? ' toolbar-active' : ''}`}>
+			<Form className={'flex flex-nowrap flex-align-items-center'}>
+				<Select
+					className={'scene-select'}
+					id={'scene-select'}
+					hideLabel={true}
+					label={'Change Scene'}
+					name={'scene-select'}
+					value={game.scene}
+					onChange={(e) => {
+						const scene = e.target.value as SceneNameType;
+						handleScreenTransition(null, () => dispatch({ type: 'scene_changed', scene }));
+					}}
+				>
+					{scenes.map((scene) => (
+						<option value={scene.value} key={scene.value}>
+							{scene.name}
+						</option>
+					))}
+				</Select>
+				<FormActions>
+					<Button {...getToolbarLabel('Cancel')} variant={'tertiary'} onClick={closeToolbarScene}>
+						<Icon name={'close'} />
 					</Button>
 				</FormActions>
 			</Form>
@@ -408,9 +458,9 @@ const Level = () => {
 			<Button
 				{...getToolbarLabel('Scene', 'Change Scene')}
 				className={'actions-change-scene'}
-				onClick={() => {
-					return null;
-				}}
+				aria-expanded={toolbarSceneActive}
+				onClick={() => setToolbarSceneActive(!toolbarSceneActive)}
+				ref={sceneRef}
 			>
 				<Icon name={'camera'} />
 			</Button>
@@ -438,6 +488,7 @@ const Level = () => {
 	const controlsBottom = (
 		<>
 			{toolbarForm}
+			{toolbarScene}
 			{isDesktop ? null : toolbarActions}
 		</>
 	);
@@ -446,7 +497,7 @@ const Level = () => {
 	return (
 		<div className={`level ${current.level} play-shared`}>
 			<PixelTV controlsBottom={controlsBottom} controlsSide={controlsSide}>
-				<PixelScene name={'day'} />
+				{game.scene !== 'default' ? <PixelScene name={game.scene} /> : null}
 
 				<div className="tv-screen-section tv-screen-top">
 					<div className="info flex flex-wrap">

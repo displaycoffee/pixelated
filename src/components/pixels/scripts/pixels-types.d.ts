@@ -1,5 +1,5 @@
 /* Packages */
-import type { ButtonHTMLAttributes, HTMLAttributes, JSX, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 
 /* Shared types (not exported) */
 type PixelButton = {
@@ -29,9 +29,19 @@ type PixelFrameAttributes = {
 	size?: 2 | 4 | 8 | 16;
 };
 
+type PixelScenePlacement = {
+	className?: string; // a hook for styling or animating this one shape
+	name: PixelArt['name'];
+	top?: string;
+	right?: string;
+	bottom?: string;
+	left?: string;
+	size?: PixelArt['size'];
+};
+
 /* Type definitions */
 type PixelArt = {
-	name: 'cloud' | 'cloud-02' | 'moon' | 'snowflake' | 'snowflake-02' | 'star' | 'star-small' | 'star-sparkle' | 'sun' | 'sun-half';
+	name: 'cloud' | 'cloud-02' | 'moon' | 'seagull' | 'snowflake' | 'snowflake-02' | 'star' | 'star-small' | 'star-sparkle' | 'sun' | 'sun-half';
 	size?: 1 | 2 | 3 | 4 | 5 | 6;
 };
 
@@ -43,13 +53,22 @@ type PixelFrame = PixelFrameAttributes & PixelDiv & PixelDivOmit;
 
 type PixelFrameButton = PixelFrameAttributes & PixelButton & PixelButtonOmit;
 
-type PixelScene = {
+type PixelSceneComponent = {
 	className?: string;
-	name: string;
+	name: keyof PixelScene;
 };
 
-type PixelSceneMap = {
-	[key: string]: JSX.Element;
+type PixelScene = {
+	day: PixelSceneAttributes;
+	night: PixelSceneAttributes;
+	summer: PixelSceneAttributes;
+	winter: PixelSceneAttributes;
+};
+
+type PixelSceneAttributes = {
+	top?: PixelScenePlacement[];
+	middle?: PixelScenePlacement[];
+	bottom?: PixelScenePlacement[];
 };
 
 type PixelTV = {
@@ -69,7 +88,9 @@ type PixelsColumn = {
 };
 
 /* Export types */
-export type PixelSceneMapType = PixelSceneMap;
+export type PixelSceneType = PixelScene;
+
+export type PixelSceneAttributesType = PixelSceneAttributes;
 
 /* Export prop types */
 export type PixelArtProps = PixelArt;
@@ -78,7 +99,7 @@ export type PixelCircleProps = PixelCircle | PixelCircleButton;
 
 export type PixelFrameProps = PixelFrame | PixelFrameButton;
 
-export type PixelSceneProps = PixelScene;
+export type PixelSceneProps = PixelSceneComponent;
 
 export type PixelTVProps = PixelTV;
 

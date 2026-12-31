@@ -1,0 +1,71 @@
+/* Scripts */
+import type { PixelSceneType } from '@/components/pixels/scripts/pixels-types';
+
+export const pixelScene: PixelSceneType = {
+	day: {
+		top: [
+			{ name: 'cloud', className: 'pixel-scene-drift', top: '10px', left: '100px' },
+			{ name: 'sun', top: '20px', left: '20px' },
+			{ name: 'cloud', className: 'pixel-scene-drift', top: '24px', left: '300px' },
+			{ name: 'cloud-02', className: 'pixel-scene-drift', top: '62px', left: '410px' },
+			{ name: 'cloud-02', className: 'pixel-scene-drift', top: '70px', left: '165px' },
+			{ name: 'cloud-02', className: 'pixel-scene-drift', top: '100px', left: '40px' },
+			{ name: 'cloud', className: 'pixel-scene-drift', top: '105px', left: '290px' },
+		],
+		bottom: [],
+	},
+	night: {
+		top: [
+			{ name: 'star-sparkle', className: 'pixel-scene-twinkle', top: '0', left: '280px' },
+			{ name: 'star-small', className: 'pixel-scene-twinkle', top: '6px', left: '380px' },
+			{ name: 'star-sparkle', className: 'pixel-scene-twinkle', top: '10px', left: '130px' },
+			{ name: 'star-small', className: 'pixel-scene-twinkle', top: '12px', left: '200px' },
+			{ name: 'star-sparkle', className: 'pixel-scene-twinkle', top: '15px', left: '440px' },
+			{ name: 'moon', top: '20px', left: '20px' },
+			{ name: 'star-sparkle', className: 'pixel-scene-twinkle', top: '50px', left: '230px' },
+			{ name: 'star-small', className: 'pixel-scene-twinkle', top: '52px', left: '330px' },
+			{ name: 'star-small', className: 'pixel-scene-twinkle', top: '70px', left: '165px' },
+			{ name: 'star-sparkle', className: 'pixel-scene-twinkle', top: '72px', left: '390px' },
+			{ name: 'star-sparkle', className: 'pixel-scene-twinkle', top: '98px', left: '100px' },
+			{ name: 'star-small', className: 'pixel-scene-twinkle', top: '100px', left: '10px' },
+			{ name: 'star-small', className: 'pixel-scene-twinkle', top: '102px', left: '460px' },
+			{ name: 'star-small', className: 'pixel-scene-twinkle', top: '105px', left: '290px' },
+		],
+		bottom: [],
+	},
+	summer: {
+		top: [
+			{ name: 'seagull', className: 'pixel-scene-bob', top: '98px', left: '200px' },
+			{ name: 'seagull', className: 'pixel-scene-bob', top: '108px', left: '300px' },
+			{ name: 'seagull', className: 'pixel-scene-bob', top: '120px', left: '100px' },
+			{ name: 'sun-half', bottom: '0', left: '0', right: '0' },
+		],
+		middle: [],
+		bottom: [],
+	},
+	winter: {
+		top: [
+			{ name: 'snowflake-02', className: 'pixel-scene-fall', top: '0', left: '280px', size: 2 },
+			{ name: 'snowflake', className: 'pixel-scene-fall', top: '6px', left: '380px', size: 2 },
+			{ name: 'snowflake-02', className: 'pixel-scene-fall', top: '10px', left: '10px', size: 2 },
+			{ name: 'snowflake-02', className: 'pixel-scene-fall', top: '10px', left: '130px', size: 2 },
+			{ name: 'snowflake', className: 'pixel-scene-fall', top: '12px', left: '200px', size: 2 },
+			{ name: 'snowflake-02', className: 'pixel-scene-fall', top: '15px', left: '440px', size: 2 },
+			{ name: 'snowflake', className: 'pixel-scene-fall', top: '20px', left: '70px', size: 2 },
+			{ name: 'snowflake', className: 'pixel-scene-fall', top: '48px', left: '30px', size: 2 },
+			{ name: 'snowflake-02', className: 'pixel-scene-fall', top: '50px', left: '230px', size: 2 },
+			{ name: 'snowflake', className: 'pixel-scene-fall', top: '52px', left: '330px', size: 2 },
+			{ name: 'snowflake', className: 'pixel-scene-fall', top: '70px', left: '165px', size: 2 },
+			{ name: 'snowflake-02', className: 'pixel-scene-fall', top: '72px', left: '390px', size: 2 },
+			{ name: 'snowflake', className: 'pixel-scene-fall', top: '80px', left: '10px', size: 2 },
+			{ name: 'snowflake', className: 'pixel-scene-fall', top: '82px', left: '460px', size: 2 },
+			{ name: 'snowflake-02', className: 'pixel-scene-fall', top: '84px', left: '100px', size: 2 },
+			{ name: 'snowflake', className: 'pixel-scene-fall', top: '98px', left: '290px', size: 2 },
+			{ name: 'snowflake', className: 'pixel-scene-fall', top: '104px', left: '60px', size: 2 },
+			{ name: 'snowflake', className: 'pixel-scene-fall', top: '108px', left: '510px', size: 2 },
+			{ name: 'snowflake-02', className: 'pixel-scene-fall', top: '112px', left: '150px', size: 2 },
+			{ name: 'snowflake', className: 'pixel-scene-fall', top: '116px', left: '330px', size: 2 },
+		],
+		bottom: [],
+	},
+};

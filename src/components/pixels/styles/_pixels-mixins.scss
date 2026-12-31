@@ -201,15 +201,9 @@
 	clip-path: polygon($points);
 }
 
-// Alternating pixel gradient
-@mixin pixel-gradient-alternating($color-01: #ffffff, $color-02: #000000, $pixel-size: 4px) {
-	// Return background gradient
-	background-image: repeating-linear-gradient($color-02 0 $pixel-size, $color-01 $pixel-size $pixel-size * 2);
-}
-
 // Create background gradient for tv screen: one solid band per color, top to bottom, each $gradient-size tall
 // Note: the last color carries on to the bottom, since a gradient keeps its last color past the final stop
-@mixin pixel-gradient-tv($colors: false, $gradient-size: 20px) {
+@mixin pixel-gradient($colors: false, $gradient-size: 20px) {
 	@if $colors {
 		$gradients: ();
 
@@ -228,6 +222,12 @@
 		// Return background gradient
 		background-image: linear-gradient(#{list.join($gradients, (), $separator: comma)});
 	}
+}
+
+// Alternating pixel gradient
+@mixin pixel-gradient-alternating($color-01: #ffffff, $color-02: #000000, $pixel-size: 4px) {
+	// Return background gradient
+	background-image: repeating-linear-gradient($color-02 0 $pixel-size, $color-01 $pixel-size $pixel-size * 2);
 }
 
 // Clip an element to a pixel circle on a 16 x 16 grid: a line $thickness pixels thick (1 to 3), or the whole circle with $fill

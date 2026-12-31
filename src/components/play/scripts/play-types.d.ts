@@ -1,5 +1,6 @@
 /* Packages */
 import type { Dispatch, MouseEvent, ReactNode } from 'react';
+import type { PixelSceneType } from '@/components/pixels/scripts/pixels-types';
 
 /* Type definitions */
 type Answers = {
@@ -49,6 +50,7 @@ type Game = {
 		level4: Level;
 		level5: Level;
 	};
+	scene: SceneName;
 	scoreSubmitted: boolean; // kept with the game (not the Game Over screen), so leaving the page and coming back doesn't offer the score again
 	settings: SettingMapType;
 };
@@ -58,6 +60,7 @@ type GameAction =
 	| { type: 'game_reset' }
 	| { type: 'hint_received'; hint: string; points: number }
 	| { type: 'level_changed'; direction: 'previous' | 'next' }
+	| { type: 'scene_changed'; scene: SceneName }
 	| { type: 'score_submitted' }
 	| { type: 'settings_submitted'; settings: SettingMapType; levels: StartGameLevel[] };
 
@@ -130,6 +133,8 @@ type PlayOverlay = {
 	onConfirm: (e: MouseEvent<HTMLButtonElement>) => void;
 };
 
+type SceneName = keyof PixelSceneType | 'default';
+
 type Score = {
 	points: number;
 };
@@ -187,6 +192,8 @@ export type HexMapType = HexMap;
 export type LevelType = Level;
 
 export type PlayContextValuesType = PlayContextValues;
+
+export type SceneNameType = SceneName;
 
 export type StartGameLevelType = StartGameLevel;
 
