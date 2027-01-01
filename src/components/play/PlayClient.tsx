@@ -6,7 +6,18 @@ import { useActionState, useEffect, useId, useRef, useState, useTransition } fro
 import Link from 'next/link';
 
 /* Scripts */
-import type { GuessFormStateType, PlayClientProps, PlayOverlayProps, SceneNameType, SettingsProps, StatusProps } from './scripts/play-types';
+import type {
+	GuessFormStateType,
+	InfoProps,
+	PlayClientProps,
+	PlayOverlayProps,
+	SceneNameType,
+	ScreenOverlayProps,
+	SettingsProps,
+	StatusProps,
+	ToolbarActionsProps,
+	ToolbarFormProps,
+} from './scripts/play-types';
 import { useRespond, useViewTransition } from '@displaycoffee/alexandria/hooks';
 import { checkGuess, getHint as getHintAction, startGame, submitScore as submitScoreAction } from './scripts/play-actions';
 import { usePlayContext, useScreenStatus } from './scripts/play-hooks';
@@ -21,7 +32,16 @@ import { Icon } from '@/components/icons/Icons';
 import { Overlay } from '@/components/overlay/Overlay';
 import { PixelFrame, PixelTV, PixelScene, Pixels } from '@/components/pixels/Pixels';
 
-// Note: the game state comes from PlayContextProvider in the root layout, so a game survives navigating to other pages and back
+/* Scene options for the scene toolbar (Default shows no scene) */
+const scenes: { name: string; value: SceneNameType }[] = [
+	{ name: 'Default', value: 'default' },
+	{ name: 'Day', value: 'day' },
+	{ name: 'Night', value: 'night' },
+	{ name: 'Summer', value: 'summer' },
+	{ name: 'Winter', value: 'winter' },
+];
+
+/* Note: the game state comes from PlayContextProvider in the root layout, so a game survives navigating to other pages and back */
 export const PlayClient = (props: PlayClientProps) => {
 	const { settings } = props;
 	const { game } = usePlayContext();
@@ -34,38 +54,6 @@ export const PlayClient = (props: PlayClientProps) => {
 	};
 
 	return screens[game.current.phase];
-};
-
-const PlayOverlay = (props: PlayOverlayProps) => {
-	const { content, header, isOpen, labelAccept = 'Confirm', labelCancel = 'Cancel', onClose, onConfirm } = props;
-	const titleId = useId();
-
-	// Note: aria-labelledby names the dialog with its title, so screen readers announce more than "dialog"
-	return (
-		<Overlay className={'play-overlay'} isOpen={isOpen} onClose={onClose} aria-labelledby={titleId}>
-			<PixelFrame>
-				<header className="play-overlay-header flex flex-nowrap">
-					<h3 id={titleId} className="play-overlay-title h5">
-						{header}
-					</h3>
-					<Button className={'play-overlay-close'} hideLabel={true} label={'Close'} onClick={() => onClose()} variant={'unstyled'}>
-						<Icon name={'close'} />
-					</Button>
-				</header>
-				<div className="play-overlay-content margin-trim">
-					<p>{content}</p>
-					<div className="play-overlay-actions">
-						<Button label={labelAccept} className={'play-overlay-action-accept'} variant={'secondary'} onClick={(e) => onConfirm(e)}>
-							<Icon name={'check-double'} />
-						</Button>
-						<Button label={labelCancel} className={'play-overlay-action-cancel'} variant={'tertiary'} onClick={() => onClose()}>
-							<Icon name={'close'} />
-						</Button>
-					</div>
-				</div>
-			</PixelFrame>
-		</Overlay>
-	);
 };
 
 const GameOver = () => {
@@ -133,47 +121,42 @@ const GameOver = () => {
 		</>
 	);
 
-	// toolbar-form component
-	const toolbarForm = (
-		<div className="toolbar toolbar-form">
-			<Form className={'flex flex-nowrap flex-align-items-center'} action={formAction}>
-				<Input
-					label={'Initials'}
-					hideLabel={true}
-					placeholder={'Enter your initials.'}
-					hasClose={true}
-					id={`initials`}
-					name={'initials'}
-					disabled={scoreSubmitted}
-					autoComplete={'off'}
-				/>
-				<FormActions>
-					<Button
-						label={isPending ? 'Loading...' : 'Log Score'}
-						name={'action'}
-						value={'log-score'}
-						type={'submit'}
-						disabled={isPending || scoreSubmitted}
-					/>
-					<Button
-						label={'New Game?'}
-						onClick={(e) => (scoreSubmitted ? handleScreenTransition(e, () => resetGame()) : setShowConfirm(true))}
-					/>
-					<Button
-						label={isPending ? 'Loading...' : 'Why Not Both?'}
-						name={'action'}
-						value={'both'}
-						type={'submit'}
-						disabled={isPending || scoreSubmitted}
-					/>
-				</FormActions>
-			</Form>
-		</div>
-	);
-
 	// toolbar-actions component
 	// Note: empty on purpose, so the side panel still renders and the TV keeps the same shape as the other screens
 	const toolbarActions = <></>;
+
+	// toolbar-form component
+	const toolbarFormFields = (
+		<Input
+			label={'Initials'}
+			hideLabel={true}
+			placeholder={'Enter your initials.'}
+			hasClose={true}
+			id={`initials`}
+			name={'initials'}
+			disabled={scoreSubmitted}
+			autoComplete={'off'}
+		/>
+	);
+	const toolbarForm = (
+		<ToolbarForm action={formAction} fields={toolbarFormFields}>
+			<Button
+				label={isPending ? 'Loading...' : 'Log Score'}
+				name={'action'}
+				value={'log-score'}
+				type={'submit'}
+				disabled={isPending || scoreSubmitted}
+			/>
+			<Button label={'New Game?'} onClick={(e) => (scoreSubmitted ? handleScreenTransition(e, () => resetGame()) : setShowConfirm(true))} />
+			<Button
+				label={isPending ? 'Loading...' : 'Why Not Both?'}
+				name={'action'}
+				value={'both'}
+				type={'submit'}
+				disabled={isPending || scoreSubmitted}
+			/>
+		</ToolbarForm>
+	);
 
 	// Control panels
 	const controlsBottom = toolbarForm;
@@ -183,25 +166,16 @@ const GameOver = () => {
 		<div className="game-over play-shared">
 			<PixelTV controlsBottom={controlsBottom} controlsSide={controlsSide}>
 				<div className="tv-screen-section tv-screen-top">
-					<div className="info">
-						<h2 className="h4">Game Over</h2>
-						<Points />
-					</div>
+					<Info title={'Game Over'} />
 				</div>
 
-				{/* inert while hidden, so screen readers and the keyboard can't reach the message (or its link) below the screen */}
-				<div
-					className={`tv-screen-section tv-screen-overlay${showStatus || scoreSubmitted ? ' tv-screen-overlay-active' : ''}`}
-					inert={!(showStatus || scoreSubmitted)}
-				>
-					<PixelFrame size={2}>
-						{scoreSubmitted ? (
-							<Status status={'complete'} message={success} />
-						) : state.error ? (
-							<Status status={'error'} message={error} />
-						) : null}
-					</PixelFrame>
-				</div>
+				<ScreenOverlay active={showStatus || scoreSubmitted}>
+					{scoreSubmitted ? (
+						<Status status={'complete'} message={success} />
+					) : state.error ? (
+						<Status status={'error'} message={error} />
+					) : null}
+				</ScreenOverlay>
 			</PixelTV>
 
 			<PlayOverlay
@@ -215,21 +189,44 @@ const GameOver = () => {
 	);
 };
 
-// Scene options for the scene toolbar (Default shows no scene)
-const scenes: { name: string; value: SceneNameType }[] = [
-	{ name: 'Default', value: 'default' },
-	{ name: 'Day', value: 'day' },
-	{ name: 'Night', value: 'night' },
-	{ name: 'Summer', value: 'summer' },
-	{ name: 'Winter', value: 'winter' },
-];
+const Info = (props: InfoProps) => {
+	const { isFlex = false, title } = props;
+	const { game } = usePlayContext();
+	const { current, levels } = game;
+	const currentLevel = levels[current.level];
+	const isFinal = current.level == 'level5';
+	const total = playUtils.getTotalPoints(levels);
+
+	return (
+		<div className={`info${isFlex ? ' flex flex-wrap' : ''}`}>
+			<h2 className="h4">{title}</h2>
+
+			<div className="points flex flex-wrap">
+				{current.phase != 'game over' ? (
+					<>
+						<p>
+							<strong>Current:</strong> {currentLevel.points}
+						</p>
+						<span aria-hidden="true">&bull;</span>
+					</>
+				) : null}
+
+				<p>
+					<strong>Total:</strong> {total}
+				</p>
+
+				{isFinal && total == 500 ? <p className="flawless-victory">Flawless Victory</p> : null}
+			</div>
+		</div>
+	);
+};
 
 const Level = () => {
 	const { dispatch, game, transitions } = usePlayContext();
 	const { current, levels } = game;
 	const isSmallUp = useRespond(context.theme.breakpoints.sm);
 	const isDesktop = useRespond(context.theme.breakpoints.md);
-	const currentLevel = levels[`${current.level}`];
+	const currentLevel = levels[current.level];
 
 	// Variables for the current level
 	const { characters, hints, status, title } = currentLevel;
@@ -364,73 +361,9 @@ const Level = () => {
 		return { hideLabel, label: hideLabel || isDesktop ? long : short };
 	};
 
-	// toolbar-form component
-	const toolbarForm = (
-		<div className={`toolbar toolbar-form${!toolbarSceneActive ? ' toolbar-active' : ''}`}>
-			<Form className={'flex flex-nowrap flex-align-items-center'} action={formAction}>
-				<Input
-					label={inputLabel}
-					hideLabel={true}
-					placeholder={`${inputLabel}.`}
-					hasClose={true}
-					id={`guess-${current.level}`}
-					name={'guess'}
-					disabled={status != 'pending'}
-					autoComplete={'off'}
-					ref={guessRef}
-				/>
-				<FormActions>
-					<Button
-						{...getToolbarLabel(guessLabel)}
-						className={'guess-submit'}
-						type={'submit'}
-						variant={'secondary'}
-						disabled={isPending || status != 'pending'}
-					>
-						<Icon name={'lightbulb-off'} />
-					</Button>
-					<Button {...getToolbarLabel('New Game')} variant={'tertiary'} onClick={() => setShowConfirm(true)}>
-						<Icon name={'refresh'} />
-					</Button>
-				</FormActions>
-			</Form>
-		</div>
-	);
-
-	// toolbar-scene component
-	const toolbarScene = (
-		<div className={`toolbar toolbar-scene${toolbarSceneActive ? ' toolbar-active' : ''}`}>
-			<Form className={'flex flex-nowrap flex-align-items-center'}>
-				<Select
-					className={'scene-select'}
-					id={'scene-select'}
-					hideLabel={true}
-					label={'Change Scene'}
-					name={'scene-select'}
-					value={game.scene}
-					onChange={(e) => {
-						const scene = e.target.value as SceneNameType;
-						handleScreenTransition(null, () => dispatch({ type: 'scene_changed', scene }));
-					}}
-				>
-					{scenes.map((scene) => (
-						<option value={scene.value} key={scene.value}>
-							{scene.name}
-						</option>
-					))}
-				</Select>
-				<FormActions>
-					<Button {...getToolbarLabel('Cancel')} variant={'tertiary'} onClick={closeToolbarScene}>
-						<Icon name={'close'} />
-					</Button>
-				</FormActions>
-			</Form>
-		</div>
-	);
-
 	// toolbar-actions component
 	const toolbarActions = (
-		<div className="toolbar toolbar-actions flex flex-nowrap">
+		<ToolbarActions>
 			<Button
 				{...getToolbarLabel('Hint', 'Get Hint')}
 				className={'actions-get-hint'}
@@ -481,7 +414,67 @@ const Level = () => {
 			>
 				<Icon name={'chevron-right'} />
 			</Button>
-		</div>
+		</ToolbarActions>
+	);
+
+	// toolbar-form component
+	const toolbarFormFields = (
+		<Input
+			label={inputLabel}
+			hideLabel={true}
+			placeholder={`${inputLabel}.`}
+			hasClose={true}
+			id={`guess-${current.level}`}
+			name={'guess'}
+			disabled={status != 'pending'}
+			autoComplete={'off'}
+			ref={guessRef}
+		/>
+	);
+	const toolbarForm = (
+		<ToolbarForm action={formAction} active={!toolbarSceneActive} fields={toolbarFormFields}>
+			<Button
+				{...getToolbarLabel(guessLabel)}
+				className={'guess-submit'}
+				type={'submit'}
+				variant={'secondary'}
+				disabled={isPending || status != 'pending'}
+			>
+				<Icon name={'lightbulb-off'} />
+			</Button>
+			<Button {...getToolbarLabel('New Game')} variant={'tertiary'} onClick={() => setShowConfirm(true)}>
+				<Icon name={'refresh'} />
+			</Button>
+		</ToolbarForm>
+	);
+
+	// toolbar-scene component
+	const toolbarSceneFields = (
+		<Select
+			className={'scene-select'}
+			id={'scene-select'}
+			hideLabel={true}
+			label={'Change Scene'}
+			name={'scene-select'}
+			value={game.scene}
+			onChange={(e) => {
+				const scene = e.target.value as SceneNameType;
+				handleScreenTransition(null, () => dispatch({ type: 'scene_changed', scene }));
+			}}
+		>
+			{scenes.map((scene) => (
+				<option value={scene.value} key={scene.value}>
+					{scene.name}
+				</option>
+			))}
+		</Select>
+	);
+	const toolbarScene = (
+		<ToolbarForm active={toolbarSceneActive} fields={toolbarSceneFields} name={'scene'}>
+			<Button {...getToolbarLabel('Cancel')} variant={'tertiary'} onClick={closeToolbarScene}>
+				<Icon name={'close'} />
+			</Button>
+		</ToolbarForm>
 	);
 
 	// Control panels
@@ -500,10 +493,7 @@ const Level = () => {
 				{game.scene !== 'default' ? <PixelScene name={game.scene} /> : null}
 
 				<div className="tv-screen-section tv-screen-top">
-					<div className="info flex flex-wrap">
-						<h2 className="h4">Level {playUtils.getLevelNumber(current.level)}</h2>
-						<Points />
-					</div>
+					<Info isFlex={true} title={`Level ${playUtils.getLevelNumber(current.level)}`} />
 
 					{status == 'pending' ? (
 						hints.length !== 0 ? (
@@ -533,23 +523,17 @@ const Level = () => {
 
 				<div className="tv-screen-section tv-screen-bottom">{pixels.length !== 0 ? <Pixels values={pixels} /> : null}</div>
 
-				{/* inert while hidden, so screen readers and the keyboard can't reach the message below the screen */}
-				<div
-					className={`tv-screen-section tv-screen-overlay${showStatus || status != 'pending' ? ' tv-screen-overlay-active' : ''}`}
-					inert={!(showStatus || status != 'pending')}
-				>
-					<PixelFrame size={2}>
-						{status == 'pending' ? (
-							<>
-								{state.result == 'incorrect' || state.result == 'close' ? <Status status={state.result} /> : null}
-								{state.error ? <Status status={'error'} message={`😵 ${state.error}`} /> : null}
-								{hintError ? <Status status={'error'} message={`😵 ${hintError}`} /> : null}
-							</>
-						) : (
-							<Status status={status} />
-						)}
-					</PixelFrame>
-				</div>
+				<ScreenOverlay active={showStatus || status != 'pending'}>
+					{status == 'pending' ? (
+						<>
+							{state.result == 'incorrect' || state.result == 'close' ? <Status status={state.result} /> : null}
+							{state.error ? <Status status={'error'} message={`😵 ${state.error}`} /> : null}
+							{hintError ? <Status status={'error'} message={`😵 ${hintError}`} /> : null}
+						</>
+					) : (
+						<Status status={status} />
+					)}
+				</ScreenOverlay>
 			</PixelTV>
 
 			<PlayOverlay
@@ -563,29 +547,45 @@ const Level = () => {
 	);
 };
 
-const Points = () => {
-	const { game } = usePlayContext();
-	const { current, levels } = game;
-	const currentLevel = levels[`${current.level}`];
-	const isFinal = current.level == 'level5';
-	const total = playUtils.getTotalPoints(levels);
+const PlayOverlay = (props: PlayOverlayProps) => {
+	const { content, header, isOpen, labelAccept = 'Confirm', labelCancel = 'Cancel', onClose, onConfirm } = props;
+	const titleId = useId();
 
+	// Note: aria-labelledby names the dialog with its title, so screen readers announce more than "dialog"
 	return (
-		<div className="points flex flex-wrap">
-			{current.phase != 'game over' ? (
-				<>
-					<p>
-						<strong>Current:</strong> {currentLevel.points}
-					</p>
-					<span aria-hidden="true">&bull;</span>
-				</>
-			) : null}
+		<Overlay className={'play-overlay'} isOpen={isOpen} onClose={onClose} aria-labelledby={titleId}>
+			<PixelFrame>
+				<header className="play-overlay-header flex flex-nowrap">
+					<h3 id={titleId} className="play-overlay-title h5">
+						{header}
+					</h3>
+					<Button className={'play-overlay-close'} hideLabel={true} label={'Close'} onClick={() => onClose()} variant={'unstyled'}>
+						<Icon name={'close'} />
+					</Button>
+				</header>
+				<div className="play-overlay-content margin-trim">
+					<p>{content}</p>
+					<div className="play-overlay-actions">
+						<Button label={labelAccept} className={'play-overlay-action-accept'} variant={'secondary'} onClick={(e) => onConfirm(e)}>
+							<Icon name={'check-double'} />
+						</Button>
+						<Button label={labelCancel} className={'play-overlay-action-cancel'} variant={'tertiary'} onClick={() => onClose()}>
+							<Icon name={'close'} />
+						</Button>
+					</div>
+				</div>
+			</PixelFrame>
+		</Overlay>
+	);
+};
 
-			<p>
-				<strong>Total:</strong> {total}
-			</p>
+const ScreenOverlay = (props: ScreenOverlayProps) => {
+	const { active, children } = props;
 
-			{isFinal && total == 500 ? <p className="flawless-victory">Flawless Victory</p> : null}
+	// Inert while hidden, so screen readers and the keyboard can't reach the message below the screen
+	return (
+		<div className={`tv-screen-section tv-screen-overlay${active ? ' tv-screen-overlay-active' : ''} text-center`} inert={!active}>
+			<PixelFrame size={2}>{children}</PixelFrame>
 		</div>
 	);
 };
@@ -653,12 +653,14 @@ const Settings = (props: SettingsProps) => {
 			<Button
 				aria-label={isPending ? 'Loading...' : 'Play'}
 				form={formId}
-				isCircle={true}
 				label={isPending ? '...' : 'Play'}
 				type={'submit'}
+				size={'lg'}
 				variant={'secondary'}
 				disabled={isPending}
-			/>
+			>
+				<Icon name={'gamepad'} />
+			</Button>
 		</FormActions>
 	);
 
@@ -720,6 +722,28 @@ const Status = (props: StatusProps) => {
 	return (
 		<div className="status" role={status === 'error' ? 'alert' : 'status'}>
 			<p>{message}</p>
+		</div>
+	);
+};
+
+const ToolbarActions = (props: ToolbarActionsProps) => {
+	const { children } = props;
+
+	return <div className="toolbar toolbar-actions flex flex-nowrap">{children}</div>;
+};
+
+const ToolbarForm = (props: ToolbarFormProps) => {
+	const { action, active, children, fields, name = 'form' } = props;
+	const hasActiveClass = typeof active == 'boolean';
+	const toolbarClass = `toolbar toolbar-${name}`;
+	const toolbarFormClass = hasActiveClass ? `${toolbarClass}${active ? ' toolbar-active' : ''}` : toolbarClass;
+
+	return (
+		<div className={toolbarFormClass}>
+			<Form className={'flex flex-nowrap flex-align-items-center'} action={action}>
+				{fields}
+				<FormActions>{children}</FormActions>
+			</Form>
 		</div>
 	);
 };

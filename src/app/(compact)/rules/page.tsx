@@ -20,7 +20,7 @@ export default async function Rules() {
 	const startText = 'Start by choosing a "Difficulty" and "Category".';
 
 	return (
-		<div className="rules margin-trim">
+		<div className="rules text-center margin-trim">
 			<h2>{title}</h2>
 
 			<h3>How to Play</h3>

@@ -26,13 +26,20 @@ import { context } from '@/context/scripts/context';
 import { Alert } from '@/components/alert/Alert';
 import { FieldClose } from './FormsClient';
 import { Icon } from '@/components/icons/Icons';
-import { PixelCircle, PixelFrame } from '@/components/pixels/Pixels';
+import { PixelFrame } from '@/components/pixels/Pixels';
 
 export const Button = (props: ButtonProps) => {
-	const { children, className: propClassName, hideLabel = false, isCircle = false, label, type = 'button', variant = 'primary', ...rest } = props;
+	const { children, className: propClassName, hideLabel = false, label, size = 'md', type = 'button', variant = 'primary', ...rest } = props;
+	const isLg = size == 'lg';
+	const isButtonFrame = !(variant == 'link' || variant == 'unstyled');
 	const buttonClass = variant != 'unstyled' && variant != 'link' ? 'button ' : '';
 	const variantClass = variant == 'link' ? `button-${variant} button-unstyled a` : `button-${variant}`;
-	const className = forms.build.className(`${buttonClass}${variantClass}`, propClassName, rest?.disabled, true);
+	const className = forms.build.className(
+		`${buttonClass}${variantClass}${isButtonFrame && isLg ? ' button-lg' : ''}`,
+		propClassName,
+		rest?.disabled,
+		true,
+	);
 
 	// Button attributes
 	const buttonAttributes = {
@@ -49,18 +56,14 @@ export const Button = (props: ButtonProps) => {
 		</>
 	);
 
-	return variant == 'link' || variant == 'unstyled' ? (
+	return isButtonFrame ? (
+		<PixelFrame {...buttonAttributes} size={isLg ? 4 : 2} tag={'button'} {...rest}>
+			{buttonContent}
+		</PixelFrame>
+	) : (
 		<button {...buttonAttributes} {...rest}>
 			{buttonContent}
 		</button>
-	) : isCircle ? (
-		<PixelCircle {...buttonAttributes} tag={'button'} {...rest}>
-			{buttonContent}
-		</PixelCircle>
-	) : (
-		<PixelFrame {...buttonAttributes} size={2} tag={'button'} {...rest}>
-			{buttonContent}
-		</PixelFrame>
 	);
 };
 

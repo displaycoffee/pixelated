@@ -16,7 +16,7 @@ export default async function Scoreboard() {
 	const scoreboard = await getScoreboard();
 
 	return (
-		<div className="scoreboard margin-trim">
+		<div className="scoreboard text-center margin-trim">
 			<h2>{title}</h2>
 
 			{scoreboard.length !== 0 ? (

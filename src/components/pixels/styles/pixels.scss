@@ -31,39 +31,6 @@
 		}
 	}
 
-//// PIXELS - CIRCLE
-//// --------------------------------------------------------------------------
-
-	// Style block
-
-	.pixel-circle {
-		position: relative;
-		isolation: isolate; // a stacking layer of its own, so the fill's z-index: -1 stays above the parent's background
-		width: calc(var(--pixel-size) * 16); // 16 pixels across, so each step of the circle is one whole pixel
-		aspect-ratio: 1 / 1;
-		&:before, &:after {
-			display: block;
-			content: '';
-			@include mixins.position-fill;
-			pointer-events: none;
-		}
-		&:before {
-			z-index: -1; // behind the content, but still inside the circle thanks to isolation
-			--pixel-fill: inherit; // take the circle's own fill (the variable isn't inherited on its own)
-			background-color: var(--pixel-fill);
-			@include mixins-custom.pixel-circle($fill: true);
-		}
-		&:after {
-			background-color: theme.$color-body;
-		}
-		// One outline per line thickness (keep in step with the thickness prop in pixels-types.d.ts)
-		@each $thickness in (1, 2, 3) {
-			&.pixel-circle-thickness-#{$thickness}:after {
-				@include mixins-custom.pixel-circle($thickness: $thickness);
-			}
-		}
-	}
-
 //// PIXELS - FRAME
 //// --------------------------------------------------------------------------
 
@@ -347,6 +314,9 @@
 					color: theme.$color-white-x1;
 					-webkit-text-stroke: 2px theme.$color-black;
 					paint-order: stroke fill;
+				}
+				a, a:hover {
+					@include mixins.text-decoration(1px, 5px, theme.$color-white-x1);
 				}
 			}
 			.tv-controls {

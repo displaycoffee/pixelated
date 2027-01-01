@@ -49,7 +49,6 @@
 				.tv-screen-overlay {
 					@include mixins.position($bottom: -50px, $left: theme.$spacing-x4, $right: theme.$spacing-x4);
 					margin: 0 auto;
-					text-align: center;
 					transition: bottom theme.$duration-slow ease-out;
 					&.tv-screen-overlay-active {
 						bottom: 0;
@@ -378,6 +377,9 @@
 			}
 			&.tv-controls-side {
 				align-items: center;
+				.form-actions .button {
+					min-width: 135px; // min-width added so label doesn't change size when game is loading
+				}
 			}
 		}
 	}

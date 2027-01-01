@@ -39,6 +39,11 @@ export const icons = {
 		width: 24,
 		height: 24,
 	},
+	gamepad: {
+		body: '<g fill="currentColor"><path d="M4 4h16v2H4zm0 14h16v2H4zM2 6h2v12H2zm18 0h2v12h-2zM8 9h2v6H8z"/><path d="M6 11h6v2H6zm8-2h2v2h-2zm2 4h2v2h-2z"/></g>',
+		width: 24,
+		height: 24,
+	},
 	'info-box': {
 		body: '<path fill="currentColor" d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zm-9 5h2V7h-2zm0 8h2v-6h-2z"/>',
 		width: 24,

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function About() {
 	return (
-		<div className="about margin-trim">
+		<div className="about text-center margin-trim">
 			<h2>{title}</h2>
 
 			<p>

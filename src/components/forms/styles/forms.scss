@@ -95,6 +95,11 @@
 			@include mixins.ellipsis;
 		}
 	}
+	.button-lg {
+		height: $forms-button-height + 10;
+		line-height: $forms-button-height + 10;
+		font-size: functions.em(16px, 'rem');	
+	}
 	.button-primary {
 		background-color: $forms-button-color-01;
 		border-color: $forms-button-color-02;
@@ -137,7 +142,7 @@
 			filter: drop-shadow($forms-button-text-shadow $forms-button-color-14);
 		}
 	}
-	.pixel-circle, .pixel-frame {
+	.pixel-frame {
 		&.button {
 			border: 0;
 			background-color: transparent;
@@ -189,13 +194,6 @@
 					background-color: $forms-button-color-17;
 				}
 			}
-		}
-	}
-	.pixel-circle {
-		&.button {
-			padding: 0 calc(theme.$spacing-x1 / 2);
-			height: auto;
-			line-height: 1;
 		}
 	}
 	.button-unstyled {

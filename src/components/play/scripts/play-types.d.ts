@@ -1,5 +1,6 @@
 /* Packages */
 import type { Dispatch, MouseEvent, ReactNode } from 'react';
+import type { FormProps } from '@/components/forms/scripts/forms-types';
 import type { PixelSceneType } from '@/components/pixels/scripts/pixels-types';
 
 /* Type definitions */
@@ -88,6 +89,11 @@ type Hints = {
 	points: number;
 };
 
+type Info = {
+	isFlex?: boolean;
+	title: string;
+};
+
 type Level = {
 	characters: string;
 	guesses: number;
@@ -139,6 +145,11 @@ type Score = {
 	points: number;
 };
 
+type ScreenOverlay = {
+	active: boolean;
+	children: ReactNode;
+};
+
 type Settings = {
 	settings: SettingType[];
 };
@@ -161,6 +172,18 @@ type Status = {
 type SubmitScore = Score | { error: string };
 
 type SubmitScoreRow = Score;
+
+type ToolbarActions = {
+	children: ReactNode;
+};
+
+type ToolbarForm = {
+	action?: FormProps['action'];
+	active?: boolean;
+	children: ReactNode;
+	fields: ReactNode;
+	name?: 'form' | 'scene';
+};
 
 /* Export types */
 export type AnswersType = Answers;
@@ -204,6 +227,8 @@ export type SubmitScoreType = SubmitScore;
 export type SubmitScoreRowType = SubmitScoreRow;
 
 /* Export prop types */
+export type InfoProps = Info;
+
 export type PlayClientProps = PlayClient;
 
 export type PlayContextProps = PlayContext;
@@ -212,4 +237,10 @@ export type PlayOverlayProps = PlayOverlay;
 
 export type SettingsProps = Settings;
 
+export type ScreenOverlayProps = ScreenOverlay;
+
 export type StatusProps = Status;
+
+export type ToolbarActionsProps = ToolbarActions;
+
+export type ToolbarFormProps = ToolbarForm;

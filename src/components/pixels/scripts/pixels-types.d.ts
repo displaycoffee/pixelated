@@ -1,27 +1,7 @@
 /* Packages */
-import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode, Ref } from 'react';
 
 /* Shared types (not exported) */
-type PixelButton = {
-	ref?: Ref<HTMLButtonElement>;
-	tag: 'button';
-};
-
-type PixelButtonOmit = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'className' | 'style'>;
-
-type PixelCircleAttributes = {
-	children?: ReactNode;
-	className?: string;
-	size?: 2 | 4 | 8 | 16;
-	thickness?: 1 | 2 | 3; // pixels thick, keep in step with the thickness classes in pixels.scss
-};
-
-type PixelDiv = {
-	tag?: 'div';
-};
-
-type PixelDivOmit = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'className' | 'style'>;
-
 type PixelFrameAttributes = {
 	children: ReactNode;
 	className?: string;
@@ -45,13 +25,14 @@ type PixelArt = {
 	size?: 1 | 2 | 3 | 4 | 5 | 6;
 };
 
-type PixelCircle = PixelCircleAttributes & PixelDiv & PixelDivOmit;
+type PixelFrame = PixelFrameAttributes & {
+	tag?: 'div';
+} & Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'className' | 'style'>;
 
-type PixelCircleButton = PixelCircleAttributes & PixelButton & PixelButtonOmit;
-
-type PixelFrame = PixelFrameAttributes & PixelDiv & PixelDivOmit;
-
-type PixelFrameButton = PixelFrameAttributes & PixelButton & PixelButtonOmit;
+type PixelFrameButton = PixelFrameAttributes & {
+	ref?: Ref<HTMLButtonElement>;
+	tag: 'button';
+} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'className' | 'style'>;
 
 type PixelSceneComponent = {
 	className?: string;
@@ -94,8 +75,6 @@ export type PixelSceneAttributesType = PixelSceneAttributes;
 
 /* Export prop types */
 export type PixelArtProps = PixelArt;
-
-export type PixelCircleProps = PixelCircle | PixelCircleButton;
 
 export type PixelFrameProps = PixelFrame | PixelFrameButton;
 
