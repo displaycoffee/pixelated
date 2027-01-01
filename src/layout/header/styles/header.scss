@@ -53,3 +53,8 @@
 			}
 		}
 	}
+	@include mixins.respond(theme.$breakpoint-xs) {
+		.header {
+			margin-bottom: theme.$spacing-x4; 
+		}
+	}

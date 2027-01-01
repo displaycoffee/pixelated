@@ -52,27 +52,3 @@
 	.list-unstyled {
 		margin: 0;
 	}
-	
-//// BLOCKS - SECTION
-//// --------------------------------------------------------------------------
-
-	// Configuration
-	
-	$blocks-section-transition: opacity theme.$duration-slow ease-out, transform theme.$duration-slow ease-out; // transition properties for section
-
-	// Style block	
-
-	.section {
-		opacity: 0;
-		transform: translateY(30px);
-		transition: $blocks-section-transition;
-		&.section-visible {
-			opacity: 1;
-			transform: translateY(0);
-		}
-		@media (prefers-reduced-motion: reduce) {
-			opacity: 1;
-			transform: none;
-			transition: none;
-		}
-	}

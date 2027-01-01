@@ -9,9 +9,28 @@
 	// Style block
 
 	.footer {
+		text-align: center;
 		.row {
-			gap: theme.$spacing-x1;
+			gap: theme.$spacing-x2;
+			.column {
+				flex: 1 1 100%;
+			}
+			.column-bullet {
+				display: none;
+			}
 		}
+	}
+	@include mixins.respond(theme.$breakpoint-xs) {
+		.footer {
+			.row {
+				.column {
+					flex: 0 1 auto;
+				}
+				.column-bullet {
+					display: block;
+				}
+			}
+		}		
 	}
 	@include mixins.respond(theme.$breakpoint-sm) {
 		.footer {

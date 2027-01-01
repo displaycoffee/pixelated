@@ -10,14 +10,14 @@ export const Footer = () => {
 
 	return (
 		<footer className="footer">
-			<div className="row row-nowrap row-auto row-align-items-center row-justify-content-center">
-				<div className="column">
+			<div className="row row-wrap row-align-items-center row-justify-content-center">
+				<div className="column column-created-by">
 					&copy; {date} <LinkExternal href={'//display.coffee'}>displaycoffee</LinkExternal>
 				</div>
-				<div className="column">
+				<div className="column column-bullet">
 					<span aria-hidden="true">&bull;</span>
 				</div>
-				<div className="column">
+				<div className="column column-scroll">
 					<ButtonScroll target={'#index'} label={'Scroll to top'} />
 				</div>
 			</div>

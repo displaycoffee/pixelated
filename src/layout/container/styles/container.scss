@@ -47,7 +47,7 @@
 		margin-left: max(0px, round(down, (100% - var(--container-max)) / 2, 1px));
 		padding: 0 theme.$spacing-x4;
 		& > * {
-			margin: 0 0 theme.$spacing-x6 0;
+			margin: 0 0 theme.$spacing-x8 0;
 			&:last-child {
 				margin-bottom: 0;
 			}
@@ -57,7 +57,7 @@
 		--container-max: #{theme.$container-width};
 	}
 	.container-middle {
-		margin-bottom: theme.$spacing-x6;
+		margin-bottom: theme.$spacing-x8;
 	}
 	.main {
 		.main-layout {
@@ -70,7 +70,7 @@
 	}
 	@include mixins.respond($container-main-bp) {
 		.container-middle {
-			margin-top: theme.$spacing-x6;
+			margin-top: theme.$spacing-x8;
 		}
 		.main {
 			.main-layout {
