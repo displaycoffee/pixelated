@@ -5,19 +5,21 @@ import './styles/header.scss';
 import Link from 'next/link';
 
 /* Scripts */
+import type { HeaderProps } from '@/layout/header/scripts/header-types';
 import { context } from '@/context/scripts/context';
 
 /* Components */
 import { PixelsColumn } from '@/components/pixels/Pixels';
 
-export const Header = () => {
+export const Header = (props: HeaderProps) => {
+	const { children } = props;
 	const { variables } = context;
 	const name = variables.site.name.toLowerCase() == 'pixelated' ? variables.site.name.split(/(l)/) : [];
 	const hasNameArray = name.length !== 0;
 
 	return (
-		<header className="header">
-			<h1 className="header-title">
+		<header className="header flex flex-wrap flex-align-items-center flex-justify-content-center">
+			<h1 className="header-title h2">
 				<Link className={'no-decoration'} href={'/'} aria-label={hasNameArray ? variables.site.name : undefined}>
 					{hasNameArray ? (
 						<span className="header-letters flex flex-nowrap flex-align-items-center flex-justify-content-center">
@@ -42,6 +44,8 @@ export const Header = () => {
 					)}
 				</Link>
 			</h1>
+
+			{children}
 		</header>
 	);
 };

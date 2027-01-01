@@ -96,7 +96,7 @@ export const Slideout = (props: SlideoutProps) => {
 				onTouchEnd={handleTouchEnd}
 			>
 				<header className="slideout-header flex-nowrap flex-align-items-center">
-					<h2 id={title} className="slideout-title">
+					<h2 id={title} className="slideout-title h3">
 						{options.label}
 					</h2>
 

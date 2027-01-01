@@ -137,7 +137,7 @@
 		"body-dark": "url('/assets/images/theme/background-transparent-dark-01.png')"
 	},
 	"container": {
-		"width": "1400px"
+		"width": "1200px"
 	},
 	"compact": {
 		"width": "808px"

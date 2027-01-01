@@ -16,8 +16,18 @@
 	// Style block
 
 	.level-gallery {
-		.level-content {
-			align-items: flex-end;
+		margin: 0 0 theme.$spacing-x8 0;
+		.level-question {
+			margin: 0 0 theme.$spacing-x4 0;
+			&:last-child, .level-header h3 {
+				margin: 0;
+			}
+			.level-header {
+				margin: 0 0 theme.$spacing-x2 0;
+			}
+			.level-content {
+				align-items: flex-end;
+			}
 		}
 	}
 
@@ -62,20 +72,16 @@
 			}			
 			.tv-controls {
 				&.tv-controls-bottom {
-					.toolbar-form .form, .toolbar-form .form .form-actions, 
-					.toolbar-scene .form, .toolbar-scene .form .form-actions, 
-					.toolbar-actions {
+					.toolbar .form, .toolbar .form .form-actions, .toolbar-actions {
 						gap: theme.$spacing-x1;
 					}
-					.toolbar-form .form .form-field, .toolbar-form .form .form-actions, 
-					.toolbar-scene .form .form-field, .toolbar-scene .form .form-actions,
-					.toolbar-actions .button {
+					.toolbar .form .form-field, .toolbar .form .form-actions, .toolbar-actions .button {
 						min-width: 1px;
 					}
-					.toolbar-form .form .form-field, .toolbar-scene .form .form-field, .toolbar-actions .button {
+					.toolbar .form .form-field, .toolbar-actions .button {
 						flex: 1 1 0%;
 					}
-					.toolbar-form, .toolbar-scene {
+					.toolbar {
 						.form {
 							.form-field {
 								margin: 0;

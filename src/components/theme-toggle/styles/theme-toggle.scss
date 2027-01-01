@@ -14,9 +14,9 @@
 	// Configuration
 
 	$theme-toggle-horizontal: right; // horizontal position
-	$theme-toggle-horizontal-position: theme.$spacing-x8; // horizontal position value
+	$theme-toggle-horizontal-position: theme.$spacing-x4; // horizontal position value
 	$theme-toggle-vertical: bottom; // vertical position
-	$theme-toggle-vertical-position: theme.$spacing-x8; // vertical position
+	$theme-toggle-vertical-position: theme.$spacing-x4; // vertical position
 
 	// Style block
 	
@@ -24,6 +24,7 @@
 		position: fixed;
 		#{$theme-toggle-horizontal}: $theme-toggle-horizontal-position;
 		#{$theme-toggle-vertical}: $theme-toggle-vertical-position;
+		background-color: theme.$color-bg;
 		margin: 0;
 		padding: theme.$spacing-x2;
 		line-height: 0;

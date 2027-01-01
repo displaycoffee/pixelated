@@ -83,13 +83,13 @@ const ContainerTop = () => {
 				Skip to main content
 			</a>
 
-			<Header />
+			<Header>
+				<Slideout options={slideoutOptions}>
+					<Navigation data={navigationHeader} direction={'vertical'} disableTransition={true} label={'Mobile Navigation'} />
+				</Slideout>
+			</Header>
 
 			<Navigation data={navigationHeader} hideMobile={true} label={'Header Navigation'} />
-
-			<Slideout options={slideoutOptions}>
-				<Navigation data={navigationHeader} direction={'vertical'} disableTransition={true} label={'Mobile Navigation'} />
-			</Slideout>
 		</>
 	);
 };

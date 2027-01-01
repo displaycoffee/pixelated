@@ -9,14 +9,11 @@
 	// Style block
 
 	.header {
+		gap: theme.$spacing-x2;
 		& > * {
-			margin: 0 0 theme.$spacing-x4 0;
-			&:last-child {
-				margin-bottom: 0;
-			}
+			margin: 0;
 		}
 		.header-title {
-			padding: 4px 0 0 0;
 			line-height: 1;
 			text-transform: none;
 			.header-letters {
@@ -26,8 +23,32 @@
 					min-width: 1px;
 				}
 				.letters-l {
-					@include mixins.position($type: relative, $top: -4px);
-					width: 8px;
+					@include mixins.position($type: relative, $top: -2px);
+					width: 6px;
+				}
+			}
+		}
+		.slideout-button {
+			.button-label {
+				display: none;
+			}
+		}
+	}
+	@include mixins.respond(theme.$breakpoint-xs) {
+		.header {
+			gap: theme.$spacing-x4;
+			.header-title {
+				font-size: functions.em(40px, 'rem');
+				.header-letters {
+					.letters-l {
+						top: -4px;
+						width: 8px;
+					}
+				}
+			}
+			.slideout-button {
+				.button-label {
+					display: block;
 				}
 			}
 		}

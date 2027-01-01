@@ -1,7 +1,7 @@
 {
 	"container": {
 		"$type": "dimension",
-		"width": { "$value": "1400px" }
+		"width": { "$value": "1200px" }
 	},
 	"compact": {
 		"$type": "dimension",

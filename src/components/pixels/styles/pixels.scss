@@ -4,9 +4,9 @@
 // Local Sass modules
 @use 'pkg:@displaycoffee/alexandria/functions';
 @use 'pkg:@displaycoffee/alexandria/mixins';
-@use '_pixels-mixins';
-@use '_pixels-variables';
+@use '_core/styles/_mixins-custom';
 @use '_core/styles/_theme';
+@use '_pixels-variables';
 
 // Fill color inside a frame, not inherited, so nested frames don't pick up a parent frame's fill
 @property --pixel-fill {
@@ -27,7 +27,7 @@
 			@error 'pixel-art: "#{$name}" needs colors and grid';
 		}		
 		.pixel-art-#{$name} {
-			@include pixels-mixins.pixel-art($colors, $grid);
+			@include mixins-custom.pixel-art($colors, $grid);
 		}
 	}
 
@@ -51,7 +51,7 @@
 			z-index: -1; // behind the content, but still inside the circle thanks to isolation
 			--pixel-fill: inherit; // take the circle's own fill (the variable isn't inherited on its own)
 			background-color: var(--pixel-fill);
-			@include pixels-mixins.pixel-circle($fill: true);
+			@include mixins-custom.pixel-circle($fill: true);
 		}
 		&:after {
 			background-color: theme.$color-body;
@@ -59,7 +59,7 @@
 		// One outline per line thickness (keep in step with the thickness prop in pixels-types.d.ts)
 		@each $thickness in (1, 2, 3) {
 			&.pixel-circle-thickness-#{$thickness}:after {
-				@include pixels-mixins.pixel-circle($thickness: $thickness);
+				@include mixins-custom.pixel-circle($thickness: $thickness);
 			}
 		}
 	}
@@ -96,10 +96,10 @@
 		@each $corners in $pixel-corners {
 			&.pixel-frame-corners-#{$corners} {
 				&:before {
-					@include pixels-mixins.pixel-frame($corners, $fill: true);
+					@include mixins-custom.pixel-frame($corners, $fill: true);
 				}
 				&:after {
-					@include pixels-mixins.pixel-frame($corners);
+					@include mixins-custom.pixel-frame($corners);
 				}
 			}
 		}
@@ -215,24 +215,24 @@
 
 	.pixel-scene-day {
 		.pixel-scene-section-top {
-			@include pixels-mixins.pixel-gradient((
+			@include mixins-custom.pixel-gradient((
 				#2d8ccc, #3ea5dd, #63c6ef, #8fd6f2, #a9e2f9
 			), 40px);
 		}
 		.pixel-scene-section-bottom {
-			@include pixels-mixins.pixel-gradient((
+			@include mixins-custom.pixel-gradient((
 				#488610, #22580c, #1b4417
 			), 8px);
 		}
 	}
 	.pixel-scene-night {
 		.pixel-scene-section-top {
-			@include pixels-mixins.pixel-gradient((
+			@include mixins-custom.pixel-gradient((
 				#01010c, #020524, #041238, #031845, #031a4d
 			), 40px);
 		}
 		.pixel-scene-section-bottom {
-			@include pixels-mixins.pixel-gradient((
+			@include mixins-custom.pixel-gradient((
 				#254608, #163808, #133010
 			), 8px);
 			&:before {
@@ -246,34 +246,34 @@
 			margin: 0 auto;
 		}
 		.pixel-scene-section-top {
-			@include pixels-mixins.pixel-gradient((
-				#530042, #78003d, #970131, #ed1925, #f54d16, #fb8617
+			@include mixins-custom.pixel-gradient((
+				#630c51, #700a3d, #861136, #cf2830, #e65a2b, #ee8d32
 			), 25px);
 		}
 		.pixel-scene-section-middle {
 			height: 40%;
-			@include pixels-mixins.pixel-gradient((
+			@include mixins-custom.pixel-gradient((
 				#007199, #018baf, #009fbc, #1db2d0, #3dbbd4, #65c8df, #a3def2
 			), 15px);
 		}
 		.pixel-scene-section-bottom {
-			@include pixels-mixins.pixel-gradient((
+			@include mixins-custom.pixel-gradient((
 				#eec072, #f3d194, #f5deac
 			), 8px);
 		}
 	}
 	.pixel-scene-winter {
 		.pixel-scene-section-top {
-			@include pixels-mixins.pixel-gradient((
+			@include mixins-custom.pixel-gradient((
 				#89a6c4, #97b5cf, #c7e5f5, #d2eaf7, #e1f1f9, #f4f7fc
 			), 30px);
 		}
 		.pixel-scene-section-bottom {
-			@include pixels-mixins.pixel-gradient((
+			@include mixins-custom.pixel-gradient((
 				#a9c9e5, #c7e5f5, #f4f7fc
 			), 6px);
 			&:before {
-				opacity: 0.12;
+				opacity: 0.075;
 			}
 		}
 	}
@@ -329,7 +329,7 @@
 				min-height: 435px; // fits the level with every element showing (status, errors, three hints), so every screen is the same size
 				&:before {
 					--pixel-fill: #{theme.$color-black-x7};
-					@include pixels-mixins.pixel-gradient((
+					@include mixins-custom.pixel-gradient((
 						theme.$color-black-x7,
 						theme.$color-black-x6, 
 						theme.$color-black-x5, 
@@ -353,7 +353,7 @@
 				justify-content: center;
 				&:before {
 					--pixel-fill: #{theme.$color-blue-x3};
-					@include pixels-mixins.pixel-gradient-alternating(theme.$color-blue-x2, theme.$color-blue-x3);
+					@include mixins-custom.pixel-gradient-alternating(theme.$color-blue-x2, theme.$color-blue-x3);
 				}
 				&:after {
 					background-color: theme.$color-blue-x4;

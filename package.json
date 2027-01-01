@@ -47,8 +47,5 @@
 	},
 	"bugs": {
 		"url": "https://github.com/displaycoffee/pixelated/issues"
-	},
-	"browserslist": [
-		"last 2 versions"
-	]
+	}
 }

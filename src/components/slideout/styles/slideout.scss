@@ -1,6 +1,7 @@
 // Local Sass modules
 @use 'pkg:@displaycoffee/alexandria/functions';
 @use 'pkg:@displaycoffee/alexandria/mixins';
+@use '_core/styles/_mixins-custom';
 @use '_core/styles/_theme';
 
 //// SLIDEOUT
@@ -11,7 +12,7 @@
 	$slideout-spacing: theme.$spacing-x4; // overall spacing value
 	$slideout-easing-in: cubic-bezier(0.65, 0, 0.80, 0); // slow start, fast finish - used when closing
 	$slideout-easing-out: cubic-bezier(0.25, 1, 0.35, 1); // fast start, slow finish - used when opening
-	$slideout-header: 40px; // height of header (determines scrollable area)
+	$slideout-header: 64px; // height of header (determines scrollable area)
 
 	// Style block
 	// Note: selectors are .overlay.slideout so they win over overlay.scss, which is injected after this file
@@ -20,7 +21,8 @@
 	.overlay.slideout {
 		--overlay-easing-closed: #{$slideout-easing-in};
 		--overlay-easing-open: #{$slideout-easing-out};
-		--overlay-opacity-closed: 1; // only the backdrop fades; the panel slides in fully opaque
+		--overlay-opacity-closed: 1; // only the backdrop fades; the panel slides in fully opaque		
+		background-image: theme.$background-body;
 		&.slideout-horizontal {
 			height: 100%;
 			max-height: 100%;
@@ -45,16 +47,21 @@
 			--overlay-transform-closed: translateY(150%);
 		}
 		.overlay-content {
+			padding: 0;
 			height: 100%;
 		}
 		.slideout-header {
-			margin: 0 0 $slideout-spacing 0;
+			margin: 0;
+			padding: 0 theme.$spacing-x4;
 			height: $slideout-header;
 			@include mixins.flex-layout((align-items: center));
 			gap: theme.$spacing-x2;
+			background-color: theme.$color-brown-x3;
+			border-bottom: 4px solid theme.$color-brown-x4;
 			.slideout-title, .slideout-close {
 				margin: 0;
 				line-height: 1;
+				color: theme.$color-white-x1;
 			}
 			.slideout-close {
 				margin-left: auto;
@@ -66,6 +73,9 @@
 			height: 100%;
 			max-height: 90%;
 			max-height: calc(100% - ($slideout-header + $slideout-spacing));
+			.slideout-body {
+				padding: theme.$spacing-x4;
+			}
 			.navigation .navigation-list .navigation-list-item {
 				font-size: functions.em(16px, rem);
 			}
