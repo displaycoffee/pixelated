@@ -2,8 +2,8 @@
 :root {
 	color-scheme: light;
 	--color-active: #503e6d;
-	--color-alert-body: #1a1a1a;
-	--color-alert-link: #000000;
+	--color-alert-link: #1a1a1a;
+	--color-alert-link-hover: #000000;
 	--color-bg: #f5f5f5;
 	--color-black-x1: #2f2f2f;
 	--color-black-x2: #2c2c2c;
@@ -20,7 +20,7 @@
 	--color-blue-x3: #5e81c1;
 	--color-blue-x4: #3c5f9f;
 	--color-body: #1a1a1a;
-	--color-border: #1a1a1a;
+	--color-border: #999999;
 	--color-brown-x1: #876656;
 	--color-brown-x2: #604233;
 	--color-brown-x3: #523526;
@@ -38,11 +38,16 @@
 	--color-button-tertiary-body: #fbd0d0;
 	--color-button-tertiary-bg-hover: #9f3c3c;
 	--color-error-bg: #fee3e1;
+	--color-error-body: #cf0902;
 	--color-error-border: #cf0902;
-	--color-focus: #666666;
+	--color-focus: #999999;
 	--color-form-field-bg: #f5f5f5;
 	--color-form-field-body: #1a1a1a;
 	--color-form-field-border: #1a1a1a;
+	--color-gray-x1: #999999;
+	--color-gray-x2: #666666;
+	--color-gray-x3: #444444;
+	--color-gray-x4: #333333;
 	--color-green-x1: #bcf3c3;
 	--color-green-x2: #7cc986;
 	--color-green-x3: #5a9d63;
@@ -51,6 +56,7 @@
 	--color-highlight: #f7f79e;
 	--color-highlight-body: #1a1a1a;
 	--color-info-bg: #c2edfe;
+	--color-info-body: #0062d6;
 	--color-info-border: #0062d6;
 	--color-link: #3c5f9f;
 	--color-link-hover: #1a1a1a;
@@ -68,9 +74,12 @@
 	--color-required: #f85149;
 	--color-scrollbar-bg: #f5f5f5;
 	--color-scrollbar-foreground: #3c5f9f;
+	--color-small: #333333;
 	--color-success-bg: #b6ebcb;
+	--color-success-body: #007037;
 	--color-success-border: #007037;
 	--color-warning-bg: #ffe6c8;
+	--color-warning-body: #b57900;
 	--color-warning-border: #b57900;
 	--color-white-x1: #f5f5f5;
 	--color-white: #ffffff;
@@ -93,8 +102,8 @@
 		--color-active: #af91e1;
 		--color-bg: #1a1a1a;
 		--color-body: #f5f5f5;
-		--color-border: #f5f5f5;
-		--color-focus: #999999;
+		--color-border: #444444;
+		--color-focus: #444444;
 		--color-form-field-bg: #1a1a1a;
 		--color-form-field-body: #f5f5f5;
 		--color-form-field-border: #f5f5f5;
@@ -105,6 +114,7 @@
 		--color-link-underline-hover: inherit;
 		--color-scrollbar-bg: #1a1a1a;
 		--color-scrollbar-foreground: #7096dd;
+		--color-small: #999999;
 		--background-body: url('/assets/images/theme/background-transparent-dark-01.png');
 	}
 }
@@ -114,8 +124,8 @@
 	--color-active: #af91e1;
 	--color-bg: #1a1a1a;
 	--color-body: #f5f5f5;
-	--color-border: #f5f5f5;
-	--color-focus: #999999;
+	--color-border: #444444;
+	--color-focus: #444444;
 	--color-form-field-bg: #1a1a1a;
 	--color-form-field-body: #f5f5f5;
 	--color-form-field-border: #f5f5f5;
@@ -126,5 +136,6 @@
 	--color-link-underline-hover: inherit;
 	--color-scrollbar-bg: #1a1a1a;
 	--color-scrollbar-foreground: #7096dd;
+	--color-small: #999999;
 	--background-body: url('/assets/images/theme/background-transparent-dark-01.png');
 }

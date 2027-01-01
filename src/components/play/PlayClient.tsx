@@ -26,7 +26,7 @@ import { context } from '@/context/scripts/context';
 
 /* Components */
 import { Alert } from '@/components/alert/Alert';
-import { List } from '@/components/blocks/Blocks';
+import { Bullet, List } from '@/components/blocks/Blocks';
 import { Button, Form, FormActions, Input, Select } from '@/components/forms/Forms';
 import { Icon } from '@/components/icons/Icons';
 import { Overlay } from '@/components/overlay/Overlay';
@@ -207,7 +207,7 @@ const Info = (props: InfoProps) => {
 						<p>
 							<strong>Current:</strong> {currentLevel.points}
 						</p>
-						<span aria-hidden="true">&bull;</span>
+						<Bullet />
 					</>
 				) : null}
 

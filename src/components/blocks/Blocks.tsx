@@ -4,6 +4,14 @@ import './styles/blocks.scss';
 /* Scripts */
 import type { LinkExternalProps, ListProps } from './scripts/blocks-types';
 
+export const Bullet = () => {
+	return (
+		<span className="bullet" aria-hidden="true">
+			&bull;
+		</span>
+	);
+};
+
 export const LinkExternal = (props: LinkExternalProps) => {
 	const { children, className, href, ...rest } = props;
 

@@ -2,7 +2,7 @@
 import './styles/footer.scss';
 
 /* Components */
-import { LinkExternal } from '@/components/blocks/Blocks';
+import { Bullet, LinkExternal } from '@/components/blocks/Blocks';
 import { ButtonScroll } from '@/components/forms/FormsClient';
 
 export const Footer = () => {
@@ -15,7 +15,7 @@ export const Footer = () => {
 					&copy; {date} <LinkExternal href={'//display.coffee'}>displaycoffee</LinkExternal>
 				</div>
 				<div className="column column-bullet">
-					<span aria-hidden="true">&bull;</span>
+					<Bullet />
 				</div>
 				<div className="column column-scroll">
 					<ButtonScroll target={'#index'} label={'Scroll to top'} />

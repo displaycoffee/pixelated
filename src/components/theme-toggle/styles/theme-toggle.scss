@@ -19,6 +19,9 @@
 	$theme-toggle-vertical-position: theme.$spacing-x4; // vertical position
 
 	// Style block
+
+	//404040
+	//bfbfbf
 	
 	.theme-toggle {
 		position: fixed;
@@ -29,7 +32,7 @@
 		padding: theme.$spacing-x2;
 		line-height: 0;
 		border-radius: 50%;
-		border: 1px dashed color-mix(in srgb, #{theme.$color-border} 25%, transparent);
+		border: 1px dashed theme.$color-border;
 		&:has(.theme-toggle-choice:focus-visible) {
 			outline: 1px solid $theme-toggle-color-01;
 			outline-offset: 2px;

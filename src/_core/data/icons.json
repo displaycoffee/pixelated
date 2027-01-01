@@ -3,6 +3,7 @@
 	"$default": "pixelarticons",
 	"pixelarticons": [
 		"camera",
+		"brush",
 		"check-double",
 		"checkbox-on",
 		"chevron-down",
@@ -12,12 +13,14 @@
 		"gamepad",
 		"info-box",
 		"letter-x-circle",
+		"lightbulb",
 		"lightbulb-off",
 		"menu",
 		"refresh",
 		"search",
 		"sparkles",
 		"square-alert",
+		"tools",
 		"users"
 	]
 }

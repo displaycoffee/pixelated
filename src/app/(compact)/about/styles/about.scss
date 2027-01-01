@@ -1,0 +1,31 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/alexandria/functions';
+@use 'pkg:@displaycoffee/alexandria/mixins';
+@use '_core/styles/_theme';
+
+//// ABOUT
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.about {
+		hr {
+			max-width: 75%;
+			margin: theme.$spacing-x8 auto;
+			border: 1px dashed theme.$color-border;
+		}
+		h3 {
+			color: theme.$color-active;
+			margin: 0 0 theme.$spacing-x1 0;
+			.icon-wrapper {
+				@include mixins.position($type: relative, $top: -2.5px);
+				margin: 0 theme.$spacing-x2 0 0;
+			}
+		}
+		small {
+			color: theme.$color-small;
+		}
+		.bullet {
+			padding: 0 theme.$spacing-x2;
+		}
+	}

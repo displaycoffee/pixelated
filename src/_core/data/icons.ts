@@ -4,6 +4,11 @@ import type { IconifyIcon } from '@iconify/react';
 
 /* Icons used in this project, keyed by name (pixelarticons) or 'prefix:name' (other sets) */
 export const icons = {
+	brush: {
+		body: '<g fill="currentColor"><path d="M7 2h10v2H7zM5 4h2v10H5zm12-2h2v12h-2z"/><path d="M13 2h2v6h-2zM9 2h2v4H9zm-4 8h14v2H5zm2 4h10v2H7zm2 2h2v4H9zm4 0h2v4h-2zm-4 4h6v2H9z"/></g>',
+		width: 24,
+		height: 24,
+	},
 	camera: {
 		body: '<path fill="currentColor" d="M4 5h4v2H4zm4-2h8v2H8zm8 2h4v2h-4zM2 7h2v12H2zm2 12h16v2H4zM20 7h2v12h-2zM10 8h4v2h-4zm0 6h4v2h-4zm-2-4h2v4H8zm6 0h2v4h-2z"/>',
 		width: 24,
@@ -54,6 +59,11 @@ export const icons = {
 		width: 24,
 		height: 24,
 	},
+	lightbulb: {
+		body: '<path fill="currentColor" d="M9 4h6v2H9zM7 6h2v2H7zm8 0h2v2h-2zm4-2h2v2h-2zm2-2h2v2h-2zM0 10h3v2H0zm21 0h3v2h-3zM3 4h2v2H3zM1 2h2v2H1zm6 12h2v2H7zm8 0h2v2h-2zM5 8h2v6H5zm12 0h2v6h-2zm-8 8h6v2H9zm0 4h6v2H9zm0-2h2v2H9zm4 0h2v2h-2zM11 0h2v3h-2z"/>',
+		width: 24,
+		height: 24,
+	},
 	'lightbulb-off': {
 		body: '<path fill="currentColor" d="M9 3h6v2H9zM7 5h2v2H7zm8 0h2v2h-2zm-8 8h2v2H7zm8 0h2v2h-2zM5 7h2v6H5zm12 0h2v6h-2zm-8 8h6v2H9zm0 4h6v2H9zm0-2h2v2H9zm4 0h2v2h-2z"/>',
 		width: 24,
@@ -77,6 +87,11 @@ export const icons = {
 	},
 	'square-alert': {
 		body: '<path fill="currentColor" d="M4 2h16v2H4zm0 18h16v2H4zM20 4h2v16h-2zM2 4h2v16H2zm9 2h2v8h-2zm0 10h2v2h-2z"/>',
+		width: 24,
+		height: 24,
+	},
+	tools: {
+		body: '<path fill="currentColor" d="M9 22H7v-2h2zm12-6h2v6h-6v-6h2v-6h2zm-2 2v2h2v-2zM7 20H5v-8h2zm4 0H9v-8h2zm-6-8H3v-2h2zm8 0h-2v-2h2zM3 10H1V4h2zm12 0h-2V4h2zm4 0h-2V4h2zm4 0h-2V4h2zM7 6h2V2h4v2h-2v4H5V4H3V2h4zm14-2h-2V2h2z"/>',
 		width: 24,
 		height: 24,
 	},
